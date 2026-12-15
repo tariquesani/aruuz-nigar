@@ -1,0 +1,56 @@
+name: Build macOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt "pyinstaller>=6,<7"
+
+      - name: Build app icon
+        run: |
+          set -euo pipefail
+          SRC="web/static/img/android-chrome-512x512.png"
+          ICONSET="aruuznigar.iconset"
+          rm -rf "$ICONSET"
+          mkdir -p "$ICONSET"
+          make_icon() {
+            sips -z "$1" "$1" "$SRC" --out "$ICONSET/$2" >/dev/null
+          }
+          make_icon 16 icon_16x16.png
+          make_icon 32 icon_16x16@2x.png
+          make_icon 32 icon_32x32.png
+          make_icon 64 icon_32x32@2x.png
+          make_icon 128 icon_128x128.png
+          make_icon 256 icon_128x128@2x.png
+          make_icon 256 icon_256x256.png
+          make_icon 512 icon_256x256@2x.png
+          make_icon 512 icon_512x512.png
+          iconutil -c icns "$ICONSET" -o aruuznigar.icns
+          rm -rf "$ICONSET"
+
+      - name: Build Aruuz Nigar.app
+        run: pyinstaller --clean --noconfirm aruuznigar.spec
+
+      - name: Zip app bundle
+        run: ditto -c -k --keepParent "dist/Aruuz Nigar.app" "dist/AruuzNigar-macos-arm64.zip"
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: AruuzNigar-macos-arm64
+          path: dist/AruuzNigar-macos-arm64.zip
+          if-no-files-found: error

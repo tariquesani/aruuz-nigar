@@ -2,6 +2,14 @@
 # pyinstaller spec file for Aruuz Nigar
 # Run with: pyinstaller --clean --noconfirm aruuznigar.spec
 # Read RELEASING.md before compiling
+#
+# Windows: onefile console executable (aruuznigar.exe)
+# macOS: windowed onefile wrapped as "Aruuz Nigar.app"
+#        Requires aruuznigar.icns beside this file. The macOS workflow
+#        builds that icon from web/static/img/android-chrome-512x512.png.
+
+import os
+import sys
 
 from PyInstaller.utils.hooks import collect_submodules, copy_metadata
 
@@ -21,15 +29,30 @@ _mcp_hiddenimports = (
 # fastmcp reads __version__ via importlib.metadata at import time
 _mcp_datas = copy_metadata("fastmcp", recursive=True) + copy_metadata("mcp")
 
+
+def _bundled(relative):
+    """
+    Source and destination for PyInstaller datas.
+
+    Dest is a directory inside the bundle. For a file, that is its parent
+    folder (e.g. mcp/aruuznigar.py -> mcp). For a folder, dest matches source.
+    """
+    path = os.path.join(*relative.split("/"))
+    if os.path.isfile(path):
+        dest = os.path.dirname(path)
+        return path, dest if dest else "."
+    return path, path
+
+
 a = Analysis(
     ["launcher.py"],
     pathex=[],
     binaries=[],
     datas=[
-        ("web\\templates", "web\\templates"),
-        ("web\\static", "web\\static"),
-        ("aruuz", "aruuz"),
-        ("mcp\\aruuznigar.py", "mcp"),
+        _bundled("web/templates"),
+        _bundled("web/static"),
+        _bundled("aruuz"),
+        _bundled("mcp/aruuznigar.py"),
     ]
     + _mcp_datas,
     hiddenimports=[
@@ -61,14 +84,50 @@ a = Analysis(
 
 pyz = PYZ(a.pure, a.zipped_data)
 
-exe = EXE(
-    pyz,
-    a.scripts,
-    a.binaries,
-    a.zipfiles,
-    a.datas,
-    name="aruuznigar",
-    debug=False,
-    console=True,   # set True temporarily if you want a console
-    icon="aruuznigar.ico",
-)
+if sys.platform == "darwin":
+    _icns = os.path.join(SPECPATH, "aruuznigar.icns")
+    if not os.path.isfile(_icns):
+        raise SystemExit(
+            "Missing aruuznigar.icns next to aruuznigar.spec. "
+            "Generate it from web/static/img/android-chrome-512x512.png "
+            "before building on macOS."
+        )
+
+    exe = EXE(
+        pyz,
+        a.scripts,
+        a.binaries,
+        a.zipfiles,
+        a.datas,
+        name="aruuznigar",
+        debug=False,
+        console=False,
+        argv_emulation=False,
+        icon=_icns,
+    )
+    app = BUNDLE(
+        exe,
+        name="Aruuz Nigar.app",
+        icon=_icns,
+        bundle_identifier="io.github.tariquesani.aruuz-nigar",
+        info_plist={
+            "CFBundleName": "Aruuz Nigar",
+            "CFBundleDisplayName": "Aruuz Nigar",
+            "CFBundleShortVersionString": "0.1.0",
+            "CFBundleVersion": "0.1.0",
+            "NSHighResolutionCapable": True,
+            "LSMinimumSystemVersion": "11.0",
+        },
+    )
+else:
+    exe = EXE(
+        pyz,
+        a.scripts,
+        a.binaries,
+        a.zipfiles,
+        a.datas,
+        name="aruuznigar",
+        debug=False,
+        console=True,   # set True temporarily if you want a console
+        icon="aruuznigar.ico",
+    )

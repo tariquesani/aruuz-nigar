@@ -1,11 +1,73 @@
 import importlib.util
+import os
+import subprocess
+import sys
 import threading
 import time
+import traceback
 import urllib.error
 import urllib.request
 import webbrowser
-import sys
 from pathlib import Path
+
+# Windowed macOS builds have no console. Keep a log, and show a dialog on failure.
+_WINDOWED_MAC_APP = sys.platform == "darwin" and (
+    sys.stdout is None or sys.stderr is None
+)
+_MAC_LOG_PATH = Path.home() / "Library" / "Logs" / "Aruuz Nigar" / "aruuznigar.log"
+
+
+def _ensure_stdio() -> None:
+    """Point missing console streams at the macOS log file."""
+    if sys.stdout is not None and sys.stderr is not None:
+        return
+    try:
+        _MAC_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        log_file = open(_MAC_LOG_PATH, "a", encoding="utf-8", buffering=1)
+    except OSError:
+        log_file = open(os.devnull, "w", encoding="utf-8")
+    if sys.stdout is None:
+        sys.stdout = log_file
+    if sys.stderr is None:
+        sys.stderr = log_file
+
+
+def _show_mac_dialog(message: str) -> None:
+    """Show a Finder dialog when the windowed macOS app cannot start."""
+    if not _WINDOWED_MAC_APP:
+        return
+    script = (
+        "on run argv\n"
+        'display dialog (item 1 of argv) with title "Aruuz Nigar" '
+        'buttons {"OK"} default button "OK" with icon caution\n'
+        "end run\n"
+    )
+    try:
+        subprocess.run(
+            ["osascript", "-", message],
+            input=script,
+            text=True,
+            check=False,
+        )
+    except OSError as exc:
+        print(f"[launcher] Could not show dialog: {exc}", file=sys.stderr)
+
+
+def _abort(message: str) -> None:
+    """Log a startup failure, tell a windowed Mac user, and exit."""
+    print(f"[launcher] {message}", file=sys.stderr)
+    if sys.exc_info()[0] is not None:
+        traceback.print_exc()
+    _show_mac_dialog(
+        "Aruuz Nigar could not start.\n\n"
+        f"{message}\n\n"
+        "Details were saved to Library/Logs/Aruuz Nigar/aruuznigar.log "
+        "in your home folder."
+    )
+    os._exit(1)
+
+
+_ensure_stdio()
 
 # ------------------------------------------------------------
 # Resolve base directory (works for PyInstaller and normal run)
@@ -39,10 +101,10 @@ REQUIRED_DIRS = [
 
 for d in REQUIRED_DIRS:
     if not d.exists():
-        raise RuntimeError(f"Required bundled directory missing: {d}")
+        _abort(f"Required bundled directory missing: {d}")
 
 if not MCP_SCRIPT.exists():
-    raise RuntimeError(f"Required MCP script missing: {MCP_SCRIPT}")
+    _abort(f"Required MCP script missing: {MCP_SCRIPT}")
 
 # ------------------------------------------------------------
 # Import Flask app AFTER paths are resolved
@@ -141,19 +203,22 @@ def run_mcp():
 # Main entry point
 # ------------------------------------------------------------
 if __name__ == "__main__":
-    print("[launcher] Launching Aruuz Nigar")
+    try:
+        print("[launcher] Launching Aruuz Nigar")
 
-    flask_thread = threading.Thread(target=run_flask, daemon=True, name="flask")
-    flask_thread.start()
+        flask_thread = threading.Thread(target=run_flask, daemon=True, name="flask")
+        flask_thread.start()
 
-    # Flask must be up before MCP tools call the API
-    wait_for_flask_ready()
+        # Flask must be up before MCP tools call the API
+        wait_for_flask_ready()
 
-    mcp_thread = threading.Thread(target=run_mcp, daemon=True, name="mcp")
-    mcp_thread.start()
+        mcp_thread = threading.Thread(target=run_mcp, daemon=True, name="mcp")
+        mcp_thread.start()
 
-    print(f"[launcher] Opening browser at {FLASK_URL}")
-    webbrowser.open(FLASK_URL)
+        print(f"[launcher] Opening browser at {FLASK_URL}")
+        webbrowser.open(FLASK_URL)
 
-    # Keep the process alive (console stays open)
-    flask_thread.join()
+        # Keep the process alive (console stays open)
+        flask_thread.join()
+    except Exception as exc:
+        _abort(str(exc))

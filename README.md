@@ -25,6 +25,18 @@ Download the executable from [**HERE**](https://github.com/tariquesani/aruuz-nig
 
 **Note**: The executable runs locally: Flask on port **5000** (web UI and API) and the MCP server on port **8765** (SSE at `http://127.0.0.1:8765/sse`). All processing stays on your machine; no external network access is required for normal use. To connect a compatible AI assistant, point it at that MCP endpoint (some releases also include a `.mcpb` bundle for tools such as Claude Desktop).
 
+### For macOS end-users
+
+This build is for Apple silicon Macs (M1 or newer). **No install, setup, or Python needed.**
+
+1. Open the [**Build macOS**](https://github.com/tariquesani/aruuz-nigar/actions/workflows/build-macos.yml) workflow and select the latest successful run.
+2. Download the **AruuzNigar-macos-arm64** artifact at the bottom of that page and unzip it. You get **Aruuz Nigar**.
+3. Double-click **Aruuz Nigar**. macOS reports that the developer cannot be verified.
+4. Open **System Settings → Privacy & Security** and click **Open Anyway** next to Aruuz Nigar, then confirm **Open**. This approval is remembered.
+5. The app stays in the Dock, starts the local servers, and opens your browser. If the browser does not open, go to `http://127.0.0.1:5000`. Choose **Quit** from the Dock icon when you are finished.
+
+The app uses the same local ports as the Windows executable: Flask on **5000** and the MCP server on **8765** (`http://127.0.0.1:8765/sse`). If it cannot start, a dialog explains the failure. Details are saved in `Library/Logs/Aruuz Nigar/aruuznigar.log` inside your home folder.
+
 ### For everyone else
 
 **Installation:**
@@ -59,7 +71,7 @@ Download the executable from [**HERE**](https://github.com/tariquesani/aruuz-nig
    ```bash
    python launcher.py
    ```
-   This starts the Flask app at `http://127.0.0.1:5000` and the MCP server at `http://127.0.0.1:8765/sse` (same behavior as the Windows executable).
+   This starts the Flask app at `http://127.0.0.1:5000` and the MCP server at `http://127.0.0.1:8765/sse` (same behavior as the Windows executable and the macOS app).
 
    For development you can run services separately: `python app.py` for the web UI only, and `python mcp/aruuznigar.py` for MCP after Flask is up. See `mcp/README.md` for the FastMCP dev inspector workflow.
 
@@ -91,7 +103,7 @@ Download the executable from [**HERE**](https://github.com/tariquesani/aruuz-nig
   - `utils/` — Text/diacritics, logging, alignment (`text.py`, `araab.py`, `aligner.py`, `meter_align.py`, `meter_summaries.py`, `logging_config.py`)
   - `meters.py`, `models.py` — Bahr definitions and data models
 - `app.py` — Flask application (Nigar web UI and `/api` routes)
-- `launcher.py` — Starts Flask + MCP together (used by `aruuznigar.exe` and recommended for local runs)
+- `launcher.py` — Starts Flask + MCP together (used by `aruuznigar.exe`, **Aruuz Nigar.app**, and recommended for local runs)
 - `serve_flask_mcp.py` — Alternate subprocess launcher for Flask + MCP
 - `mcp/` — MCP server (`aruuznigar.py`) for AI tool integration; see `mcp/README.md`
 - `web/` — Frontend
@@ -105,7 +117,8 @@ Download the executable from [**HERE**](https://github.com/tariquesani/aruuz-nig
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
 - `docs/` — MkDocs site (`index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
 - `docker-compose.yml`, `Dockerfile.main`, `Dockerfile.release` — Container deployment
-- `aruuznigar.spec` — PyInstaller spec for Windows `aruuznigar.exe`
+- `aruuznigar.spec` — PyInstaller spec for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
+- `.github/workflows/build-macos.yml` — Manual GitHub Action that builds the macOS app
 - `setup.py`, `requirements.txt` — Package install and dependencies
 
 
