@@ -248,6 +248,7 @@
 <li><strong>Ataf (عطف)</strong>: Handle conjunction “و” by merging with previous word’s cadence.</li>
 <li><strong>Word grafting</strong>: When a consonant-ending word joins a following <code>ا/آ</code> word, push alternative codes into <code>word.taqti_word_graft</code>.</li>
 <li>For each affected <code>Words</code> instance, append human-readable messages to <code>prosodic_transformation_steps</code> describing these contextual adjustments.</li>
+<li><strong>Once per line</strong>: these rules rewrite codes in place and are not idempotent — a second ataf pass would turn سخن <code>--x</code> into <code>---x</code>. Each rule records itself in <code>line.prosodic_rules_applied</code> and returns early if it has already run, so scanning a line twice (as <code>get_scansion()</code> does, once to collect meter candidates and once to find the poem's dominant bahr) leaves the codes unchanged.</li>
 </ul>
 <h3 id="stage-4-code-tree-construction">Stage 4 — Code Tree Construction</h3>
 <ul>

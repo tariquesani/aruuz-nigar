@@ -157,6 +157,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="3"><a href="#download-for-macos-end-users" class="nav-link">Download for macOS end-users</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="3"><a href="#for-everyone-else" class="nav-link">For everyone else</a>
               <ul class="nav flex-column">
               </ul>
@@ -205,6 +209,16 @@
 <h3 id="download-for-windows-end-users">Download for Windows end-users</h3>
 <p>Download the executable from <a href="https://github.com/tariquesani/aruuz-nigar/releases" target="_blank"><strong>HERE</strong></a>. Save and double-click <code>aruuznigar.exe</code>. It starts the web UI and the MCP server together, then opens your browser. If it does not, open <code>http://127.0.0.1:5000</code> manually. <strong>No install, setup, or Python needed.</strong></p>
 <p><strong>Note</strong>: The executable runs locally: Flask on port <strong>5000</strong> (web UI and API) and the MCP server on port <strong>8765</strong> (SSE at <code>http://127.0.0.1:8765/sse</code>). All processing stays on your machine; no external network access is required for normal use. To connect a compatible AI assistant, point it at that MCP endpoint (some releases also include a <code>.mcpb</code> bundle for tools such as Claude Desktop).</p>
+<h3 id="download-for-macos-end-users">Download for macOS end-users</h3>
+<p>This build is for Apple silicon Macs (M1 or newer). <strong>No install, setup, or Python needed.</strong></p>
+<ol>
+<li>Open the <a href="https://github.com/tariquesani/aruuz-nigar/actions/workflows/build-macos.yml" target="_blank"><strong>Build macOS</strong></a> workflow and select the latest successful run.</li>
+<li>Download the <strong>AruuzNigar-macos-arm64</strong> artifact at the bottom of that page and unzip it. You get <strong>Aruuz Nigar</strong>.</li>
+<li>Double-click <strong>Aruuz Nigar</strong>. macOS reports that the developer cannot be verified.</li>
+<li>Open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> next to Aruuz Nigar, then confirm <strong>Open</strong>. This approval is remembered.</li>
+<li>The app stays in the Dock, starts the local servers, and opens your browser. If the browser does not open, go to <code>http://127.0.0.1:5000</code>. Choose <strong>Quit</strong> from the Dock icon when you are finished.</li>
+</ol>
+<p>The app uses the same local ports as the Windows executable: Flask on <strong>5000</strong> and the MCP server on <strong>8765</strong> (<code>http://127.0.0.1:8765/sse</code>). If it cannot start, a dialog explains the failure. Details are saved in <code>Library/Logs/Aruuz Nigar/aruuznigar.log</code> inside your home folder.</p>
 <h3 id="for-everyone-else">For everyone else</h3>
 <p><strong>Installation:</strong>
    <strong>Clone the repository:</strong>
@@ -229,7 +243,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 <p><strong>Run Aruuz Nigar (web + MCP):</strong></p>
 <p><div class="highlight"><pre><span></span><code>python<span class="w"> </span>launcher.py
 </code></pre></div>
-   This starts the Flask app at <code>http://127.0.0.1:5000</code> and the MCP server at <code>http://127.0.0.1:8765/sse</code> (same behavior as the Windows executable).</p>
+   This starts the Flask app at <code>http://127.0.0.1:5000</code> and the MCP server at <code>http://127.0.0.1:8765/sse</code> (same behavior as the Windows executable and the macOS app).</p>
 <p>For development you can run services separately: <code>python app.py</code> for the web UI only, and <code>python mcp/aruuznigar.py</code> for MCP after Flask is up. See <code>mcp/README.md</code> for the FastMCP dev inspector workflow.</p>
 <p><strong>Docker (optional):</strong></p>
 <p><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
@@ -254,7 +268,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 <li><code>utils/</code> — Text/diacritics, logging, alignment (<code>text.py</code>, <code>araab.py</code>, <code>aligner.py</code>, <code>meter_align.py</code>, <code>meter_summaries.py</code>, <code>logging_config.py</code>)</li>
 <li><code>meters.py</code>, <code>models.py</code> — Bahr definitions and data models</li>
 <li><code>app.py</code> — Flask application (Nigar web UI and <code>/api</code> routes)</li>
-<li><code>launcher.py</code> — Starts Flask + MCP together (used by <code>aruuznigar.exe</code> and recommended for local runs)</li>
+<li><code>launcher.py</code> — Starts Flask + MCP together (used by <code>aruuznigar.exe</code>, <strong>Aruuz Nigar.app</strong>, and recommended for local runs)</li>
 <li><code>serve_flask_mcp.py</code> — Alternate subprocess launcher for Flask + MCP</li>
 <li><code>mcp/</code> — MCP server (<code>aruuznigar.py</code>) for AI tool integration; see <code>mcp/README.md</code></li>
 <li><code>web/</code> — Frontend</li>
@@ -268,7 +282,8 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 <li><code>tests/</code> — <code>test_canonical_sher_to_bahr_mapping.py</code>, <code>test_aligner.py</code>, <code>legacy/</code> (older suites)</li>
 <li><code>docs/</code> — MkDocs site (<code>index.md</code>, <code>CHANGELOG.md</code>, <code>guides/</code>, <code>api/openapi.yml</code>)</li>
 <li><code>docker-compose.yml</code>, <code>Dockerfile.main</code>, <code>Dockerfile.release</code> — Container deployment</li>
-<li><code>aruuznigar.spec</code> — PyInstaller spec for Windows <code>aruuznigar.exe</code></li>
+<li><code>aruuznigar.spec</code> — PyInstaller spec for Windows <code>aruuznigar.exe</code> and the macOS <strong>Aruuz Nigar.app</strong></li>
+<li><code>.github/workflows/build-macos.yml</code> — Manual GitHub Action that builds the macOS app</li>
 <li><code>setup.py</code>, <code>requirements.txt</code> — Package install and dependencies</li>
 </ul>
 <h2 id="notes">Notes</h2>
@@ -374,5 +389,5 @@ If you encounter issues, please report them using <a href="https://github.com/ta
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-05-26 04:30:44.219591+00:00
+Build Date UTC : 2026-12-15 05:26:57.983410+00:00
 -->
