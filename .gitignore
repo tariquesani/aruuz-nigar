@@ -110,3 +110,8 @@ RELEASING.md
 scripts/ghazal*.txt
 site/CHANGELOG/index.html
 Dockerfile.release
+
+# Ghalib scan cache (rebuilt on demand / by scripts/precompute_ghalib.py)
+aruuz/data/ghalib/cache/
+# Frontend build tooling
+frontend/node_modules/

@@ -6,6 +6,7 @@
 import logging
 
 from aruuz.utils.taqti_view import build_poem_view
+from aruuz.utils.meter_blame import blame_line
 
 logger = logging.getLogger(__name__)
 
@@ -31,7 +32,17 @@ def handle(request):
     if len(lines) > MAX_LINES:
         return ({"error": f"Please enter at most {MAX_LINES} lines"}, 400)
     try:
-        return build_poem_view(lines)
+        view = build_poem_view(lines)
+        dom = view.get("dominant")
+        if dom:
+            # which word keeps a line out of the poem's bahr, and what would fit
+            for text, line in zip(lines, view["lines"]):
+                if not line.get("fits_dominant"):
+                    try:
+                        line["blame"] = blame_line(text, dom["meter_name"])
+                    except Exception:
+                        line["blame"] = None
+        return view
     except Exception:
         logger.exception("Error in /api/taqti")
         return ({"error": "Error processing lines"}, 500)
