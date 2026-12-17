@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{% block title %}Classical Taqti View — Aruuz Nigar{% endblock %}
+
+{% block extra_head %}
+<style>
+    [x-cloak] { display: none !important; }
+
+    .tv-urdu { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; }
+    .tv-rtl { direction: rtl; }
+
+    /* ---- tabs ---- */
+    .tv-tabs .btn { min-width: 9rem; }
+
+    /* ---- line card ---- */
+    .tv-line { border: 1px solid #dee2e6; border-radius: .5rem; padding: 1rem 1rem .5rem; margin-bottom: 1.25rem; background: #fff; }
+    .tv-line.tv-misfit { border-color: #dc3545; }
+    .tv-line-text { font-size: 1.5rem; line-height: 2.6; }
+    .tv-meta { font-size: .85rem; }
+
+    /* ---- feet row ---- */
+    .tv-feet { display: flex; flex-wrap: wrap; gap: 0; align-items: stretch; }
+    .tv-foot { border-inline-start: 2px solid #2fa4e7; padding: 0 .6rem .4rem; }
+    .tv-foot:first-child { border-inline-start: none; }
+    .tv-foot.tv-caesura { border-inline-end: 4px double #6c757d; margin-inline-end: .4rem; }
+    .tv-foot-name { text-align: center; font-size: 1.15rem; color: #2fa4e7; line-height: 2.4; }
+    .tv-foot-taqti { text-align: center; font-size: 1.45rem; line-height: 2.6; white-space: nowrap; }
+    /* codes are shown right to left so each mark sits under its syllable */
+    .tv-rtl-code { direction: rtl; unicode-bidi: bidi-override; font-family: monospace; }
+    .tv-foot-code { text-align: center; color: #6c757d; font-size: .8rem; }
+
+    /* syllables and parts share one grid so parts sit under their syllables */
+    .tv-grid { display: grid; grid-auto-flow: column; direction: rtl; column-gap: 2px; }
+    .tv-syl { text-align: center; border-radius: .3rem; padding: 0 .2rem; min-width: 2.4rem; }
+    .tv-syl-long { background: #e7f1fb; }
+    .tv-syl-short { background: #fdf3e1; }
+    .tv-syl-extra { background: transparent; border: 1px dashed #999; }
+    .tv-syl-text { font-size: 1.25rem; line-height: 2.3; white-space: nowrap; }
+    .tv-syl-mark { font-size: 1.1rem; line-height: 1; color: #333; font-family: 'Segoe UI', sans-serif; }
+    .tv-syl-flex { color: #6f42c1; }
+    .tv-part { text-align: center; font-size: .78rem; line-height: 1.8; margin-top: .25rem; border-top: 3px solid; border-radius: 0 0 .25rem .25rem; }
+    .tv-part-Sk { border-color: #198754; color: #198754; }
+    .tv-part-Ss { border-color: #20c997; color: #128a65; }
+    .tv-part-Wm { border-color: #d63384; color: #b0216b; }
+    .tv-part-Wf { border-color: #fd7e14; color: #c25e05; }
+    .tv-part-H  { border-color: #adb5bd; color: #6c757d; }
+
+    /* letter pieces */
+    .tv-p-silent { color: #b5b5b5; text-decoration: line-through; text-decoration-thickness: 1px; }
+    .tv-p-dropped { color: #b5b5b5; }
+    .tv-p-wasl, .tv-p-ataf { color: #0d6efd; font-weight: 700; }
+
+    /* harakat view */
+    .tv-hk-foot { padding: 0 .6rem; border-inline-start: 2px solid #2fa4e7; }
+    .tv-hk-foot:first-child { border-inline-start: none; }
+    .tv-hk-cells { display: flex; direction: rtl; gap: .15rem; justify-content: center; }
+    .tv-hk-cell { text-align: center; min-width: 1.4rem; }
+    .tv-hk-letter { font-size: 1.3rem; line-height: 2.3; }
+    .tv-hk-mark { font-family: monospace; font-size: 1.1rem; font-weight: 700; }
+    .tv-hk-mark-moving { color: #d63384; }
+    .tv-hk-mark-still { color: #198754; }
+    .tv-hk-summary { text-align: center; color: #555; letter-spacing: .1rem; }
+
+    /* poem grid */
+    .tv-pg { border-collapse: separate; border-spacing: 2px; direction: rtl; margin: 0 auto; }
+    .tv-pg td { width: 1.6rem; height: 1.6rem; text-align: center; font-size: .8rem; border-radius: .2rem; }
+    .tv-pg .tv-pg-long { background: #2fa4e7; color: #fff; }
+    .tv-pg .tv-pg-short { background: #f7d58b; }
+    .tv-pg .tv-pg-extra { background: #fff; border: 1px dashed #999; }
+    .tv-pg .tv-pg-footstart { box-shadow: inset -3px 0 0 #333; }
+    .tv-pg .tv-pg-label { width: auto; padding-inline-start: .6rem; white-space: nowrap; font-size: 1rem; background: transparent; }
+    .tv-pg .tv-pg-head { background: transparent; color: #2fa4e7; font-size: .95rem; }
+
+    .tv-legend span { margin-inline-end: 1rem; white-space: nowrap; }
+    .tv-swatch { display: inline-block; width: .9rem; height: .9rem; border-radius: .2rem; vertical-align: middle; margin-inline-end: .25rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5" x-data="taqtiView()" x-cloak>
+    <h2 class="mb-1">Classical taqti view</h2>
+    <p class="text-muted">Each line is written out under the feet (arkān) of its bahr, the way taqtīʿ is done on paper,
+        together with the sabab/watad structure of each foot, the moving/still letter marks, and a grid of the whole poem.</p>
+
+    <form @submit.prevent="scan()" class="mb-4">
+        <textarea class="form-control tv-urdu tv-rtl" rows="4" style="font-size:1.3rem; line-height:2.4"
+                  x-model="text" placeholder="شعر یہاں لکھیں…"></textarea>
+        <div class="d-flex align-items-center mt-2 gap-2">
+            <button class="btn btn-primary" type="submit" :disabled="loading">
+                <span x-show="!loading">Scan</span>
+                <span x-show="loading">Scanning…</span>
+            </button>
+            <span class="text-danger" x-text="error"></span>
+        </div>
+    </form>
+
+    <template x-if="result">
+        <div>
+            <div class="alert alert-info tv-rtl d-flex flex-wrap align-items-center gap-3" x-show="result.dominant">
+                <span class="tv-urdu fs-5" x-text="result.dominant?.meter_name"></span>
+                <span class="text-muted" x-text="result.dominant?.meter_roman" style="direction:ltr"></span>
+                <span class="tv-urdu fs-5" x-text="(result.dominant?.feet || []).map(f => f.name).join(' ')"></span>
+            </div>
+            <div class="alert alert-warning" x-show="!result.dominant">No bahr could be found for this text.</div>
+
+            <div class="btn-group tv-tabs mb-3" role="group">
+                <button class="btn" :class="tab === 'taqti' ? 'btn-primary' : 'btn-outline-primary'" @click="tab='taqti'">Taqtīʿ</button>
+                <button class="btn" :class="tab === 'harakat' ? 'btn-primary' : 'btn-outline-primary'" @click="tab='harakat'">Harakāt / sakanāt</button>
+                <button class="btn" :class="tab === 'grid' ? 'btn-primary' : 'btn-outline-primary'" @click="tab='grid'">Poem grid</button>
+            </div>
+
+            <!-- ============ legend ============ -->
+            <div class="small text-muted mb-3 tv-legend" x-show="tab === 'taqti'">
+                <span><span class="tv-swatch" style="background:#e7f1fb"></span>long (—)</span>
+                <span><span class="tv-swatch" style="background:#fdf3e1"></span>short (◡)</span>
+                <span><span class="tv-swatch" style="border:1px dashed #999"></span>extra (zāʾid) short</span>
+                <span><span class="tv-syl-flex">purple mark</span> = flexible syllable resolved by the meter</span>
+                <span><span class="tv-p-silent tv-urdu">و</span> silent letter</span>
+                <span><span class="tv-p-dropped tv-urdu">ی</span> shortened vowel</span>
+                <span><span class="tv-p-wasl tv-urdu">ر</span> joined across words (wasl / ʿatf)</span>
+                <br>
+                <span><span class="tv-swatch" style="background:#198754"></span>sabab-e-khafīf</span>
+                <span><span class="tv-swatch" style="background:#20c997"></span>sabab-e-saqīl</span>
+                <span><span class="tv-swatch" style="background:#d63384"></span>watad-e-majmūʿ</span>
+                <span><span class="tv-swatch" style="background:#fd7e14"></span>watad-e-mafrūq</span>
+            </div>
+            <div class="small text-muted mb-3" x-show="tab === 'harakat'">
+                <span class="tv-hk-mark tv-hk-mark-moving">/</span> mutaḥarrik (moving letter) &nbsp;
+                <span class="tv-hk-mark tv-hk-mark-still">o</span> sākin (still letter). Marks run right to left under the letters,
+                as in the Arabic notation of the feet (مفاعیلن = <span class="tv-rtl-code">//o/o/o</span>).
+            </div>
+
+            <!-- ============ taqti tab ============ -->
+            <template x-if="tab === 'taqti'">
+                <div>
+                    <template x-for="line in result.lines" :key="line.line_index">
+                        <div class="tv-line" :class="{'tv-misfit': line.scanned && !line.fits_dominant}">
+                            <div class="tv-urdu tv-rtl tv-line-text" x-text="line.text"></div>
+                            <template x-if="!line.scanned">
+                                <div class="text-danger small">No bahr found for this line.</div>
+                            </template>
+                            <template x-if="line.scanned">
+                                <div>
+                                    <div class="tv-meta text-muted mb-1 tv-rtl">
+                                        <span x-show="!line.fits_dominant" class="text-danger">Does not fit the poem's bahr — shown in </span>
+                                        <span class="tv-urdu" x-text="line.meter_name"></span>
+                                        <span x-show="line.approximate" class="text-warning"> · letter split approximate</span>
+                                    </div>
+                                    <div class="tv-feet tv-rtl">
+                                        <template x-for="foot in line.feet" :key="foot.index">
+                                            <div class="tv-foot" :class="{'tv-caesura': foot.caesura_after}">
+                                                <div class="tv-urdu tv-foot-name" x-text="foot.name"></div>
+                                                <div class="tv-urdu tv-foot-taqti" x-text="foot.taqti"></div>
+                                                <div class="tv-grid" :style="gridCols(foot)">
+                                                    <template x-for="(s, si) in foot.syllables" :key="si">
+                                                        <div class="tv-syl" :class="sylClass(s)" :style="'grid-row:1; grid-column:' + (si + 1)">
+                                                            <div class="tv-urdu tv-syl-text">
+                                                                <template x-for="(p, pi) in s.pieces" :key="pi">
+                                                                    <span><span class="tv-p-silent" x-show="p.before" x-text="p.before"></span><span :class="'tv-p-' + p.style" x-text="p.t"></span><span class="tv-p-silent" x-show="p.after" x-text="p.after"></span></span>
+                                                                </template>
+                                                            </div>
+                                                            <div class="tv-syl-mark" :class="{'tv-syl-flex': s.raw === 'x'}"
+                                                                 x-text="s.weight === '=' ? '—' : '◡'"
+                                                                 :title="s.raw === 'x' ? 'flexible syllable, read as ' + (s.weight === '=' ? 'long' : 'short') : ''"></div>
+                                                        </div>
+                                                    </template>
+                                                    <template x-for="(part, pi) in foot.parts" :key="'p' + pi">
+                                                        <div class="tv-part" :class="'tv-part-' + part.type"
+                                                             :style="'grid-row:2; grid-column:' + (part.syllables[0] + 1) + ' / span ' + part.length"
+                                                             :title="part.roman">
+                                                            <span class="tv-urdu" x-text="part.urdu"></span>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                <div class="tv-foot-code tv-rtl-code mt-1" x-text="foot.code"></div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    <div class="small text-muted mt-2" x-show="line.alternatives.length">
+                                        Also scans as: <span class="tv-urdu" x-text="line.alternatives.join('، ')"></span>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- ============ harakat tab ============ -->
+            <template x-if="tab === 'harakat'">
+                <div>
+                    <template x-for="line in result.lines.filter(l => l.scanned)" :key="line.line_index">
+                        <div class="tv-line">
+                            <div class="tv-urdu tv-rtl tv-line-text" x-text="line.text"></div>
+                            <div class="tv-feet tv-rtl">
+                                <template x-for="foot in line.feet" :key="foot.index">
+                                    <div class="tv-hk-foot">
+                                        <div class="tv-urdu tv-foot-name" x-text="foot.name"></div>
+                                        <div class="tv-hk-cells">
+                                            <template x-for="(c, ci) in harakatCells(foot)" :key="ci">
+                                                <div class="tv-hk-cell">
+                                                    <div class="tv-urdu tv-hk-letter" x-text="c.t || ' '"></div>
+                                                    <div class="tv-hk-mark" :class="c.mark === '/' ? 'tv-hk-mark-moving' : 'tv-hk-mark-still'" x-text="c.mark"></div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        <div class="tv-hk-summary tv-rtl-code mt-1" x-text="harakatCells(foot).map(c => c.mark).join('')"></div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- ============ poem grid tab ============ -->
+            <template x-if="tab === 'grid'">
+                <div class="tv-line">
+                    <p class="small text-muted">One row per line, one cell per syllable (right to left).
+                        Blue = long, yellow = short, dashed = extra short. A dark edge marks the start of each foot.
+                        Lines outside the poem's bahr are marked ✗.</p>
+                    <div class="table-responsive">
+                        <table class="tv-pg">
+                            <tr x-show="result.dominant">
+                                <td class="tv-pg-label"></td>
+                                <template x-for="(f, fi) in gridHeader()" :key="fi">
+                                    <td class="tv-pg-head tv-urdu" :colspan="f.span" x-text="f.name"></td>
+                                </template>
+                            </tr>
+                            <template x-for="line in result.lines" :key="line.line_index">
+                                <tr>
+                                    <td class="tv-pg-label tv-urdu" :title="line.text"
+                                        x-text="(line.scanned && line.fits_dominant ? '' : '✗ ') + (line.line_index + 1)"></td>
+                                    <template x-for="(s, si) in (line.syllables || [])" :key="si">
+                                        <td :class="gridCellClass(line, si)" :title="s.text"
+                                            x-text="s.weight === '=' ? '2' : '1'"></td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </table>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </template>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    function taqtiView() {
+        return {
+            text: "ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے\nبہت نکلے مرے ارمان لیکن پھر بھی کم نکلے",
+            loading: false,
+            error: "",
+            result: null,
+            tab: "taqti",
+
+            async scan() {
+                this.error = "";
+                this.loading = true;
+                try {
+                    const res = await fetch("/api/taqti", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ text: this.text }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) { this.error = data.error || "Error"; this.result = null; }
+                    else { this.result = data; }
+                } catch (e) {
+                    this.error = "Could not reach the server";
+                } finally {
+                    this.loading = false;
+                }
+            },
+
+            gridCols(foot) {
+                return "grid-template-columns: repeat(" + foot.syllables.length + ", auto)";
+            },
+
+            sylClass(s) {
+                if (s.extra) return "tv-syl-extra";
+                return s.weight === "=" ? "tv-syl-long" : "tv-syl-short";
+            },
+
+            harakatCells(foot) {
+                const cells = [];
+                for (const s of foot.syllables) for (const h of s.harakat) cells.push(h);
+                return cells;
+            },
+
+            gridHeader() {
+                // foot names spanning their syllables, from the first line in the poem's bahr
+                const ref = this.result.lines.find(l => l.scanned && l.fits_dominant);
+                if (!ref) return [];
+                return ref.feet.map(f => ({ name: f.name, span: f.syllables.length }));
+            },
+
+            gridCellClass(line, si) {
+                const s = line.syllables[si];
+                const prev = si > 0 ? line.syllables[si - 1] : null;
+                const cls = [s.extra ? "tv-pg-extra" : (s.weight === "=" ? "tv-pg-long" : "tv-pg-short")];
+                if (prev && prev.foot !== s.foot) cls.push("tv-pg-footstart");
+                return cls.join(" ");
+            },
+        };
+    }
+</script>
+<script defer src="{{ url_for('static', filename='js/alpine.min.js') }}"></script>
+{% endblock %}

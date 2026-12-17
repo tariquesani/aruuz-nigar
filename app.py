@@ -208,6 +208,12 @@ def islah():
     return render_template('islah.html')
 
 
+@app.route('/taqti-view', methods=['GET'])
+def taqti_view():
+    """Classical taqti view: syllables under feet, sabab/watad, harakat, poem grid."""
+    return render_template('taqti_view.html')
+
+
 @app.route('/qafiya', methods=['GET', 'POST'])
 def kafiya():
     """
