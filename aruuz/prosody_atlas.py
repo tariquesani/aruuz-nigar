@@ -174,24 +174,44 @@ def _zihaf_name(base_code: str, code: str) -> Optional[Dict[str, str]]:
     return None
 
 
+_UNIT = {
+    "-=": ("watad_majmu", "وتدِ مجموع"),
+    "=-": ("watad_mafruq", "وتدِ مفروق"),
+    "--": ("sabab_thaqil", "سببِ ثقیل"),
+    "=": ("sabab_khafif", "سببِ خفیف"),
+    "-": ("harf", "حرف"),
+}
+
+
 def foot_units(code: str) -> List[Dict[str, str]]:
-    """Split a foot code into cords and pegs, right to left as in taqti books."""
-    units: List[Dict[str, str]] = []
+    """
+    Split a foot code into cords (sabab) and pegs (watad), first syllable
+    first. A foot holds one peg: two shorts before a long are read as a
+    lone letter + joined peg (فَ + عِلن in فَعِلن) unless the foot has a
+    peg elsewhere, when they are a heavy cord (مُتَ in متفاعلن, لَتُ in
+    مفاعلَتن). A long + short closing the foot is a split peg (لاتُ in
+    مفعولاتُ).
+    """
+    out: List[str] = []
+    has_peg = False
     i = 0
     while i < len(code):
         rest = code[i:]
-        if rest.startswith("-=") :
-            units.append({"code": "-=", "kind": "watad_majmu", "label": "وتدِ مجموع"}); i += 2
+        if rest.startswith("-="):
+            out.append("-="); has_peg = True; i += 2
         elif rest.startswith("--"):
-            units.append({"code": "--", "kind": "sabab_thaqil", "label": "سببِ ثقیل"}); i += 2
-        elif rest.startswith("=-") and (len(rest) == 2 or rest[2:3] == "="):
-            # a long followed by a short that does not start a peg: mafruq peg
-            units.append({"code": "=-", "kind": "watad_mafruq", "label": "وتدِ مفروق"}); i += 2
+            peg_later = "-=" in rest[3:]
+            if rest[1:3] == "-=" and not has_peg and not peg_later:
+                out.append("-"); i += 1
+            else:
+                out.append("--"); i += 2
+        elif rest == "=-":
+            out.append("=-"); has_peg = True; i += 2
         elif rest[0] == "=":
-            units.append({"code": "=", "kind": "sabab_khafif", "label": "سببِ خفیف"}); i += 1
+            out.append("="); i += 1
         else:
-            units.append({"code": "-", "kind": "harf", "label": "حرف"}); i += 1
-    return units
+            out.append("-"); i += 1
+    return [{"code": c, "kind": _UNIT[c][0], "label": _UNIT[c][1]} for c in out]
 
 
 # ------------------------------------------------------------- catalog ---
@@ -405,7 +425,7 @@ def _foot_name_for(units: List[str]) -> str:
     code = "".join(UNIT_CODES[u] for u in units)
     if code == "===-" and units[-1] == "F":
         return "مفعولاتُ"
-    if code == "=-==" and units[0] == "S" and units[1] == "F":
+    if code == "=-==" and units[0] == "F":
         return "فاع لاتن"
     if code == "==-=" and units[1] == "F":
         return "مستفع لن"

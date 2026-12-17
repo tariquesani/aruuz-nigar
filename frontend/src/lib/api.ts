@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Atlas, DivanIndex, GhazalFull, PoemView } from "./types";
 
 export class ApiError extends Error {
@@ -74,9 +74,13 @@ export function useLoad<T>(load: () => Promise<T>, key: unknown): Loadable<T> {
     loading: true,
   });
   const [attempt, setAttempt] = useState(0);
+  const lastKey = useRef<unknown>(key);
   useEffect(() => {
     let alive = true;
-    setState((s) => ({ data: s.data, error: null, loading: true }));
+    // a new key drops the old data (no ghazal N shown under N+1); a retry keeps it
+    const sameKey = Object.is(lastKey.current, key);
+    lastKey.current = key;
+    setState((s) => ({ data: sameKey ? s.data : null, error: null, loading: true }));
     load().then(
       (data) => alive && setState({ data, error: null, loading: false }),
       (e: unknown) =>

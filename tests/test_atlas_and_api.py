@@ -38,6 +38,29 @@ class Circles(unittest.TestCase):
         self.assertEqual(feet, {"ہزج": "-===", "رجز": "==-=", "رمل": "=-=="})
 
 
+class FootUnits(unittest.TestCase):
+    def test_classical_splits(self):
+        cases = {
+            "=-==": ["=", "-=", "="],        # فاعلاتن: فا + علا + تن
+            "=-=": ["=", "-="],              # فاعلن
+            "==-=": ["=", "=", "-="],        # مستفعلن
+            "-===": ["-=", "=", "="],        # مفاعیلن
+            "--=-=": ["--", "=", "-="],      # متفاعلن: مُتَ + فا + علن
+            "-=--=": ["-=", "--", "="],      # مفاعلَتن: مفا + عَلَ + تن
+            "--=": ["-", "-="],              # فَعِلن: فَ + عِلن
+            "--==": ["-", "-=", "="],        # فَعِلاتن
+            "=--=": ["=", "-", "-="],        # مفتعلن
+            "===-": ["=", "=", "=-"],        # مفعولاتُ ends in a split peg
+        }
+        for code, want in cases.items():
+            self.assertEqual([u["code"] for u in A.foot_units(code)], want, code)
+
+    def test_mudari_middle_foot_is_split_peg(self):
+        ring = next(c for c in A.circles() if c["name"] == "مشتبہ")
+        mudari = next(r for r in ring["rotations"] if r["bahr"] == "مضارع")
+        self.assertIn("فاع لاتن", [f["name"] for f in mudari["feet"]])
+
+
 class Catalog(unittest.TestCase):
     def test_every_regular_foot_has_a_derivation(self):
         missing = [(m["name"], d["foot"]) for m in A.atlas()["meters"]
@@ -96,6 +119,11 @@ class Endpoints(unittest.TestCase):
         self.assertEqual(self.client.get("/api/ghalib/ghazal?n=193").status_code, 200)
         self.assertEqual(self.client.get("/api/ghalib/ghazal?n=103").status_code, 404)
         self.assertEqual(self.client.get("/api/ghalib/ghazal?n=x").status_code, 400)
+
+    def test_taqti_refuses_overlong_line(self):
+        line = "ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے"
+        r = self.client.post("/api/taqti", json={"text": " ".join([line] * 6)})
+        self.assertEqual(r.status_code, 400)
 
     def test_taqti_blame(self):
         text = "ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے\nہزاروں خواہشیں ایسی کہ ہر آسمان پہ دم نکلے"

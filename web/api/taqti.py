@@ -11,6 +11,11 @@ from aruuz.utils.meter_blame import blame_line
 logger = logging.getLogger(__name__)
 
 MAX_LINES = 40
+# Scan time grows faster than line length (a misra repeated 30 times does not
+# finish in minutes), so overlong lines are refused rather than tying up a worker.
+MAX_LINE_CHARS = 120
+MAX_LINE_WORDS = 20
+MAX_BLAME_WORDS = 12
 
 
 def _get_text(req):
@@ -31,13 +36,17 @@ def handle(request):
         return ({"error": "Please enter at least one line of Urdu poetry"}, 400)
     if len(lines) > MAX_LINES:
         return ({"error": f"Please enter at most {MAX_LINES} lines"}, 400)
+    for n, line in enumerate(lines, 1):
+        if len(line) > MAX_LINE_CHARS or len(line.split()) > MAX_LINE_WORDS:
+            return ({"error": f"Line {n} is too long for one misra (at most {MAX_LINE_WORDS} words, "
+                              f"{MAX_LINE_CHARS} characters). Put each misra on its own line."}, 400)
     try:
         view = build_poem_view(lines)
         dom = view.get("dominant")
         if dom:
             # which word keeps a line out of the poem's bahr, and what would fit
             for text, line in zip(lines, view["lines"]):
-                if not line.get("fits_dominant"):
+                if not line.get("fits_dominant") and len(text.split()) <= MAX_BLAME_WORDS:
                     try:
                         line["blame"] = blame_line(text, dom["meter_name"])
                     except Exception:

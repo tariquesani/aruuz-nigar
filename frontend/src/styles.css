@@ -198,7 +198,8 @@ textarea.urdu-input {
 .unit.Wm, .unit.watad_majmu { background: var(--wm); }
 .unit.Wf, .unit.watad_mafruq { background: var(--wf); }
 .unit.H, .unit.harf { background: var(--h); }
-.units { display: inline-flex; flex-direction: row-reverse; gap: 3px; }
+/* first unit on the right, as the foot is read, in any surrounding direction */
+.units { display: inline-flex; flex-direction: row; direction: rtl; gap: 3px; }
 .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-2); }
 .legend > span { display: inline-flex; align-items: center; gap: 0.35rem; }
 
@@ -275,7 +276,7 @@ mark.radeef { background: #dbe7f3; color: inherit; border-radius: 4px; padding: 
 .meter-row { display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; padding: 0.45rem 0.2rem; border-top: 1px solid var(--line); align-items: center; color: inherit; }
 .meter-row:hover { background: #fbf6ec; text-decoration: none; }
 .meter-row .urdu { line-height: 1.9; font-size: 1.02rem; }
-.derive { display: flex; flex-direction: row-reverse; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-start; }
+.derive { display: flex; flex-direction: row; direction: rtl; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-start; }
 .derive-step { border: 1px solid var(--line); border-radius: 12px; padding: 0.5rem 0.7rem; text-align: center; background: #fffaf0; min-width: 120px; }
 .derive-step .from { color: var(--ink-3); font-family: var(--urdu); line-height: 1.9; }
 .derive-step .arrow { font-size: 0.75rem; color: var(--accent); font-weight: 600; }

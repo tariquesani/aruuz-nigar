@@ -15,7 +15,7 @@ cached in memory and in aruuz/data/ghalib/cache/ (not committed).
 """
 import hashlib
 import json
-import logging
+import os
 import threading
 from collections import OrderedDict
 from functools import lru_cache
@@ -40,7 +40,8 @@ _NOT_ENGINE = {"ghalib.py", "prosody_atlas.py", "utils/meter_summaries.py", "uti
 
 @lru_cache(maxsize=1)
 def engine_fingerprint() -> str:
-    """Short hash of every engine source file, the dictionary's size and the divan text."""
+    """Short hash of every engine source file, the dictionary's contents and the divan text.
+    Computed once per process: restart the server after changing the engine."""
     h = hashlib.sha1()
     for path in sorted(PACKAGE_DIR.rglob("*.py")):
         rel = path.relative_to(PACKAGE_DIR)
@@ -50,7 +51,7 @@ def engine_fingerprint() -> str:
         h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     db = PACKAGE_DIR / "database" / "aruuz_nigar.db"
     if db.exists():
-        h.update(str(db.stat().st_size).encode())
+        h.update(db.read_bytes())  # ~10 MB, ~40 ms once per process; size alone misses same-size edits
     if DIVAN_PATH.exists():  # an edit to the verse text also invalidates its scans
         h.update(DIVAN_PATH.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:12]
@@ -154,22 +155,38 @@ def ghazal(number: int) -> Optional[Dict[str, Any]]:
         except (OSError, ValueError):
             full = None
     if full is None:
-        prev = logging.root.manager.disable
-        logging.disable(logging.CRITICAL)
-        try:
+        # one build per ghazal at a time: a second request waits for the first
+        with _build_lock(number):
+            with _lock:
+                hit = _memory.get(number)
+            if hit is not None and hit.get("engine") == fp:
+                return hit
             full = build_ghazal(number)
-        finally:
-            logging.disable(prev)
-        try:
-            CACHE_DIR.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(full, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        except OSError:
-            pass  # read-only install: memory cache only
+            _write_atomic(path, json.dumps(full, ensure_ascii=False, separators=(",", ":")))
     with _lock:
         _memory[number] = full
         while len(_memory) > _MEMORY_LIMIT:
             _memory.popitem(last=False)
     return full
+
+
+_build_locks: Dict[int, threading.Lock] = {}
+
+
+def _build_lock(number: int) -> threading.Lock:
+    with _lock:
+        return _build_locks.setdefault(number, threading.Lock())
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    """Write via a temp file and rename, so a reader never sees half a file."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        pass  # read-only install: the memory cache still works
 
 
 @lru_cache(maxsize=1)

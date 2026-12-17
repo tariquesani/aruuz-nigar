@@ -38,6 +38,8 @@ export default function Scan() {
   const run = (t: string) => {
     const body = t.trim();
     if (!body) {
+      ctrl.current?.abort(); // or the answer for the old text would come back
+      setBusy(false);
       setResult(null);
       setError(null);
       return;

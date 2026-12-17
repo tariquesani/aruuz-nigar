@@ -24,7 +24,7 @@ export default function Ghazal() {
 
   if (!Number.isFinite(n)) return <ErrorBox error="Not a ghazal number." />;
   if (ghazal.error) return <ErrorBox error={ghazal.error} retry={ghazal.retry} />;
-  if (!ghazal.data) return <Loading lines={6} label={`Scanning ghazal ${n}`} />;
+  if (!ghazal.data || ghazal.data.number !== n) return <Loading lines={6} label={`Scanning ghazal ${n}`} />;
 
   const g = ghazal.data;
   const dom = g.view.dominant;
