@@ -115,3 +115,6 @@ Dockerfile.release
 aruuz/data/ghalib/cache/
 # Frontend build tooling
 frontend/node_modules/
+
+# frontend source (the Python "lib/" rule above is for build output)
+!frontend/src/lib/
