@@ -66,7 +66,20 @@ def clean_line(line: str) -> str:
     line = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", line)  # wiki links
     line = line.replace("*", "").replace("'''", "").replace("''", "")
     line = line.replace(" ", " ").replace("ـ", "")  # nbsp, tatweel (ـ)
-    return re.sub(r"\s+", " ", line).strip()
+    line = re.sub(r"[​‍⁠﻿]", "", line)  # zero-width marks (ZWNJ is kept)
+    return fix_spacing(re.sub(r"\s+", " ", line).strip())
+
+
+def fix_spacing(line: str) -> str:
+    """
+    Restore spaces the source drops: after ہے glued to the next word
+    ("ہےکس" -> "ہے کس") and after ، or ؟ glued to a letter. The prefix بے
+    ("بےخودی") is left alone: it is part of the word.
+    """
+    line = re.sub(r"(?<!\S)ہے(?=[ء-ۑ])", "ہے ", line)
+    line = re.sub(r"([،؟])(?=[ء-ۓ])", r"\1 ", line)
+    line = re.sub(r"(?<=\S)ے(گا|گی|گے)(?!\S)", r"ے \1", line)  # جائےگا -> جائے گا
+    return line
 
 
 def parse_page(wikitext: str, title: str) -> list:

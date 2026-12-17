@@ -40,7 +40,7 @@ _NOT_ENGINE = {"ghalib.py", "prosody_atlas.py", "utils/meter_summaries.py", "uti
 
 @lru_cache(maxsize=1)
 def engine_fingerprint() -> str:
-    """Short hash of every engine source file and the dictionary's size/mtime."""
+    """Short hash of every engine source file, the dictionary's size and the divan text."""
     h = hashlib.sha1()
     for path in sorted(PACKAGE_DIR.rglob("*.py")):
         rel = path.relative_to(PACKAGE_DIR)
@@ -51,6 +51,8 @@ def engine_fingerprint() -> str:
     db = PACKAGE_DIR / "database" / "aruuz_nigar.db"
     if db.exists():
         h.update(str(db.stat().st_size).encode())
+    if DIVAN_PATH.exists():  # an edit to the verse text also invalidates its scans
+        h.update(DIVAN_PATH.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:12]
 
 
