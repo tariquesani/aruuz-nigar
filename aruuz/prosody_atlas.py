@@ -229,6 +229,39 @@ def _ghalib_usage() -> Dict[str, List[int]]:
 
 
 @lru_cache(maxsize=1)
+def _ghalib_feet() -> Dict[int, Tuple[str, ...]]:
+    """Ghazal number -> foot names of its bahr, to tell same-named meter forms apart."""
+    try:
+        from aruuz import ghalib
+        return {r["number"]: tuple(r.get("feet") or ()) for r in ghalib.index()["ghazals"]}
+    except Exception:
+        return {}
+
+
+def _assign_ghalib(out: List[Dict[str, Any]]) -> None:
+    """
+    Give each Ghalib ghazal to exactly one catalog entry. Several patterns
+    share a name in the engine's table (sālim and makhbūn first feet, for
+    example), so a ghazal goes to the entry whose feet match its bahr's feet,
+    or to the first entry of that name when none matches.
+    """
+    feet_of = _ghalib_feet()
+    by_name: Dict[str, List[Dict[str, Any]]] = {}
+    for m in out:
+        by_name.setdefault(m["name"], []).append(m)
+    for name, entries in by_name.items():
+        if len(entries) < 2:
+            continue
+        numbers = entries[0]["ghalib"]
+        for m in entries:
+            m["ghalib"] = []
+        for n in numbers:
+            feet = feet_of.get(n, ())
+            target = next((m for m in entries if tuple(f["name"] for f in m["feet"]) == feet), entries[0])
+            target["ghalib"].append(n)
+
+
+@lru_cache(maxsize=1)
 def catalog() -> List[Dict[str, Any]]:
     try:
         from aruuz.utils.meter_summaries import METER_SUMMARIES
@@ -276,6 +309,7 @@ def catalog() -> List[Dict[str, Any]]:
             "summary": "Counted in matras rather than fixed feet: a long may stand for two shorts. "
                        "(=) marks a place where a long or two shorts may come.",
         })
+    _assign_ghalib(out)
     return out
 
 

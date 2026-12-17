@@ -93,6 +93,30 @@ The app uses the same local ports as the Windows executable: Flask on **5000** a
    results = scanner.scan_lines()
    ```
 
+## Aruuz Studio (new frontend)
+
+The studio is a React app served by the same Flask server at **`/studio`**:
+
+- **Scan**: classical taqti, layer by layer (rhythm, feet with their letters, moving/still letters), and the word that breaks a misfit line.
+- **Ghalib**: the whole *Dīwān-e-Ghālib* (273 ghazals from Urdu Wikisource), scanned, with radeef and qafiya marked.
+- **Bahr atlas**: every meter the engine knows, derived foot by foot from its sound form, with Ghalib's ghazals in each.
+- **Analysis**: Khalil's five circles, a zihaf lab, a map of meters one change apart, and Ghalib's meter statistics.
+
+The built app is committed in `web/static/studio`, so nothing extra is needed to run it. To change it:
+
+```bash
+cd frontend
+npm install
+npm run dev      # http://localhost:5173/static/studio/ , proxies /api to Flask on :5000
+npm run build    # writes web/static/studio
+```
+
+After changing the engine, refresh the Ghalib scans (about 20 s): `python scripts/precompute_ghalib.py`.
+It prints the regression figure (share of Ghalib's lines that scan in their ghazal's bahr).
+
+Docker: `docker build -t aruuz-nigar . && docker run --rm -p 5000:5000 aruuz-nigar` builds the
+studio in a Node stage and serves everything with gunicorn.
+
 ## Project Structure
 
 - `aruuz/` — Core Python library (scansion, meters, rhyme, trees)
@@ -102,6 +126,9 @@ The app uses the same local ports as the Windows executable: Flask on **5000** a
   - `rhyme/` — Ghazal rhyme (`radeef.py`, `kafiya.py`, `kafiya_dict.py`, `text_utils.py`)
   - `utils/` — Text/diacritics, logging, alignment (`text.py`, `araab.py`, `aligner.py`, `meter_align.py`, `meter_summaries.py`, `logging_config.py`)
   - `meters.py`, `models.py` — Bahr definitions and data models
+  - `meter_families.py` — bahr families and تسکینِ اوسط variants; `prosody_atlas.py` — catalog, zihafs, circles, meter graph
+  - `ghalib.py` — Ghalib corpus service (cached scans); `data/ghalib/` — divan text (CC BY-SA, see `SOURCE.md`) and index
+- `frontend/` — Aruuz Studio (React + Vite + TypeScript), built into `web/static/studio`
 - `app.py` — Flask application (Nigar web UI and `/api` routes)
 - `launcher.py` — Starts Flask + MCP together (used by `aruuznigar.exe`, **Aruuz Nigar.app**, and recommended for local runs)
 - `serve_flask_mcp.py` — Alternate subprocess launcher for Flask + MCP

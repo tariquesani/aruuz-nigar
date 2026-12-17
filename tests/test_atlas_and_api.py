@@ -48,6 +48,14 @@ class Catalog(unittest.TestCase):
         regular = [(m["pattern"], m["name"]) for m in A.catalog() if m["kind"] == "regular"]
         self.assertEqual(len(regular), len(set(regular)))
 
+    def test_each_ghalib_ghazal_counted_once(self):
+        # several patterns share a name; a ghazal must still land on one entry
+        from aruuz import ghalib
+        numbers = [n for m in A.catalog() for n in m["ghalib"]]
+        self.assertEqual(len(numbers), len(set(numbers)))
+        self.assertEqual(len(numbers), len(ghalib.index()["ghazals"]))
+        self.assertEqual(sum(f["ghalib_ghazals"] for f in A.families()), len(numbers))
+
     def test_ramal_rename(self):
         names = {m["pattern"]: [] for m in A.catalog()}
         for m in A.catalog():

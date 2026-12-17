@@ -12,7 +12,10 @@ const LINKS = [
 
 export function Layout() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // braces matter: newer browsers return a Promise from scrollTo, which React would take for a cleanup
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <div className="shell">
       <header className="topbar">

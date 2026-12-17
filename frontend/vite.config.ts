@@ -13,6 +13,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // the Flask app on :5000 answers the API and serves the Urdu font
     proxy: { "/api": "http://127.0.0.1:5000", "/static/fonts": "http://127.0.0.1:5000" },
   },
 });

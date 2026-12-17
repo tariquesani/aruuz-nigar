@@ -11,12 +11,15 @@ import Ghazal from "./pages/Ghazal";
 import Atlas from "./pages/Atlas";
 import MeterPage from "./pages/Meter";
 
+// Flask serves the built app at /studio; the Vite dev server serves it at its base path.
+const ROUTER_BASE = import.meta.env.DEV ? "/static/studio" : "/studio";
+
 // The analysis page carries the force-layout code; load it only when opened.
 const Analysis = lazy(() => import("./pages/Analysis"));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter basename="/studio">
+    <BrowserRouter basename={ROUTER_BASE}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
