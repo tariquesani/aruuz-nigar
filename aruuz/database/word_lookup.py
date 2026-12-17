@@ -6,6 +6,8 @@ Provides WordLookup class for querying SQLite database to find word scansion inf
 
 import logging
 import sqlite3
+import threading
+from pathlib import Path
 from typing import Optional
 from aruuz.models import Words
 from aruuz.utils.araab import remove_araab
@@ -17,6 +19,62 @@ silence_console_logging()
 
 # Set up logger for debug statements
 logger = logging.getLogger(__name__)
+
+# Distinct lookups cached across threads before the cache is reset.
+_CACHE_MAX = 200_000
+
+
+class _CachedCursor:
+    """Cursor that answers repeated (query, params) from a shared cache."""
+
+    def __init__(self, owner: "_CachedConnection"):
+        self._owner = owner
+        self._rows: list = []
+
+    def execute(self, query: str, params=()):
+        key = (query, tuple(params))
+        cache = self._owner.cache
+        rows = cache.get(key)
+        if rows is None:
+            rows = self._owner.conn.execute(query, params).fetchall()
+            if len(cache) >= _CACHE_MAX:
+                cache.clear()
+            cache[key] = rows
+        self._rows = rows
+        return self
+
+    def fetchall(self) -> list:
+        return list(self._rows)
+
+
+class _CachedConnection:
+    """One read-only SQLite connection per thread and database file."""
+
+    _local = threading.local()
+    _shared_cache: dict = {}
+
+    def __init__(self, db_path: str):
+        uri = "file:" + Path(db_path).resolve().as_posix() + "?mode=ro"
+        try:
+            self.conn = sqlite3.connect(uri, uri=True)
+        except sqlite3.OperationalError:
+            self.conn = sqlite3.connect(db_path)
+        self.cache = _CachedConnection._shared_cache.setdefault(db_path, {})
+
+    @classmethod
+    def for_thread(cls, db_path: str) -> "_CachedConnection":
+        conns = getattr(cls._local, "conns", None)
+        if conns is None:
+            conns = cls._local.conns = {}
+        if db_path not in conns:
+            conns[db_path] = cls(db_path)
+        return conns[db_path]
+
+    def cursor(self) -> _CachedCursor:
+        return _CachedCursor(self)
+
+    def close(self) -> None:
+        """Kept open for reuse; nothing to do."""
 
 
 class WordLookup:
@@ -41,14 +99,15 @@ class WordLookup:
         else:
             self.db_path = db_path
     
-    def _get_connection(self) -> sqlite3.Connection:
+    def _get_connection(self) -> "_CachedConnection":
         """
-        Get a SQLite database connection.
-        
-        Returns:
-            sqlite3.Connection: Database connection object
+        Get a database connection for this thread.
+
+        The dictionary is read-only, so one connection per thread is opened
+        once and reused, and identical queries are answered from a cache.
+        close() on the returned object is a no-op.
         """
-        return sqlite3.connect(self.db_path)
+        return _CachedConnection.for_thread(self.db_path)
     
     def find_word(self, word: Words) -> Words:
         """
@@ -84,7 +143,7 @@ class WordLookup:
         
         # C#: "select * from exceptions where word like @search;"
         # Note: C# uses lowercase 'word' in WHERE clause
-        query1 = "SELECT * FROM exceptions WHERE word LIKE ?"
+        query1 = "SELECT * FROM exceptions WHERE word = ? ORDER BY rowid"
         params1 = (search_word,)
         logger.debug(f"[DEBUG] find_word() executing query 1 (exceptions): '{query1}' with params: {params1}")
         cursor.execute(query1, params1)
@@ -148,8 +207,10 @@ class WordLookup:
             
             # C#: "select * from mastertable where word like @s or word like @s1 or ... or word like @s12;"
             # Build query with 13 variations: base + " 1" through " 12"
-            placeholders = " OR ".join(["word LIKE ?"] * 13)
-            query2 = f"SELECT * FROM mastertable WHERE {placeholders}"
+            # Equality (not LIKE) so the Word index is used; Urdu has no letter
+            # case and search words carry no wildcards, so results are identical.
+            placeholders = ", ".join(["?"] * 13)
+            query2 = f"SELECT * FROM mastertable WHERE word IN ({placeholders}) ORDER BY rowid"
             
             # Prepare parameters: search_word, search_word + " 1", ..., search_word + " 12"
             # C#: Parameters are @s, @s1, @s2, ..., @s12 with values: searchWord, searchWord + " 1", etc.
@@ -281,7 +342,7 @@ class WordLookup:
                 
                 # C#: "select * from Plurals where word like @s;"
                 # Note: C# uses capitalized 'Plurals' and lowercase 'word' in WHERE clause
-                query4 = "SELECT * FROM Plurals WHERE word LIKE ?"
+                query4 = "SELECT * FROM Plurals WHERE word = ? ORDER BY rowid"
                 params4 = (search_word,)
                 logger.debug(f"[DEBUG] find_word() executing query 4 (Plurals): '{query4}' with params: {params4}")
                 cursor3.execute(query4, params4)
@@ -338,7 +399,7 @@ class WordLookup:
                     
                     # C#: "select * from Variations where word like @s;"
                     # Note: C# uses capitalized 'Variations' and lowercase 'word' in WHERE clause
-                    query5 = "SELECT * FROM Variations WHERE word LIKE ?"
+                    query5 = "SELECT * FROM Variations WHERE word = ? ORDER BY rowid"
                     params5 = (search_word,)
                     logger.debug(f"[DEBUG] find_word() executing query 5 (Variations): '{query5}' with params: {params5}")
                     cursor4.execute(query5, params5)
