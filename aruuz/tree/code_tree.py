@@ -8,7 +8,8 @@ from typing import List, Optional
 from aruuz.models import codeLocation, Lines, Words, scanPath
 from aruuz.meters import (
     METERS, METERS_VARIED, RUBAI_METERS,
-    NUM_METERS, NUM_VARIED_METERS, NUM_RUBAI_METERS, USAGE
+    NUM_METERS, NUM_VARIED_METERS, NUM_RUBAI_METERS, USAGE,
+    DUPLICATE_METER_INDICES,
 )
 from aruuz.tree.pattern_tree import PatternTree
 
@@ -923,11 +924,11 @@ class CodeTree:
             # No meters specified - add all meters
             # First add meters with usage == 1
             for i in range(NUM_METERS):
-                if USAGE[i] == 1:
+                if USAGE[i] == 1 and i not in DUPLICATE_METER_INDICES:
                     indices.append(i)
             # Then add meters with usage == 0
             for i in range(NUM_METERS):
-                if USAGE[i] == 0:
+                if USAGE[i] == 0 and i not in DUPLICATE_METER_INDICES:
                     indices.append(i)
             # Finally add rubai meters
             for i in range(NUM_METERS, NUM_METERS + NUM_RUBAI_METERS):

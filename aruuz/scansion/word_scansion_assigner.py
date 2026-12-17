@@ -5,7 +5,7 @@ Service class for assigning scansion codes to words.
 Handles database lookup, heuristics fallback, and compound word splitting.
 """
 
-from typing import Optional
+from typing import List, Optional
 
 from aruuz.database.word_lookup import WordLookup
 from aruuz.utils.araab import remove_araab
@@ -86,6 +86,28 @@ class WordScansionAssigner:
         if not word.db_lookup_successful:
             word.fallback_used = True
         code = compute_scansion(word)
+
+        # Strategy 2b: derive from a dictionary form (امتحاں from امتحان,
+        # بیتابی from بیتاب). Added in front of the heuristic code, which is
+        # kept as an alternative so no previous match is lost.
+        # Words that already got two heuristic readings (length_five_scan's
+        # dual readings, e.g. روکیے) are left to that mechanism.
+        derived = (
+            self._derived_codes(word)
+            if self.word_lookup is not None and not word.scan_alternate_codes
+            else []
+        )
+        if derived:
+            word.code = []
+            for c in derived + ([code] if code else []):
+                if c and c not in word.code:
+                    word.code.append(c)
+            for alt in word.scan_alternate_codes:
+                if alt and alt not in word.code:
+                    word.code.append(alt)
+            word.assignment_method = "derived_from_dictionary"
+            word.scansion_generation_steps.append(f"DERIVED_FROM_DICTIONARY_FORM:codes={','.join(derived)}")
+            return word
         
         # Strategy 3: Try compound word splitting if heuristics failed
         # C#: if (stripped.Length > 4 && code.Equals(""))
@@ -127,6 +149,81 @@ class WordScansionAssigner:
         
         return word
     
+    # Vowel-initial suffixes: (suffix, weight after a consonant-final base,
+    # weight after a vowel-final base). Word-final vowels are flexible (x).
+    _VOWEL_SUFFIXES = (
+        ("ئیے", "-x", "-x"),
+        ("یئے", "-x", "-x"),
+        ("یے", "-x", "-x"),
+        ("ئے", None, "x"),
+        ("ئی", None, "x"),
+        ("ی", "x", None),
+        ("ے", "x", None),
+    )
+    _VOWEL_LETTERS = "اآوےیۓئ"
+
+    def _lookup_codes(self, bare: str) -> List[str]:
+        from aruuz.database.word_lookup import is_known_word
+        if len(bare) < 2 or not is_known_word(bare):
+            return []
+        probe = Words()
+        probe.word = bare
+        try:
+            found = self.word_lookup.find_word(probe)
+        except Exception:
+            return []
+        if not found.id:
+            return []
+        codes = [c for c in found.code if c]
+        if not codes and found.taqti:
+            c = compute_scansion(found)
+            codes = [c] if c else []
+        return codes
+
+    def _derived_codes(self, word: Words) -> List[str]:
+        """
+        Codes for a word missing from the dictionary, derived from a form
+        that is there. Returns [] if no rule applies.
+
+        - final ں: امتحاں -> امتحان (x-=-), dropping the final consonant: x-=
+        - vowel suffix on a known base: بیتاب (==-) + ی -> ===;
+          بیخود (==) + ی -> =-x (the closing consonant opens the suffix);
+          آرزو (=-=) + ئے -> =-=x
+        """
+        bare = remove_araab(word.word or "")
+        out: List[str] = []
+        # spelling variants of the polite verb ending: کیجیئے / کیجئے -> کیجیے
+        for variant_end in ("یئے", "ئیے", "ئے"):
+            if bare.endswith(variant_end) and len(bare) > 4 and not bare.endswith("ائے"):
+                alt = bare[: -len(variant_end)] + "یے"
+                if alt != bare:
+                    out = self._lookup_codes(alt)
+                    if out:
+                        return out
+        if len(bare) >= 3 and bare.endswith("ں"):
+            for c in self._lookup_codes(bare[:-1] + "ن"):
+                out.append(c[:-1] if c.endswith("-") and len(c) > 1 else c)
+            if out:
+                return out
+        for suffix, after_consonant, after_vowel in self._VOWEL_SUFFIXES:
+            if not bare.endswith(suffix) or len(bare) - len(suffix) < 2:
+                continue
+            base = bare[: -len(suffix)]
+            vowel_final = base[-1] in self._VOWEL_LETTERS
+            weight = after_vowel if vowel_final else after_consonant
+            if weight is None:
+                continue
+            for c in self._lookup_codes(base):
+                if vowel_final:
+                    out.append(c + weight)
+                elif c.endswith("-"):
+                    out.append(c[:-1] + weight[-1] if len(weight) == 1 else c[:-1] + weight)
+                else:
+                    out.append(c[:-1] + "-" + weight[-1] if len(weight) == 1 else c[:-1] + "-" + weight)
+            if out:
+                return list(dict.fromkeys(out))
+        return []
+
     def _apply_db_variations(self, word: Words) -> Words:
         """
         Apply special 3-character word handling for DB results.

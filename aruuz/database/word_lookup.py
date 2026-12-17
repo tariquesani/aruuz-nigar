@@ -458,3 +458,19 @@ class WordLookup:
             logger.debug(f"  - is_varied: {word.is_varied}")
         return word
 
+
+def is_known_word(word: str, db_path: Optional[str] = None) -> bool:
+    """
+    True if the word, without diacritics, is in any dictionary table.
+
+    Cheap after the first call per word: answered from the shared query cache.
+    """
+    bare = remove_araab(word or "").strip()
+    if not bare:
+        return False
+    conn = _CachedConnection.for_thread(db_path or get_db_path())
+    cur = conn.cursor()
+    for table in ("exceptions", "mastertable", "Plurals", "Variations"):
+        if cur.execute(f"SELECT 1 FROM {table} WHERE word = ? LIMIT 1", (bare,)).fetchall():
+            return True
+    return False

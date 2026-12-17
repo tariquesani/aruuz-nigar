@@ -19,6 +19,16 @@ _STRIP_CHARS = [
 ]
 
 
+# Precomposed or Arabic letter forms -> the forms used in the dictionary.
+_LETTER_FOLD = str.maketrans({
+    "\u06D3": "\u0626\u06D2",  # ۓ  -> ئے
+    "\u06C0": "\u06C1\u0654",  # ۀ  -> ۂ (heh + hamza: izafat)
+    "\u0643": "\u06A9",         # ك  -> ک
+    "\u064A": "\u06CC",         # ي  -> ی
+    "\u0647": "\u06C1",         # ه  -> ہ
+})
+
+
 def clean_word(word: str) -> str:
     """
     Clean an Urdu word by applying character-level replacements.
@@ -26,11 +36,23 @@ def clean_word(word: str) -> str:
     - Replace final ئ with یٔ
     - Replace ا + madd (\u0653) with آ
     - Replace \u06C2 with \u06C1\u0654
+    - Fold ۓ, ۀ and Arabic ك ي ه into Urdu forms (_LETTER_FOLD)
+    - Move a word-final izafat zer after a shadda
     """
     if not word:
         return ""
 
     cleaned = word
+
+    # Fold letter forms the dictionary does not use into the forms it does.
+    # Without this, words typed with them miss the lookup and fall back to
+    # heuristics (e.g. براۓ scanned -=- instead of -=x).
+    cleaned = cleaned.translate(_LETTER_FOLD)
+
+    # A word-final shadda after the izafat zer (قِّ) hides the zer from the
+    # izafat check, which looks at the last mark. Put the zer last (قِّ -> قِّ).
+    if cleaned.endswith("\u0650\u0651"):
+        cleaned = cleaned[:-2] + "\u0651\u0650"
 
     # If word ends with ئ, replace with یٔ
     if cleaned.endswith("ئ"):

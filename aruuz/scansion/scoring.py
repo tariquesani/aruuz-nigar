@@ -63,6 +63,26 @@ METER_PREFERENCE = {
 }
 
 
+def meter_preference(meter_name: str) -> float:
+    """
+    Preference weight for a full meter name.
+
+    Keys of METER_PREFERENCE may be a full name ("رمل مثمن محذوف") or a
+    family prefix ("رمل مثمن", "کامل"). Exact match wins; otherwise the
+    longest key that starts the name, on a word boundary. Before this, a
+    plain .get() meant the prefix keys never matched any real meter.
+    """
+    if not meter_name:
+        return 0.0
+    if meter_name in METER_PREFERENCE:
+        return METER_PREFERENCE[meter_name]
+    best_len, best = -1, 0.0
+    for key, weight in METER_PREFERENCE.items():
+        if meter_name.startswith(key + " ") and len(key) > best_len:
+            best_len, best = len(key), weight
+    return best
+
+
 class MeterResolver:
     """
     Stateless class for scoring and resolving meters.
@@ -287,7 +307,7 @@ class MeterResolver:
                     final_meter = tied_individuals[0]
                 else:
                     # Tie among non-special meters → METER_PREFERENCE.
-                    final_meter = max(tied_individuals, key=lambda m: METER_PREFERENCE.get(m, 0.0))
+                    final_meter = max(tied_individuals, key=lambda m: meter_preference(m))
             else:
                 # Only groups. Tie: group vs group → بحرِ ہندی wins.
                 winner_bahr = (
@@ -347,7 +367,7 @@ class MeterResolver:
             else:
                 final_meter = max(
                     candidates,
-                    key=lambda m: METER_PREFERENCE.get(m, 0.0)
+                    key=lambda m: meter_preference(m)
                 )
 
             # Log final dominance selection with all scores
@@ -362,7 +382,7 @@ class MeterResolver:
         ):
             final_meter = max(
                 spanning_regular,
-                key=lambda m: (c[m], METER_PREFERENCE.get(m, 0.0)),
+                key=lambda m: (c[m], meter_preference(m)),
             )
             explain_logger = get_explain_logger()
             explain_logger.info(

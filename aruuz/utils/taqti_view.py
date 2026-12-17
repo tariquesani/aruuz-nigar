@@ -411,16 +411,50 @@ def _join_taqti(syls: List[Dict[str, Any]]) -> str:
     return out
 
 
+def _choose_poem_meter(per_line: List[List[Any]], engine_choice: Optional[str]) -> Optional[str]:
+    """
+    Pick the poem's meter by distinct lines, counting تسکینِ اوسط variants.
+
+    Start from the engine's choice. Another regular meter replaces it only
+    if strictly more lines fit that meter's family (the meter itself or a
+    تسکینِ اوسط sibling). Lines are counted once, however many scan paths
+    they have.
+    """
+    from aruuz.meter_families import sibling_names
+    from aruuz.meters import SPECIAL_METER_NAMES
+
+    line_sets = [{r.meter_name for r in res if r.meter_name} for res in per_line]
+
+    def family_fit(name: str) -> int:
+        fam = {name} | set(sibling_names(name))
+        return sum(1 for names in line_sets if names & fam)
+
+    def exact_fit(name: str) -> int:
+        return sum(1 for names in line_sets if name in names)
+
+    best = engine_choice
+    best_key = (family_fit(best), exact_fit(best)) if best else (0, 0)
+    candidates = {n for names in line_sets for n in names if n not in SPECIAL_METER_NAMES}
+    for name in sorted(candidates):
+        key = (family_fit(name), exact_fit(name))
+        if key[0] > best_key[0] or (key[0] == best_key[0] and best is None):
+            best, best_key = name, key
+    return best
+
+
 def build_poem_view(lines: List[str], scanner: Any = None) -> Dict[str, Any]:
     """
     Scan a poem and build the classical taqti view for every line.
 
-    The poem's meter is chosen by the engine's own dominant-meter step; each
-    line is then shown in that meter (or in its own best meter if it does
-    not fit, flagged with fits_dominant = False).
+    The poem's meter starts from the engine's dominant-meter step and is
+    then checked by distinct lines, counting تسکینِ اوسط variants (see
+    _choose_poem_meter). Each line is shown in that meter; else in a
+    تسکین variant of it (fit = "variant"); else in its own first meter
+    (fit = "other"). A line with no meter at all has fit = "none".
     """
     from aruuz.models import Lines
     from aruuz.scansion import Scansion
+    from aruuz.meter_families import sibling_names
 
     scanner = scanner or Scansion()
     per_line: List[List[Any]] = []
@@ -430,37 +464,48 @@ def build_poem_view(lines: List[str], scanner: Any = None) -> Dict[str, Any]:
         per_line.append(res)
         all_results.extend(res)
 
-    dominant = scanner.resolve_dominant_meter(all_results) if all_results else []
-    dominant_name = dominant[0].meter_name if dominant else None
+    engine = scanner.resolve_dominant_meter(all_results) if all_results else []
+    engine_name = engine[0].meter_name if engine else None
+    dominant_name = _choose_poem_meter(per_line, engine_name)
+    siblings = sibling_names(dominant_name) if dominant_name else frozenset()
 
     views: List[Dict[str, Any]] = []
+    dominant_so = None
     for idx, (text, res) in enumerate(zip(lines, per_line)):
-        chosen = None
-        fits = False
+        chosen, fit = None, "none"
         if dominant_name:
             same = [r for r in res if r.meter_name == dominant_name]
             if same:
-                chosen, fits = same[0], True
+                chosen, fit = same[0], "exact"
+                dominant_so = dominant_so or same[0]
+            else:
+                var = [r for r in res if r.meter_name in siblings]
+                if var:
+                    chosen, fit = var[0], "variant"
         if chosen is None and res:
-            chosen = res[0]
+            chosen, fit = res[0], "other"
         if chosen is None:
-            views.append({"text": text, "line_index": idx, "scanned": False,
+            views.append({"text": text, "line_index": idx, "scanned": False, "fit": "none",
                           "fits_dominant": False, "alternatives": []})
             continue
         view = build_line_view(chosen)
         view["scanned"] = True
-        view["fits_dominant"] = fits
+        view["fit"] = fit
+        view["fits_dominant"] = fit in ("exact", "variant")
         view["alternatives"] = sorted({r.meter_name for r in res if r.meter_name != chosen.meter_name})
         views.append(view)
 
     dom: Optional[Dict[str, Any]] = None
-    if dominant:
-        so = dominant[0]
-        codes, names, caesura, roman = _meter_feet(so)
+    if dominant_so is None and dominant_name:
+        dominant_so = next((r for r in all_results if r.meter_name == dominant_name), None)
+    if dominant_so is not None:
+        codes, names, caesura, roman = _meter_feet(dominant_so)
         dom = {
             "meter_name": dominant_name,
             "meter_roman": roman,
             "feet": [{"name": n, "code": c, "parts": foot_parts(c, n)} for c, n in zip(codes, names)],
             "caesura_after": caesura,
+            "engine_choice": engine_name,
+            "variants": sorted(siblings),
         }
     return {"dominant": dom, "lines": views}
