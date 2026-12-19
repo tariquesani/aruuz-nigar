@@ -35,7 +35,7 @@ _lock = threading.Lock()
 
 # Files that do not change how a line scans (kept out of the fingerprint so
 # editing them does not throw the scan cache away).
-_NOT_ENGINE = {"ghalib.py", "prosody_atlas.py", "utils/meter_summaries.py", "utils/logging_config.py"}
+_NOT_ENGINE = {"ghalib.py", "poets.py", "feedback.py", "prosody_atlas.py", "utils/meter_summaries.py", "utils/logging_config.py"}
 
 
 @lru_cache(maxsize=1)

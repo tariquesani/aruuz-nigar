@@ -68,6 +68,12 @@ class WordScansionAssigner:
                     word.db_lookup_successful = True
                     # Apply special 3-character word handling
                     word = self._apply_db_variations(word)
+                    # سمجھیے (sa-ma-jhi-ye), رکھیو (rakh-yo / ra-khi-yo)
+                    for alt in self._verb_codes(word)[1]:
+                        if alt not in word.code:
+                            word.code.append(alt)
+                            word.scansion_generation_steps.append(f"VERB_STEM_READING:code={alt}")
+                    self._add_rule_readings(word)
                     # Log successful code assignment from database
                     if len(word.code) > 0:
                         word.assignment_method = "database"
@@ -90,13 +96,22 @@ class WordScansionAssigner:
         # Strategy 2b: derive from a dictionary form (امتحاں from امتحان,
         # بیتابی from بیتاب). Added in front of the heuristic code, which is
         # kept as an alternative so no previous match is lost.
-        # Words that already got two heuristic readings (length_five_scan's
-        # dual readings, e.g. روکیے) are left to that mechanism.
-        derived = (
-            self._derived_codes(word)
-            if self.word_lookup is not None and not word.scan_alternate_codes
-            else []
-        )
+        # Heuristic dual readings (length_five_scan's, e.g. روکیے) stay as
+        # alternatives after the derived codes.
+        derived = self._derived_codes(word) if self.word_lookup is not None else []
+        if derived and word.scan_alternate_codes:
+            # keep the heuristic pair first; add a derived reading only when
+            # neither covers it (کھینچا: کھینچ + ا gives =x, two syllables)
+            word.code = []
+            for c in ([code] if code else []) + list(word.scan_alternate_codes):
+                if c and c not in word.code:
+                    word.code.append(c)
+            extra = [d for d in derived if not any(self._covers(c, d) for c in word.code)]
+            word.code.extend(extra)
+            if extra:
+                word.assignment_method = "derived_from_dictionary"
+                word.scansion_generation_steps.append(f"DERIVED_FROM_DICTIONARY_FORM:codes={','.join(extra)}")
+            return word
         if derived:
             word.code = []
             for c in derived + ([code] if code else []):
@@ -109,6 +124,20 @@ class WordScansionAssigner:
             word.scansion_generation_steps.append(f"DERIVED_FROM_DICTIONARY_FORM:codes={','.join(derived)}")
             return word
         
+        # Verb stems (سمجھ، ٹپک، نکل، رکھ): the stem keeps its own weight
+        # before a consonant ending, sa-majh-te (-==), never sam-jha-te.
+        verb_first, verb_alts = self._verb_codes(word)
+        if verb_first:
+            word.scansion_generation_steps.append(f"VERB_STEM_READING:codes={','.join(verb_first)}")
+            code = verb_first[0]
+            word.scan_alternate_codes = list(verb_first[1:]) + [c for c in word.scan_alternate_codes if c not in verb_first]
+        # A partly vowelled word (کُھلتا، اُگتی، گِھستا) can be misread from
+        # its marks; the bare spelling's reading is offered beside it.
+        bare_alt = self._bare_spelling_code(word) if code and not verb_first else None
+        if bare_alt and bare_alt != code and bare_alt not in word.scan_alternate_codes:
+            word.scan_alternate_codes = [bare_alt] + list(word.scan_alternate_codes)
+            word.scansion_generation_steps.append(f"BARE_SPELLING_READING:code={bare_alt}")
+
         # Strategy 3: Try compound word splitting if heuristics failed
         # C#: if (stripped.Length > 4 && code.Equals(""))
         stripped = remove_araab(word.word)
@@ -134,6 +163,27 @@ class WordScansionAssigner:
         for alt in word.scan_alternate_codes:
             if alt and alt not in word.code:
                 word.code.append(alt)
+        # Noon ghunna: a ن between a long vowel and a consonant is usually
+        # nasal and weighs nothing (کھینچا = khee(n)-chaa, پانچ, باندھ).
+        # Offered as another reading; the meter picks.
+        if code:
+            for alt in self._ghunna_codes(word):
+                if alt not in word.code:
+                    word.code.append(alt)
+                    word.scansion_generation_steps.append(f"NOON_GHUNNA_READING:code={alt}")
+            for alt in verb_alts:
+                if alt not in word.code:
+                    word.code.append(alt)
+                    word.scansion_generation_steps.append(f"VERB_STEM_READING:code={alt}")
+            self._add_rule_readings(word)
+            # Compound of two dictionary words (دردمند = درد + مند = =-=):
+            # each part keeps its own weight, so the cluster at the join is
+            # read as in درد. Offered beside the heuristic reading.
+            for alt, first, second in self._compound_alternatives(word):
+                if alt not in word.code and not any(self._allows(c, alt) for c in word.code):
+                    word.code.append(alt)
+                    word.scansion_generation_steps.append(
+                        f"COMPOUND_READING:first_part={first},second_part={second},code={alt}")
         
         # Set assignment method for heuristic path
         if word.assignment_method is None:
@@ -159,6 +209,7 @@ class WordScansionAssigner:
         ("ئی", None, "x"),
         ("ی", "x", None),
         ("ے", "x", None),
+        ("ا", "x", None),
     )
     _VOWEL_LETTERS = "اآوےیۓئ"
 
@@ -180,6 +231,44 @@ class WordScansionAssigner:
             codes = [c] if c else []
         return codes
 
+    @staticmethod
+    def _covers(have: str, new: str) -> bool:
+        """True if reading `have` already allows everything `new` does."""
+        return len(have) == len(new) and all(h == n or h == "x" or n == "x" for h, n in zip(have, new))
+
+    @staticmethod
+    def _allows(have: str, new: str) -> bool:
+        """True if reading `have` allows every weight `new` does (stricter than _covers)."""
+        return len(have) == len(new) and all(h == n or h == "x" for h, n in zip(have, new))
+
+    _GHUNNA_RE = None
+
+    def _ghunna_codes(self, word: Words) -> List[str]:
+        """Readings of an unknown word with an inner ن taken as noon ghunna."""
+        import re
+        if WordScansionAssigner._GHUNNA_RE is None:
+            # a long vowel letter (ا و ی ے), then ن with no vowel mark, then a
+            # consonant it nasalises before (چ ج گ ک د ڈ ٹ ت س پ). Not before
+            # ب or ش, where ن is usually a real consonant (جانب، دانش).
+            WordScansionAssigner._GHUNNA_RE = re.compile(
+                "(?<=[\u0627\u0648\u06cc\u06d2])\u0646(?![\u064b-\u065f\u0670])"
+                "(?=[\u0686\u062c\u06af\u06a9\u062f\u0688\u0679\u062a\u0633\u067e])"
+            )
+        text = word.word or ""
+        out: List[str] = []
+        for m in WordScansionAssigner._GHUNNA_RE.finditer(text):
+            if m.start() < 2:  # ان، ین at the start are not ghunna carriers
+                continue
+            probe = Words()
+            probe.word = text[: m.start()] + text[m.end():]
+            try:
+                c = compute_scansion(probe)
+            except Exception:
+                c = ""
+            if c and c not in out:
+                out.append(c)
+        return out
+
     def _derived_codes(self, word: Words) -> List[str]:
         """
         Codes for a word missing from the dictionary, derived from a form
@@ -200,6 +289,23 @@ class WordScansionAssigner:
                     out = self._lookup_codes(alt)
                     if out:
                         return out
+        # izafat written on a hamza after a consonant: تریاکئِ = تریاکی + اضافت
+        # (tir-yaa-ki-ye). Codes of the ی-form; the izafat rule then turns its
+        # long final ی into a short one and adds the izafat syllable.
+        if len(bare) >= 4 and bare.endswith("ئ") and bare[-2] not in self._VOWEL_LETTERS:
+            base = bare[:-1] + "ی"
+            out = self._lookup_codes(base)
+            if not out:
+                # the ی-form may itself be derived (پریشانی = پریشان + ی)
+                probe = Words()
+                probe.word = base
+                # or only guessable by spelling rules, which read the plain
+                # ی-form better than the hamza spelling (جانکاہی، دلفریبی)
+                probe = self.assign_code_to_word(probe)
+                out = [c for c in probe.code if c]
+            if out:
+                word.scansion_generation_steps.append("IZAFAT_HAMZA_AFTER_CONSONANT:base=" + bare[:-1] + "ی")
+                return out
         if len(bare) >= 3 and bare.endswith("ں"):
             for c in self._lookup_codes(bare[:-1] + "ن"):
                 out.append(c[:-1] if c.endswith("-") and len(c) > 1 else c)
@@ -563,6 +669,196 @@ class WordScansionAssigner:
         
         return wrd
     
+    # Endings that start with a consonant (تا تی تے نا نی نے, with ں)
+    _VERB_CONS_SUFFIXES = ("تیں", "نیں", "تا", "تی", "تے", "نا", "نی", "نے")
+    _NOT_STEM = set("اآویےیۓئہءع")
+
+    def _verb_stem_code(self, stem: str) -> str:
+        """'-=' for a samajh-type stem, '=' for a rakh-type stem, else ''."""
+        codes = self._lookup_codes(stem)
+        if codes:
+            for c in codes:
+                if c in ("-=", "="):
+                    return c
+            return ""
+        letters = stem.replace("\u06BE", "")
+        if len(letters) == 3 and not (set(letters) & self._NOT_STEM):
+            return "-="
+        return ""
+
+    def _verb_codes(self, word: Words):
+        """
+        Readings of a verb built on a known stem. Returns (replace, extra):
+        `replace` overrides the heuristic code, `extra` is offered beside it.
+
+        - stem + تا/تی/تے/نا/نی/نے: the stem keeps its weight; سمجھتے is
+          sa-majh-te (-=x), ٹپکتی ṭa-pak-tī.
+        - samajh-type stem + یے: سمجھیے is sa-ma-jhi-ye (---x).
+        - rakh-type stem + یو: رکھیو is rakh-yo (=x) or ra-khi-yo (--x).
+        """
+        if self.word_lookup is None:
+            return [], []
+        bare = remove_araab(word.word)
+        if len(bare) < 4:
+            return [], []
+        for suf in self._VERB_CONS_SUFFIXES:
+            if bare.endswith(suf) and len(bare) > len(suf) + 1:
+                stem = bare[: -len(suf)]
+                sc = self._verb_stem_code(stem)
+                if sc == "-=":
+                    return [sc + "x"], []
+                break
+        if bare.endswith("یے") and len(bare) > 4:
+            if self._verb_stem_code(bare[:-2]) == "-=":
+                return [], ["---x"]
+        if bare.endswith("یو") and len(bare) > 3:
+            if self._verb_stem_code(bare[:-2]) == "=":
+                return [], ["=x", "--x"]
+        return [], []
+
+    def _bare_spelling_code(self, word: Words) -> str:
+        """Heuristic code of the word without its vowel marks, if it has any."""
+        bare = remove_araab(word.word)
+        if bare == word.word or len(bare) < 3:
+            return ""
+        probe = Words()
+        probe.word = bare
+        try:
+            c = compute_scansion(probe)
+        except Exception:
+            return ""
+        return c or ""
+
+    # ---- readings from rules given by the project's prosodist -------------
+    _VOWEL_LETTERS = set("اآویےۓئہءع")
+
+    def _stem_codes(self, stem: str) -> List[str]:
+        """Dictionary codes of a stem, else its heuristic code."""
+        codes = list(dict.fromkeys(self._lookup_codes(stem)))
+        if codes:
+            return codes
+        if len(stem) < 2:
+            return []
+        probe = Words()
+        probe.word = stem
+        try:
+            c = compute_scansion(probe)
+        except Exception:
+            return []
+        return [c] if c else []
+
+    def _rule_readings(self, word: Words) -> List[tuple]:
+        """
+        (code, rule) readings from these rules:
+
+        - X + ور (نامور naam-war, جانور): X keeps its weight, ور is long.
+        - X و Y, waw of joining (سروپا sa-ro-paa, حشرونشر hash-ro-nashr): X's
+          last consonant takes the و as a short syllable.
+        - plural ان with izafat (شہیدانِ sha-hee-daa-ne, ساکنانِ saa-ki-naa-ne):
+          the stem's last consonant opens a long syllable with ا; ن is left as
+          a lone consonant (-), which the line's izafat rule turns into the zer
+          syllable.
+        - ائیاں (آرائیاں aa-raa-i-yaan): ئی short, یاں long.
+        - ائیے (ہوجائیے ho-jaa-i-ye, فرمائیے): ئی short, یے long.
+        - word in ہ + گی (برہنگی ba-rah-na-gī): the short a before گی stays.
+        - consonant + یہ after a long vowel (ناصیہ naa-si-yah, غالیہ): both
+          last syllables may be short or long.
+        """
+        bare = remove_araab(word.word).replace("\u06BE", "")
+        out: List[tuple] = []
+
+        def add(code, rule):
+            if code and (code, rule) not in out:
+                out.append((code, rule))
+
+        def long_last(c):
+            return c[:-1] + "=" if c and c[-1] in "x-" else c
+
+        # X + ور
+        if len(bare) >= 4 and bare.endswith("ور"):
+            for c in self._lookup_codes(bare[:-2]):
+                add(c + "=", "SUFFIX_WAR")
+        # waw of joining
+        for i in range(2, len(bare) - 1):
+            if bare[i] != "و":
+                continue
+            x, y = bare[:i], bare[i + 1:]
+            if len(y) < 2 or x[-1] in self._VOWEL_LETTERS:
+                continue
+            cx, cy = self._lookup_codes(x), self._lookup_codes(y)
+            for a in dict.fromkeys(cx):
+                a2 = a[:-1] + "--" if a.endswith(("=", "x")) else a
+                for b in dict.fromkeys(cy):
+                    add(a2 + b, "WAW_OF_JOINING")
+        # plural ان + izafat
+        if word.word.endswith("\u0650") and len(bare) >= 4 and bare.endswith("ان"):
+            for c in self._stem_codes(bare[:-2]):
+                if c.endswith("-"):
+                    add(c[:-1] + "=" + "-", "PLURAL_AAN_IZAFAT")
+                elif c.endswith(("=", "x")):
+                    add(c[:-1] + "-=" + "-", "PLURAL_AAN_IZAFAT")
+        # ائیاں
+        if len(bare) >= 5 and bare.endswith("ائیاں"):
+            for c in self._stem_codes(bare[:-4]):
+                add(long_last(c) + "-=", "AAIYAAN")
+        # ائیے
+        if len(bare) >= 4 and bare.endswith("ائیے"):
+            stem = bare[:-3]
+            codes = self._lookup_codes(stem)
+            if not codes and stem.endswith("جا") and len(stem) > 2:
+                codes = [long_last(c) + "=" for c in self._stem_codes(stem[:-2])]
+            for c in dict.fromkeys(codes or self._stem_codes(stem)):
+                add(long_last(c) + "-=", "AAIYE")
+        # word in ہ + گی (برہنہ → برہنگی ba-rah-na-gī, تشنہ → تشنگی): the ہ's
+        # short a stays before گی
+        if len(bare) >= 4 and bare.endswith("گی"):
+            for c in dict.fromkeys(self._lookup_codes(bare[:-2] + "ہ")):
+                if len(c) >= 2:
+                    add(c[:-1] + "-" + "x", "HAH_PLUS_GI")
+        # consonant + یہ
+        if len(bare) >= 4 and bare.endswith("یہ") and bare[-3] not in self._VOWEL_LETTERS:
+            for c in self._stem_codes(bare[:-2]):
+                if c.endswith("-") and len(c) >= 2:
+                    add(c[:-1] + "xx", "FINAL_YAH")
+        return out
+
+    def _add_rule_readings(self, word: Words) -> None:
+        for code, rule in self._rule_readings(word):
+            if not any(self._allows(c, code) for c in word.code):
+                word.code.append(code)
+                word.scansion_generation_steps.append(f"RULE_READING:{rule}:code={code}")
+
+    def _compound_alternatives(self, word: Words, limit: int = 3):
+        """
+        Readings of a non-dictionary word as two dictionary words joined.
+
+        Only splits where both parts are dictionary words: the first at least
+        2 letters, the second at least 3 (دل+فریب, درد+مند, جان+کاہ). Returns
+        (code, first, second) tuples, at most `limit`.
+        """
+        if self.word_lookup is None:
+            return []
+        stripped = remove_araab(word.word)
+        if len(stripped) < 5:
+            return []
+        out = []
+        for i in range(2, len(stripped) - 2):
+            a, b = stripped[:i], stripped[i:]
+            ca = self._lookup_codes(a)
+            if not ca:
+                continue
+            cb = self._lookup_codes(b)
+            if not cb:
+                continue
+            for x in ca:
+                for y in cb:
+                    c = x + y
+                    if c and c not in [o[0] for o in out]:
+                        out.append((c, a, b))
+            if len(out) >= limit:
+                break
+        return out[:limit]
+
     def _split_compound_word(self, wrd: Words) -> Words:
         """
         Attempt to split a word into compound parts and combine their codes.

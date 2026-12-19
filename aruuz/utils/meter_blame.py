@@ -89,7 +89,7 @@ def _line_word_codes(line_text: str):
     words = []
     for w in line.words_list:
         codes = [c for c in (list(w.code) + list(getattr(w, "taqti_word_graft", []) or [])) if c]
-        words.append((w.word, sorted(set(codes)) or ["x"]))
+        words.append((w.word, sorted(set(codes)) or ["x"], w))
     return words
 
 
@@ -98,21 +98,33 @@ def blame_line(line_text: str, meter_name: str) -> Dict:
     Which words, re-weighed alone, would let this line fit `meter_name`.
 
     Returns {"fits": True} if it already fits; otherwise
-    {"fits": False, "suspects": [{"index", "word", "codes", "needed"}]},
-    where "needed" is the meter slice the word would have to fill.
+    {"fits": False, "suspects": [{"index", "word", "codes", "needed", "notes", "hints"}]},
+    where "needed" is the meter slice the word would have to fill, "notes"
+    say how the engine weighed the word and "hints" which rule could give it
+    the needed weight (see aruuz.utils.word_notes).
     """
     words = _line_word_codes(line_text)
-    codes = [c for _, c in words]
+    from aruuz.utils.word_notes import blame_hints, word_notes
+
+    codes = [c for _, c, _ in words]
     forms = meter_forms_by_name(meter_name)
     for f in forms:
         if _fits(codes, f) is not None:
             return {"fits": True, "suspects": []}
     suspects = []
-    for i, (word, wcodes) in enumerate(words):
+    for i, (word, wcodes, wobj) in enumerate(words):
         for f in forms:
             spans = _fits(codes, f, wild=i)
             if spans is not None:
                 a, b = spans[i]
-                suspects.append({"index": i, "word": word, "codes": wcodes, "needed": f[a:b]})
+                needed = f[a:b]
+                suspects.append({
+                    "index": i,
+                    "word": word,
+                    "codes": wcodes,
+                    "needed": needed,
+                    "notes": word_notes(wobj),
+                    "hints": blame_hints(wobj, wcodes, needed),
+                })
                 break
     return {"fits": False, "suspects": suspects}

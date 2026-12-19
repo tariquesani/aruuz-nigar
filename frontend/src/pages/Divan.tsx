@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { api, useLoad } from "../lib/api";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { api, poetBase, useLoad } from "../lib/api";
 import { bahrColor, pct } from "../lib/prosody";
 import type { GhazalSummary } from "../lib/types";
 import { Chip, ErrorBox, FitMeter, Loading, Urdu, useTooltip } from "../components/ui";
@@ -14,7 +14,9 @@ function matches(g: GhazalSummary, q: string): boolean {
 }
 
 export default function Divan() {
-  const divan = useLoad(api.divan, "divan");
+  const poet = useParams().poet;
+  const base = poetBase(poet);
+  const divan = useLoad(() => api.divan(poet), `divan:${poet ?? "ghalib"}`);
   const [params, setParams] = useSearchParams();
   const q = params.get("q") ?? "";
   const bahr = params.get("bahr") ?? "";
@@ -55,12 +57,23 @@ export default function Divan() {
     <div className="fade-in">
       <div className="spread">
         <div>
-          <h1>Dīwān-e-Ghālib</h1>
+          {poet && poet !== "ghalib" ? (
+            <>
+              <div className="eyebrow">
+                <Link to="/poets">Poets</Link> · {divan.data.poet?.years}
+              </div>
+              <h1>
+                {divan.data.poet?.name_en} <Urdu>{divan.data.poet?.name ?? ""}</Urdu>
+              </h1>
+            </>
+          ) : (
+            <h1>Dīwān-e-Ghālib</h1>
+          )}
           <p className="muted">
             {t.ghazals} ghazals · {t.shers.toLocaleString()} shers · {pct(t.lines_fit, t.lines)}% of lines scan in their
             ghazal's bahr. Source:{" "}
             <a href={divan.data.source.url} target="_blank" rel="noreferrer">
-              Urdu Wikisource
+              {poet && poet !== "ghalib" ? "Rekhta (a selection)" : "Urdu Wikisource"}
             </a>
             .
           </p>
@@ -77,11 +90,11 @@ export default function Divan() {
           {rows.map((g) => (
             <Link
               key={g.number}
-              to={`/ghalib/${g.number}`}
+              to={`${base}/${g.number}`}
               className={shownSet.has(g.number) ? "" : "dim"}
               style={{ background: bahrColor(g.bahr), opacity: shownSet.has(g.number) ? 0.35 + 0.65 * (g.lines_fit / g.num_lines) : undefined }}
               aria-label={`Ghazal ${g.number}`}
-              onMouseEnter={() => api.prefetchGhazal(g.number)}
+              onMouseEnter={() => api.prefetchGhazal(g.number, poet)}
               onMouseMove={(e) =>
                 tip.show(
                   e,
@@ -114,14 +127,16 @@ export default function Divan() {
       <div className="section-head">
         <div className="row">
           <input type="search" placeholder="Search a word, radeef, bahr or number" value={q} onChange={(e) => set("q", e.target.value)} style={{ minWidth: 260 }} />
-          <select value={section} onChange={(e) => set("radeef", e.target.value)} aria-label="Radeef section">
-            <option value="">All radeef sections</option>
-            {sections.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
+          {sections.filter(Boolean).length > 1 && (
+            <select value={section} onChange={(e) => set("radeef", e.target.value)} aria-label="Radeef section">
+              <option value="">All radeef sections</option>
+              {sections.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          )}
           {(q || bahr || section) && (
             <button className="btn ghost" onClick={() => setParams({}, { replace: true })}>
               Clear
@@ -140,7 +155,7 @@ export default function Divan() {
       {shown.length === 0 && <p className="muted">No ghazal matches.</p>}
       <div className="grid grid-2">
         {shown.slice(0, limit).map((g) => (
-          <Link key={g.number} to={`/ghalib/${g.number}`} className="card link ghazal-card" onMouseEnter={() => api.prefetchGhazal(g.number)} style={{ borderTop: `3px solid ${bahrColor(g.bahr)}` }}>
+          <Link key={g.number} to={`${base}/${g.number}`} className="card link ghazal-card" onMouseEnter={() => api.prefetchGhazal(g.number, poet)} style={{ borderTop: `3px solid ${bahrColor(g.bahr)}` }}>
             <div className="spread small">
               <span className="row" style={{ gap: "0.4rem" }}>
                 <b style={{ fontFamily: "var(--serif)", fontSize: "1.1rem" }}>{g.number}</b>

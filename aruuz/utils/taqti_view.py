@@ -110,6 +110,11 @@ def _option_cost(toks: List[Dict[str, Any]], start: int, k: int, weight: str,
                 return 0.5, [_piece(chunk[0]), _piece(chunk[1], "silent"), _piece(chunk[2])]
             if bases[1] in "ہھ":
                 return 2.0, [_piece(chunk[0]), _piece(chunk[1], "silent"), _piece(chunk[2])]
+            nxt = toks[start + k]["base"] if start + k < len(toks) else ""
+            if bases[1] in "اویے" and bases[2] == "ن" and nxt and nxt in "چجگکدڈٹتسپ":  # same set as the scanner
+                # noon ghunna: a nasal ن after a long vowel, before a consonant
+                # (کھی + ن | چا), adds no weight
+                return 0.5, [_piece(chunk[0]), _piece(chunk[1]), _piece(chunk[2], "ghunna")]
             return 4.0, [_piece(t) for t in chunk]
         return _INF, []
     # short syllable
@@ -253,7 +258,7 @@ def foot_parts(code: str, name: str = "") -> List[Dict[str, Any]]:
 
 def _harakat(weight: str, pieces: List[Dict[str, str]]) -> List[Dict[str, str]]:
     """Moving (/) and still (o) marks for the sounded letters of one syllable."""
-    sounded = [p for p in pieces if p["style"] not in ("silent",)]
+    sounded = [p for p in pieces if p["style"] not in ("silent", "ghunna")]
     marks: List[Dict[str, str]] = []
     for idx, p in enumerate(sounded):
         if weight == "-":
@@ -271,12 +276,13 @@ def _harakat(weight: str, pieces: List[Dict[str, str]]) -> List[Dict[str, str]]:
 # Line + poem
 # ---------------------------------------------------------------------------
 
-def _meter_feet(so: Any) -> Tuple[List[str], List[str], Optional[int], str]:
-    """Foot codes, foot names, caesura foot index and roman name for a result."""
+def _meter_feet(so: Any, plain: bool = False) -> Tuple[List[str], List[str], Optional[int], str]:
+    """Foot codes, foot names, caesura foot index and roman name for a result.
+    The line's own feet (after تسکین / تخنیق) unless `plain`."""
     pattern: Optional[str] = None
     roman = getattr(so, "meter_roman", "") or ""
     if 0 <= so.id < len(METERS):
-        pattern = METERS[so.id]
+        pattern = (None if plain else getattr(so, "taskeen_pattern", None)) or METERS[so.id]
         roman = roman or METER_ROMAN[so.id]
     elif so.meter_name.endswith(" (رباعی)"):
         base = so.meter_name[: -len(" (رباعی)")]
@@ -332,6 +338,8 @@ def _transfer_cross_word(words: List[Any], codes: List[str]) -> List[List[Dict[s
 
 
 def build_line_view(so: Any) -> Dict[str, Any]:
+    from aruuz.utils.word_notes import word_notes
+
     """Classical taqti view for one LineScansionResult."""
     words = list(so.words)
     codes = list(so.word_taqti)
@@ -395,8 +403,41 @@ def build_line_view(so: Any) -> Dict[str, Any]:
         "feet": feet,
         "syllables": syllables,
         "words": [w.word for w in words],
+        "word_notes": [word_notes(w) for w in words],
+        "line_notes": _line_notes(so, feet_names),
         "approximate": approximate,
     }
+
+
+def _line_notes(so: Any, feet_names: List[str]) -> List[Dict[str, str]]:
+    """Meter-level rules this reading needed: تسکینِ اوسط and تخنیق."""
+    from aruuz.meter_families import flat_code
+    applied = getattr(so, "taskeen_applied", None) or ()
+    if not applied or not (0 <= so.id < len(METERS)):
+        return []
+    plain = [CODE_TO_NAME.get(c, c) for h in METERS[so.id].split("+") for c in h.split("/") if c]
+    notes = []
+    for kind, f1, f2 in applied:
+        if kind == "taskeen":
+            was = plain[f1] if f1 < len(plain) else ""
+            now = feet_names[f1] if f1 < len(feet_names) else ""
+            notes.append({
+                "key": "taskeen",
+                "title": "Taskīn-e-ausat (تسکینِ اوسط)",
+                "text": (f"Foot {f1 + 1}: three moving letters in a row; the middle one is made sākin, "
+                         f"so two shorts become one long: {was} → {now}."),
+            })
+        else:
+            was = " ".join(plain[f1:f2 + 1])
+            now = " ".join(feet_names[f1:f2 + 1])
+            notes.append({
+                "key": "takhniq",
+                "title": "Takhnīq (تخنیق)",
+                "text": (f"Feet {f1 + 1}–{f2 + 1}: a foot ending on a short meets one starting with a short; "
+                         f"the middle of the three moving letters is made sākin and both feet are renamed: "
+                         f"{was} → {now}."),
+            })
+    return notes
 
 
 def _join_taqti(syls: List[Dict[str, Any]]) -> str:
@@ -442,6 +483,43 @@ def _choose_poem_meter(per_line: List[List[Any]], engine_choice: Optional[str]) 
     return best
 
 
+# Words an izafat never follows (particles, pronouns, verbs of being)
+_NO_IZAFAT = set("""کا کی کے کو سے میں پر نے ہے ہیں تھا تھی تھے ہو ہوں ہوا ہوئی ہوئے ہوتا ہوتی ہوتے
+تو بھی نہ نہیں مت وہ یہ جو جس اس ان کس کیا کیوں کب جب تب اب کہ اور یا پھر ہم تم میں مجھ تجھ
+میرا میری میرے تیرا تیری تیرے اپنا اپنی اپنے ہی سب کچھ کوئی کسی ایک دو گر اگر مگر لیکن جہاں""".split())
+_VOWEL_END = set("اآوےیۓئہںءۂ")
+
+
+def _unmarked_izafat_fit(scanner: Any, text: str, idx: int, meter: str, siblings: Any) -> Optional[Tuple[Any, Dict[str, Any]]]:
+    """
+    Try an izafat zer on each word that could take one (a noun ending in a
+    consonant, followed by another word). Returns (result, guess) for the
+    first word that makes the line fit `meter` or a تسکین sibling of it.
+
+    This is a guess: the text does not mark the izafat, so the studio shows
+    it as one and asks readers whether it is right.
+    """
+    from aruuz.models import Lines
+    from aruuz.utils.araab import remove_araab
+
+    words = text.split()
+    for i, w in enumerate(words[:-1]):
+        bare = remove_araab(w)
+        if (len(bare) < 2 or bare in _NO_IZAFAT or bare[-1] in _VOWEL_END
+                or remove_araab(words[i + 1]) in _NO_IZAFAT or w.endswith("\u0650")):
+            continue
+        trial = " ".join(words[:i] + [w + "\u0650"] + words[i + 1:])
+        try:
+            res = scanner.match_line_to_meters(Lines(trial), idx)
+        except Exception:
+            continue
+        hit = [r for r in res if r.meter_name == meter] or [r for r in res if r.meter_name in siblings]
+        if hit:
+            return hit[0], {"kind": "izafat", "word_index": i, "word": w,
+                            "text": f"Fits only if {w} takes an izafat ({w}ِ) that the text does not mark."}
+    return None
+
+
 def build_poem_view(lines: List[str], scanner: Any = None) -> Dict[str, Any]:
     """
     Scan a poem and build the classical taqti view for every line.
@@ -482,6 +560,12 @@ def build_poem_view(lines: List[str], scanner: Any = None) -> Dict[str, Any]:
                 var = [r for r in res if r.meter_name in siblings]
                 if var:
                     chosen, fit = var[0], "variant"
+        guess = None
+        if chosen is None and dominant_name:
+            # the line may fit with an izafat the text does not mark (داغِ)
+            g = _unmarked_izafat_fit(scanner, text, idx, dominant_name, siblings)
+            if g:
+                chosen, fit, guess = g[0], "guess", g[1]
         if chosen is None and res:
             chosen, fit = res[0], "other"
         if chosen is None:
@@ -491,7 +575,10 @@ def build_poem_view(lines: List[str], scanner: Any = None) -> Dict[str, Any]:
         view = build_line_view(chosen)
         view["scanned"] = True
         view["fit"] = fit
-        view["fits_dominant"] = fit in ("exact", "variant")
+        view["fits_dominant"] = fit in ("exact", "variant", "guess")
+        if guess:
+            view["guess"] = guess
+            view["text"] = text  # the line as written, without the guessed zer
         view["alternatives"] = sorted({r.meter_name for r in res if r.meter_name != chosen.meter_name})
         views.append(view)
 
@@ -499,7 +586,7 @@ def build_poem_view(lines: List[str], scanner: Any = None) -> Dict[str, Any]:
     if dominant_so is None and dominant_name:
         dominant_so = next((r for r in all_results if r.meter_name == dominant_name), None)
     if dominant_so is not None:
-        codes, names, caesura, roman = _meter_feet(dominant_so)
+        codes, names, caesura, roman = _meter_feet(dominant_so, plain=True)
         dom = {
             "meter_name": dominant_name,
             "meter_roman": roman,

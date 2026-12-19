@@ -7,7 +7,9 @@ const LINKS = [
   { to: "/scan", label: "Scan" },
   { to: "/ghalib", label: "Ghalib" },
   { to: "/bahr", label: "Bahr atlas" },
+  { to: "/poets", label: "Poets" },
   { to: "/analysis", label: "Analysis" },
+  { to: "/learn", label: "Learn" },
 ];
 
 export function Layout() {

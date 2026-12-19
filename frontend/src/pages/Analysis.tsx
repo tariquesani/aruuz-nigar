@@ -1,14 +1,13 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { forceCenter, forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationNodeDatum } from "d3-force";
 import { api, useLoad } from "../lib/api";
 import { bahrColor, pct, SIZE_EN } from "../lib/prosody";
-import type { Atlas, Circle, DivanIndex, GraphNode } from "../lib/types";
-import { Chip, ErrorBox, Loading, Rhythm, UnitChips, UnitLegend, Urdu, useTooltip } from "../components/ui";
+import type { Atlas, DivanIndex, GraphNode, Meter } from "../lib/types";
+import { Chip, ErrorBox, Loading, Rhythm, UnitChips, Urdu, useTooltip } from "../components/ui";
 
-type Tab = "circles" | "zihaf" | "map" | "ghalib";
+type Tab = "zihaf" | "map" | "ghalib";
 const TABS: { key: Tab; label: string }[] = [
-  { key: "circles", label: "Khalil's circles" },
   { key: "zihaf", label: "Zihaf lab" },
   { key: "map", label: "Meter map" },
   { key: "ghalib", label: "Ghalib's meters" },
@@ -18,7 +17,13 @@ export default function Analysis() {
   const atlas = useLoad(api.atlas, "atlas");
   const divan = useLoad(api.divan, "divan");
   const [params, setParams] = useSearchParams();
-  const tab = (params.get("tab") as Tab) || "circles";
+  const asked = params.get("tab");
+  const tab = (asked as Tab) || "zihaf";
+  const navigate = useNavigate();
+  // the circles live in Learn now; old links land there
+  useEffect(() => {
+    if (asked === "circles") navigate("/learn#circles", { replace: true });
+  }, [asked, navigate]);
 
   if (atlas.error) return <ErrorBox error={atlas.error} retry={atlas.retry} />;
   if (!atlas.data) return <Loading lines={4} label="Loading the atlas" />;
@@ -27,8 +32,8 @@ export default function Analysis() {
     <div className="fade-in">
       <h1>Analysis of the bahr</h1>
       <p className="muted">
-        Where the meters come from and how they change: the circles that generate the bahrs, the zihafs that bend each
-        foot, the network of meters one change apart, and what Ghalib actually used.
+        How the meters change: the zihafs that bend each foot, the network of meters one change apart, and what Ghalib
+        actually used. Khalil's circles, which generate the bahrs, are in <Link to="/learn#circles">Learn</Link>.
       </p>
       <div className="tabs" role="tablist">
         {TABS.map((t) => (
@@ -37,8 +42,7 @@ export default function Analysis() {
           </button>
         ))}
       </div>
-      {tab === "circles" && <Circles atlas={atlas.data} />}
-      {tab === "zihaf" && <ZihafLab atlas={atlas.data} />}
+      {tab === "zihaf" && <ZihafLab atlas={atlas.data} divan={divan.data} />}
       {tab === "map" && <MeterMap atlas={atlas.data} />}
       {tab === "ghalib" && (divan.data ? <GhalibMeters atlas={atlas.data} divan={divan.data} /> : divan.error ? <ErrorBox error={divan.error} retry={divan.retry} /> : <Loading lines={3} />)}
     </div>
@@ -47,164 +51,32 @@ export default function Analysis() {
 
 /* ------------------------------------------------------------ circles */
 
-const UNIT_COLOR: Record<string, string> = { W: "var(--wm)", F: "var(--wf)", S: "var(--sk)", T: "var(--ss)" };
-
-function Ring({ circle, start }: { circle: Circle; start: number }) {
-  const R = 150;
-  const C = 190;
-  const n = circle.units.length;
-  // each unit gets an arc proportional to its letters: pegs 3, light cord 2, heavy cord 2
-  const weights = circle.units.map((u) => (u.unit === "S" ? 2 : u.unit === "T" ? 2 : 3));
-  const total = weights.reduce((a, b) => a + b, 0);
-  const angles: number[] = [];
-  let acc = 0;
-  for (const w of weights) {
-    angles.push(acc);
-    acc += (w / total) * 360;
-  }
-  const rotation = -(angles[start] + ((weights[start] / total) * 360) / 2);
-  const arc = (a0: number, a1: number, r: number) => {
-    const rad = (d: number) => ((d - 90) * Math.PI) / 180;
-    const p = (d: number) => [C + r * Math.cos(rad(d)), C + r * Math.sin(rad(d))];
-    const [x0, y0] = p(a0);
-    const [x1, y1] = p(a1);
-    return `M ${x0} ${y0} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`;
-  };
-  return (
-    <svg viewBox="0 0 380 380" style={{ width: "100%", maxWidth: 420 }} role="img" aria-label={`The circle ${circle.roman}`}>
-      <circle cx={C} cy={C} r={R + 26} fill="#fbf5e8" stroke="var(--line)" />
-      <g style={{ transform: `rotate(${rotation}deg)`, transformOrigin: `${C}px ${C}px`, transition: "transform 0.7s cubic-bezier(.4,1.4,.5,1)" }}>
-        {circle.units.map((u, i) => {
-          const a0 = angles[i] + 1.5;
-          const a1 = angles[i] + (weights[i] / total) * 360 - 1.5;
-          const mid = (a0 + a1) / 2;
-          const rad = ((mid - 90) * Math.PI) / 180;
-          const lx = C + (R - 38) * Math.cos(rad);
-          const ly = C + (R - 38) * Math.sin(rad);
-          return (
-            <g key={i}>
-              <path d={arc(a0, a1, R)} stroke={UNIT_COLOR[u.unit]} strokeWidth={i === start ? 30 : 22} fill="none" strokeLinecap="butt" opacity={i === start ? 1 : 0.85} />
-              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontSize="16" fontWeight="700" fill="var(--ink)" fontFamily="ui-monospace, monospace" style={{ transform: `rotate(${-rotation}deg)`, transformOrigin: `${lx}px ${ly}px`, transition: "transform 0.7s" }}>
-                {u.code}
-              </text>
-            </g>
-          );
-        })}
-      </g>
-      <path d={`M ${C} ${C - R - 30} l -9 -14 h 18 z`} fill="var(--accent)" />
-      <text x={C} y={C - 8} textAnchor="middle" fontFamily="var(--urdu)" fontSize="26" fill="var(--ink)">
-        {circle.name}
-      </text>
-      <text x={C} y={C + 26} textAnchor="middle" fontSize="12" fill="var(--ink-3)">
-        {n} units · read from the arrow
-      </text>
-    </svg>
-  );
-}
-
-function Circles({ atlas }: { atlas: Atlas }) {
-  const [ci, setCi] = useState(2);
-  const [start, setStart] = useState(0);
-  const circle = atlas.circles[ci];
-  const rot = circle.rotations[start];
-  const fam = atlas.families.find((f) => f.bahr === rot.bahr);
-
-  return (
-    <div className="stack">
-      <p className="note">
-        Khalīl ibn Aḥmad (8th c.) found that the Arabic bahrs fall into five rings of cords and pegs: start reading a
-        ring at a different point and another bahr comes out. Some starting points give no bahr in use (muhmal). Urdu
-        inherited these bahrs; most Urdu poetry uses the مجتلبہ, متفقہ and مشتبہ rings.
-      </p>
-      <div className="row">
-        {atlas.circles.map((c, i) => (
-          <button key={c.name} className={`btn ${i === ci ? "primary" : ""}`} onClick={() => (setCi(i), setStart(0))}>
-            <Urdu>{c.name}</Urdu> <span className="small">{c.roman.split(" ")[0]}</span>
-          </button>
-        ))}
-      </div>
-      <div className="circle-wrap">
-        <div className="card" style={{ textAlign: "center" }}>
-          <Ring circle={circle} start={start} />
-          <UnitLegend />
-        </div>
-        <div className="stack">
-          <div className="card">
-            <div className="eyebrow">{circle.roman}</div>
-            <p className="small">{circle.note}</p>
-            <div className="rot-list">
-              {circle.rotations.map((r) => (
-                <button key={r.start} className={`${r.start === start ? "on" : ""} ${r.used ? "" : "muhmal"}`} onClick={() => setStart(r.start)}>
-                  <span className="muted tiny">{r.start + 1}</span>
-                  <span>
-                    {r.used ? (
-                      <>
-                        <Urdu>{r.bahr}</Urdu> <span className="small">{r.roman}</span>
-                      </>
-                    ) : (
-                      <span className="small muted">unused rotation (muhmal)</span>
-                    )}
-                    <Urdu as="div" className="small muted">
-                      {r.feet.map((f) => f.name).join(" ")}
-                    </Urdu>
-                  </span>
-                  {r.ghalib_ghazals > 0 && <Chip tone="ink">{r.ghalib_ghazals}</Chip>}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="card fade-in" key={`${ci}-${start}`}>
-            <div className="spread">
-              <div>
-                <div className="eyebrow">Reading from unit {start + 1}</div>
-                {rot.used ? (
-                  <>
-                    <Urdu>
-                      <span style={{ fontSize: "1.4rem" }}>{rot.bahr}</span>
-                    </Urdu>{" "}
-                    <b>{rot.roman}</b>
-                  </>
-                ) : (
-                  <span className="muted">No bahr is built on this reading.</span>
-                )}
-              </div>
-              <Rhythm code={rot.feet.map((f) => f.code).join("/")} />
-            </div>
-            <div className="taqti" dir="rtl">
-              {rot.feet.map((f, i) => (
-                <div key={i} className="t-foot" style={{ minWidth: 100 }}>
-                  <div className="t-foot-name">{f.name}</div>
-                  <div style={{ textAlign: "center" }}>
-                    <UnitChips parts={f.units.map((u) => ({ type: u === "W" ? "Wm" : u === "F" ? "Wf" : u === "S" ? "Sk" : "Ss", code: "" }))} />
-                  </div>
-                </div>
-              ))}
-            </div>
-            {fam && (
-              <div className="small">
-                In the engine: {fam.meters.length} meters
-                {fam.ghalib_ghazals > 0 && `, ${fam.ghalib_ghazals} of Ghalib's ghazals`}.{" "}
-                <Link to={`/bahr?q=${encodeURIComponent(fam.bahr)}`}>Open in the atlas →</Link>
-              </div>
-            )}
-            {rot.used && !rot.in_engine && <div className="small muted">Arabic bahr; the engine has no Urdu meter in it.</div>}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------ zihaf lab */
-
-function ZihafLab({ atlas }: { atlas: Atlas }) {
+function ZihafLab({ atlas, divan }: { atlas: Atlas; divan: DivanIndex | null }) {
   const [fi, setFi] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
   const foot = atlas.zihafs[fi];
   const usage = useMemo(() => {
     const count = new Map<string, number>();
     for (const m of atlas.meters) for (const d of m.derivation) if (d.sound_code === foot.code) count.set(d.code, (count.get(d.code) ?? 0) + 1);
     return count;
   }, [atlas, foot]);
+  // meters that use each form of this foot, and Ghalib's ghazals in them
+  const metersFor = useMemo(() => {
+    const by = new Map<string, Meter[]>();
+    for (const m of atlas.meters)
+      if (m.derivation.some((d) => d.sound_code === foot.code))
+        for (const code of new Set(m.derivation.filter((d) => d.sound_code === foot.code).map((d) => d.code))) by.set(code, [...(by.get(code) ?? []), m]);
+    return by;
+  }, [atlas, foot]);
+  const ghazalOf = useMemo(() => new Map((divan?.ghazals ?? []).map((g) => [g.number, g])), [divan]);
+  const variant = foot.variants.find((v) => v.zihaf + v.code === picked) ?? null;
+  const pickedMeters = variant ? metersFor.get(variant.code) ?? [] : [];
+  const pickedGhazals = pickedMeters.reduce((a, m) => a + m.ghalib.length, 0);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (picked) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [picked]);
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
   return (
     <div className="stack">
@@ -215,7 +87,7 @@ function ZihafLab({ atlas }: { atlas: Atlas }) {
       </p>
       <div className="row">
         {atlas.zihafs.map((z, i) => (
-          <button key={z.code} className={`btn ${i === fi ? "primary" : ""}`} onClick={() => setFi(i)}>
+          <button key={z.code} className={`btn ${i === fi ? "primary" : ""}`} onClick={() => { setFi(i); setPicked(null); }}>
             <Urdu>{z.foot}</Urdu>
           </button>
         ))}
@@ -234,8 +106,28 @@ function ZihafLab({ atlas }: { atlas: Atlas }) {
         </div>
       </div>
       <div className="grid grid-3">
-        {foot.variants.map((v) => (
-          <div key={v.zihaf + v.code} className="card">
+        {foot.variants.map((v) => {
+          const key = v.zihaf + v.code;
+          const uses = usage.get(v.code) ?? 0;
+          const ghazals = (metersFor.get(v.code) ?? []).reduce((a, m) => a + m.ghalib.length, 0);
+          const props = uses
+            ? {
+                role: "button",
+                tabIndex: 0,
+                "aria-pressed": picked === key,
+                title: ghazals ? `Show ${ghazals === 1 ? "the ghazal" : `the ${ghazals} ghazals`} of Ghalib in these meters` : "Show the meters that use this form",
+                onClick: () => setPicked(picked === key ? null : key),
+                onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setPicked(picked === key ? null : key);
+                  }
+                },
+                style: { cursor: "pointer", outline: picked === key ? "2px solid var(--accent)" : undefined },
+              }
+            : {};
+          return (
+          <div key={key} className={`card ${uses ? "link" : ""}`} {...props}>
             <div className="spread">
               <span>
                 <Urdu>
@@ -243,7 +135,14 @@ function ZihafLab({ atlas }: { atlas: Atlas }) {
                 </Urdu>{" "}
                 <span className="muted small">{v.roman}</span>
               </span>
-              {usage.get(v.code) ? <Chip tone="ok">{usage.get(v.code)} uses</Chip> : <Chip>not in table</Chip>}
+              {uses ? (
+                <span className="row" style={{ gap: "0.3rem" }}>
+                  <Chip tone="ok">{plural(uses, "use")}</Chip>
+                  {ghazals > 0 && <Chip tone="ink">{plural(ghazals, "ghazal")}</Chip>}
+                </span>
+              ) : (
+                <Chip>not in table</Chip>
+              )}
             </div>
             <div className="spread" style={{ margin: "0.3rem 0" }}>
               <Urdu>
@@ -258,8 +157,54 @@ function ZihafLab({ atlas }: { atlas: Atlas }) {
               {v.what}
             </p>
           </div>
-        ))}
+          );
+        })}
       </div>
+      {variant && (
+        <div ref={panel} className="card fade-in" style={{ scrollMarginTop: "5rem" }}>
+          <div className="spread" style={{ marginBottom: "0.5rem" }}>
+            <div className="eyebrow">
+              <Urdu>{variant.zihaf}</Urdu> ({variant.roman}) · {plural(pickedMeters.length, "meter")} · {plural(pickedGhazals, "ghazal")} by Ghalib
+            </div>
+            <button className="btn ghost" onClick={() => setPicked(null)}>
+              Close
+            </button>
+          </div>
+          {pickedMeters.map((m) => (
+            <div key={m.id} style={{ marginBottom: "0.8rem" }}>
+              <div className="spread small">
+                <Link to={`/bahr/${m.id}`}>
+                  <Urdu>{m.name}</Urdu>
+                </Link>
+                <span className="muted">{m.ghalib.length ? plural(m.ghalib.length, "ghazal") : "no ghazal by Ghalib"}</span>
+              </div>
+              {m.ghalib.length > 0 && (
+                <details className="ghazal-drop">
+                  <summary className="small">Show the {plural(m.ghalib.length, "ghazal")}</summary>
+                <div className="grid grid-2" style={{ marginTop: "0.35rem" }}>
+                  {m.ghalib.map((n) => {
+                    const g = ghazalOf.get(n);
+                    return (
+                      <Link key={n} to={`/ghalib/${n}`} className="card link" onMouseEnter={() => api.prefetchGhazal(n)} style={{ borderTop: `3px solid ${bahrColor(m.bahr)}`, padding: "0.5rem 0.75rem" }}>
+                        <div className="spread small">
+                          <span className="muted">Ghazal {n}</span>
+                          {g && <span className="muted">{plural(g.num_shers, "sher")}</span>}
+                        </div>
+                        {g && (
+                          <Urdu as="div" className="matla">
+                            {g.matla[0]}
+                          </Urdu>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+                </details>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

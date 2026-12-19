@@ -1,15 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api, useLoad } from "../lib/api";
+import { api, poetBase, useLoad } from "../lib/api";
 import { bahrColor, pct, urduNum } from "../lib/prosody";
 import { LineCard } from "../components/LineCard";
 import { Chip, ErrorBox, FitMeter, Loading, Rhythm, RhythmLegend, UnitChips, Urdu } from "../components/ui";
 
 export default function Ghazal() {
-  const n = Number(useParams().n);
-  const ghazal = useLoad(() => api.ghazal(n), n);
-  const divan = useLoad(api.divan, "divan");
+  const params = useParams();
+  const n = Number(params.n);
+  const poet = params.poet;
+  const base = poetBase(poet);
+  const ghazal = useLoad(() => api.ghazal(n, poet), `${poet ?? "ghalib"}:${n}`);
+  const divan = useLoad(() => api.divan(poet), `divan:${poet ?? "ghalib"}`);
   const atlas = useLoad(api.atlas, "atlas");
+  const feedback = useLoad(() => api.feedback(poet ?? "ghalib", n), `fb:${poet ?? "ghalib"}:${n}`);
   const [openAll, setOpenAll] = useState(false);
 
   const numbers = useMemo(() => (divan.data?.ghazals ?? []).map((g) => g.number), [divan.data]);
@@ -18,13 +22,13 @@ export default function Ghazal() {
   const next = pos >= 0 && pos < numbers.length - 1 ? numbers[pos + 1] : null;
   useEffect(() => {
     // the neighbours are likely the next pages opened
-    if (prev) api.prefetchGhazal(prev);
-    if (next) api.prefetchGhazal(next);
-  }, [prev, next]);
+    if (prev) api.prefetchGhazal(prev, poet);
+    if (next) api.prefetchGhazal(next, poet);
+  }, [prev, next, poet]);
 
   if (!Number.isFinite(n)) return <ErrorBox error="Not a ghazal number." />;
   if (ghazal.error) return <ErrorBox error={ghazal.error} retry={ghazal.retry} />;
-  if (!ghazal.data || ghazal.data.number !== n) return <Loading lines={6} label={`Scanning ghazal ${n}`} />;
+  if (!ghazal.data || ghazal.data.number !== n || (ghazal.data.poet ?? "ghalib") !== (poet ?? "ghalib")) return <Loading lines={6} label={`Scanning ghazal ${n}`} />;
 
   const g = ghazal.data;
   const dom = g.view.dominant;
@@ -37,10 +41,10 @@ export default function Ghazal() {
   return (
     <div className="fade-in">
       <div className="spread small" style={{ marginBottom: "0.6rem" }}>
-        <Link to="/ghalib">← Divan</Link>
+        <Link to={base}>← {poet && poet !== "ghalib" ? divan.data?.poet?.name_en ?? "Ghazals" : "Divan"}</Link>
         <span className="row">
-          {prev && <Link to={`/ghalib/${prev}`}>← {prev}</Link>}
-          {next && <Link to={`/ghalib/${next}`}>{next} →</Link>}
+          {prev && <Link to={`${base}/${prev}`}>← {prev}</Link>}
+          {next && <Link to={`${base}/${next}`}>{next} →</Link>}
         </span>
       </div>
 
@@ -48,7 +52,7 @@ export default function Ghazal() {
         <div className="spread">
           <div>
             <div className="eyebrow">
-              Ghazal {g.number} · {g.radeef_section} · {g.num_shers} shers
+              Ghazal {g.number} · {g.radeef_section ? `${g.radeef_section} · ` : ""}{g.num_shers} shers
             </div>
             <h1 style={{ margin: "0.1rem 0" }}>
               <Urdu>غزل {urduNum(g.number)}</Urdu>
@@ -133,6 +137,8 @@ export default function Ghazal() {
                   qafiya={rhymes ? q?.word : undefined}
                   radeef={rhymes ? rhyme?.radeef : undefined}
                   defaultLevel={openAll ? 1 : 0}
+                  source={{ poet: poet ?? "ghalib", ghazal: n }}
+                  tally={line.guess ? feedback.data?.tallies[`${poet ?? "ghalib"}:${n}:${i}:${line.guess.word_index}:${line.guess.kind}`] : undefined}
                 />
               );
             })}

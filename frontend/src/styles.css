@@ -220,6 +220,7 @@ textarea.urdu-input {
 .t-harakat { text-align: center; font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.1em; direction: rtl; line-height: 1.4; }
 .p-silent { color: #b5a993; text-decoration: line-through; text-decoration-thickness: 1px; }
 .p-dropped { color: #b5a993; }
+.p-ghunna { color: #2c6a3d; font-weight: 700; text-decoration: underline dotted; text-underline-offset: 4px; }
 .p-wasl, .p-ataf { color: #1d5fa8; font-weight: 700; }
 
 /* ---------------------------------------------------------------- line cards */
@@ -310,3 +311,51 @@ mark.radeef { background: #dbe7f3; color: inherit; border-radius: 4px; padding: 
   .line-head > :last-child { grid-column: 1 / -1; justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- home */
+.home-pair { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.2fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 900px) { .home-pair { grid-template-columns: 1fr; } }
+.home-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.vbars { display: flex; align-items: flex-end; gap: 0.35rem; height: 130px; }
+.vbars > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 0.15rem; min-width: 0; }
+.vbars .bar { width: 100%; border-radius: 4px 4px 0 0; min-height: 2px; }
+.fav-table { display: grid; }
+.fav-row { display: grid; grid-template-columns: 28px minmax(170px, 1.3fr) minmax(160px, 2fr) 80px 60px 64px minmax(190px, 1.5fr); gap: 0.8rem; align-items: center; padding: 0.45rem 0.5rem; border-top: 1px solid var(--line); color: inherit; border-radius: 6px; }
+a.fav-row:hover { background: var(--muted-bg); text-decoration: none; }
+.fav-head { border-top: none; padding-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.fav-name { display: flex; gap: 0.5rem; align-items: baseline; min-width: 0; }
+.fav-bar .track { display: flex; height: 16px; border-radius: 5px; overflow: hidden; gap: 1px; }
+.fav-row .num { font-variant-numeric: tabular-nums; }
+.fav-meter { display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; align-items: center; }
+@media (max-width: 900px) {
+  .fav-row { grid-template-columns: 24px 1fr 70px; }
+  .fav-row > :nth-child(3), .fav-row > :nth-child(5), .fav-row > :nth-child(6), .fav-row > :nth-child(7) { display: none; }
+}
+.grid-4 { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.fav-row > * { min-width: 0; }
+
+/* ---------- rule notes */
+.word-codes > span { flex-wrap: wrap; }
+.word-codes .rule-tag { background: #fff6e3 !important; border: 1px solid #e6cf9f; color: #7a5520; font-size: 0.7rem; padding: 0 0.35rem !important; direction: ltr; cursor: help; }
+.word-codes .rule-ghunna, .word-codes .rule-izafat-hamza, .word-codes .rule-izafat { background: #eef5ef !important; border-color: #a9cdb1; color: #2c6a3d; }
+.word-codes .rule-heuristic { background: var(--bad-bg) !important; border-color: #e3b3a8; color: #8a3a2a; }
+.rules-used { margin-top: 0.6rem; border-left: 3px solid var(--gold); padding: 0.2rem 0 0.2rem 0.8rem; }
+.rules-used dl { margin: 0.2rem 0 0; display: grid; gap: 0.35rem; }
+.rules-used dt { font-weight: 600; font-size: 0.85rem; }
+.rules-used dd { margin: 0; color: var(--ink-2); }
+.blame .suspects { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+.blame .suspect-card { background: rgba(255,255,255,0.55); border-radius: 8px; padding: 0.35rem 0.5rem; }
+.blame .hints { margin: 0.35rem 0 0; padding-left: 1.2rem; font-size: 0.85rem; }
+.blame .hints li { margin: 0.15rem 0; }
+
+/* ---------- learn */
+.learn-frame { display: block; width: 100%; border: 0; margin-top: 1rem; background: transparent; min-height: 600px; }
+.rules-used .rule-taskeen, .rules-used .rule-takhniq { background: #f6e1ec; border-color: #d9a5c0; color: #a8326e; }
+
+/* ---------- poets */
+.poet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; margin-top: 1rem; }
+.poet-card .poet-ur { font-size: 1.5rem; line-height: 1.9; }
+.ghazal-drop { margin-top: 0.3rem; }
+.ghazal-drop > summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 0.25rem 0; list-style-position: inside; }
+.fit-guess { background: #d7b46a; }
+.guess.note { border-left: 4px solid #d7b46a; background: #fbf4e4; margin-top: 0.6rem; }

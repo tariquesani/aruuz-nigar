@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { FIT_CLASS, FIT_LABEL } from "../lib/prosody";
-import type { LineView } from "../lib/types";
+import { api } from "../lib/api";
+import type { LineGuess, LineView } from "../lib/types";
 import { TaqtiGrid, WordCodes } from "./Taqti";
 import { Chip, Rhythm, Urdu } from "./ui";
 
@@ -49,6 +50,8 @@ export function LineCard({
   qafiya,
   radeef,
   defaultLevel = 0,
+  source,
+  tally,
 }: {
   line: LineView;
   index?: number;
@@ -57,6 +60,10 @@ export function LineCard({
   qafiya?: string;
   radeef?: string;
   defaultLevel?: Level;
+  /** where the line comes from, so readers can judge a guess */
+  source?: { poet: string; ghazal: number };
+  /** readers' verdicts so far on this line's guess */
+  tally?: { right?: number; wrong?: number };
 }) {
   const [level, setLevel] = useState<Level>(defaultLevel);
   const fitTone = FIT_CLASS[line.fit] ?? "";
@@ -114,20 +121,42 @@ export function LineCard({
 
           <TaqtiGrid line={line} showHarakat={level === 2} />
 
+          {line.guess && <GuessNote guess={line.guess} lineIndex={index ?? 0} source={source} tally={tally} />}
+
           {line.blame && !line.blame.fits && (
             <div className="blame note">
               {line.blame.suspects.length ? (
                 <>
                   <b>Where it breaks:</b> the bahr would fit if{" "}
-                  {line.blame.suspects.map((s) => (
-                    <span key={s.index} className="suspect">
-                      <Urdu>{s.word}</Urdu>
-                      <span className="small">
-                        scanned <code className="ltr">{s.codes.join(" | ")}</code> but needs <code className="ltr">{s.needed}</code>
-                      </span>
-                    </span>
-                  ))}
-                  <span className="small muted"> (codes left to right: first syllable first)</span>
+                  <span className="small muted">(codes left to right: first syllable first)</span>
+                  <div className="suspects">
+                    {line.blame.suspects.map((s) => (
+                      <div key={s.index} className="suspect-card">
+                        <div className="row" style={{ gap: "0.5rem" }}>
+                          <span className="suspect">
+                            <Urdu>{s.word}</Urdu>
+                            <span className="small">
+                              scanned <code className="ltr">{s.codes.join(" | ")}</code> but needs <code className="ltr">{s.needed}</code>
+                            </span>
+                          </span>
+                          {(s.notes ?? []).map((n) => (
+                            <span key={n.key} className="chip outline tiny" title={n.text}>
+                              {n.title}
+                            </span>
+                          ))}
+                        </div>
+                        {(s.hints ?? []).length > 0 && (
+                          <ul className="hints">
+                            {s.hints!.map((h) => (
+                              <li key={h.key}>
+                                <b>{h.title}</b> {h.text}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    ))}
+                  </div>
                 </>
               ) : (
                 <>No single word explains the miss: more than one place differs from the bahr.</>
@@ -167,11 +196,63 @@ export function LineCard({
               <div className="legend small">
                 <span><span className="p-silent urdu">و</span> silent letter</span>
                 <span><span className="p-dropped urdu">ی</span> shortened vowel</span>
+                <span><span className="p-ghunna urdu">ن</span> noon ghunna (nasal, no weight)</span>
                 <span><span className="p-wasl urdu">ر</span> joined across words (wasl / ʿatf)</span>
                 <span>◌ moving letter, ہ still letter</span>
               </div>
             </div>
           )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+/** "Fits only if X takes an izafat": ask the reader whether the guess is right. */
+function GuessNote({
+  guess,
+  lineIndex,
+  source,
+  tally,
+}: {
+  guess: LineGuess;
+  lineIndex: number;
+  source?: { poet: string; ghazal: number };
+  tally?: { right?: number; wrong?: number };
+}) {
+  const [mine, setMine] = useState<"right" | "wrong" | null>(null);
+  const [counts, setCounts] = useState(tally ?? {});
+  const [err, setErr] = useState<string | null>(null);
+  const vote = (verdict: "right" | "wrong") => {
+    if (!source) return;
+    setErr(null);
+    api
+      .sendFeedback({ ...source, line: lineIndex, word: guess.word_index, kind: guess.kind, verdict, text: guess.word })
+      .then((r) => (setMine(verdict), setCounts(r.tally)))
+      .catch(() => setErr("Could not save your answer."));
+  };
+  const total = (counts.right ?? 0) + (counts.wrong ?? 0);
+  return (
+    <div className="guess note">
+      <b>A guess:</b> {guess.text} <span className="muted small">The engine tried this because the line fits no other way; it may be wrong.</span>
+      {source && (
+        <div className="row" style={{ marginTop: "0.4rem", gap: "0.5rem", alignItems: "center" }}>
+          {mine ? (
+            <span className="small">Thanks: you said it is {mine}.</span>
+          ) : (
+            <>
+              <span className="small">Is <Urdu>{guess.word}ِ</Urdu> right here?</span>
+              <button className="btn" onClick={() => vote("right")}>Right</button>
+              <button className="btn ghost" onClick={() => vote("wrong")}>Wrong</button>
+            </>
+          )}
+          {total > 0 && (
+            <span className="muted tiny">
+              Readers so far: {counts.right ?? 0} right · {counts.wrong ?? 0} wrong
+            </span>
+          )}
+          {err && <span className="small" style={{ color: "var(--bad)" }}>{err}</span>}
         </div>
       )}
     </div>

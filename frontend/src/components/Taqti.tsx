@@ -1,4 +1,4 @@
-import type { LineFoot, LineView, Piece, Syllable } from "../lib/types";
+import type { LineFoot, LineView, Piece, Syllable, WordNote } from "../lib/types";
 import { Urdu } from "./ui";
 
 function Pieces({ pieces }: { pieces: Piece[] }) {
@@ -90,14 +90,57 @@ export function WordCodes({ line }: { line: LineView }) {
   const words = line.words ?? [];
   const per: string[] = words.map(() => "");
   for (const f of line.feet ?? []) for (const s of f.syllables) per[s.word_index] = (per[s.word_index] ?? "") + s.weight;
+  const notes = line.word_notes ?? [];
+  // every rule used in the line, once, with the words it touched
+  const rules = new Map<string, { note: WordNote; words: string[] }>();
+  notes.forEach((ns, i) =>
+    ns.forEach((n) => {
+      if (n.key === "dictionary") return;
+      const r = rules.get(n.key) ?? { note: n, words: [] };
+      r.words.push(words[i]);
+      rules.set(n.key, r);
+    }),
+  );
   return (
-    <div className="word-codes">
-      {words.map((w, i) => (
-        <span key={i}>
-          <Urdu>{w}</Urdu>
-          <code className="ltr">{per[i] ? [...per[i]].reverse().join("") : "·"}</code>
-        </span>
-      ))}
-    </div>
+    <>
+      <div className="word-codes">
+        {words.map((w, i) => (
+          <span key={i}>
+            <Urdu>{w}</Urdu>
+            <code className="ltr">{per[i] ? [...per[i]].reverse().join("") : "·"}</code>
+            {(notes[i] ?? [])
+              .filter((n) => n.key !== "dictionary")
+              .map((n) => (
+                <span key={n.key} className={`rule-tag rule-${n.key}`} title={`${n.title}: ${n.text}`}>
+                  {n.title}
+                </span>
+              ))}
+          </span>
+        ))}
+      </div>
+      {(rules.size > 0 || (line.line_notes?.length ?? 0) > 0) && (
+        <div className="rules-used">
+          <div className="eyebrow">Rules applied in this line</div>
+          <dl>
+            {(line.line_notes ?? []).map((n, i) => (
+              <div key={`l${i}`}>
+                <dt>
+                  <span className={`rule-tag rule-${n.key}`}>meter</span> {n.title}
+                </dt>
+                <dd className="small">{n.text}</dd>
+              </div>
+            ))}
+            {[...rules.values()].map(({ note, words: ws }) => (
+              <div key={note.key}>
+                <dt>
+                  {note.title} <Urdu className="muted small">{ws.join("، ")}</Urdu>
+                </dt>
+                <dd className="small">{note.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Atlas, DivanIndex, GhazalFull, PoemView } from "./types";
+import type { Atlas, DivanIndex, GhazalFull, PoemView, PoetsList } from "./types";
 
 export class ApiError extends Error {
   status: number;
@@ -43,13 +43,35 @@ function cachedGet<T>(url: string): Promise<T> {
   return p;
 }
 
+const ghazalUrl = (n: number, poet?: string) =>
+  poet && poet !== "ghalib"
+    ? `/api/poets/ghazal?p=${encodeURIComponent(poet)}&n=${n}`
+    : `/api/ghalib/ghazal?n=${n}`;
+
+/** where a poet's pages live in the studio */
+export const poetBase = (poet?: string) => (poet && poet !== "ghalib" ? `/poets/${poet}` : "/ghalib");
+
 export const api = {
   atlas: () => cachedGet<Atlas>("/api/atlas"),
-  divan: () => cachedGet<DivanIndex>("/api/ghalib/index"),
-  ghazal: (n: number) => cachedGet<GhazalFull>(`/api/ghalib/ghazal?n=${n}`),
-  prefetchGhazal: (n: number) => {
-    void cachedGet<GhazalFull>(`/api/ghalib/ghazal?n=${n}`).catch(() => undefined);
+  /** a poet's ghazal index; no slug (or "ghalib") is Ghalib's divan */
+  divan: (poet?: string) =>
+    cachedGet<DivanIndex>(poet && poet !== "ghalib" ? `/api/poets/index?p=${encodeURIComponent(poet)}` : "/api/ghalib/index"),
+  ghazal: (n: number, poet?: string) => cachedGet<GhazalFull>(ghazalUrl(n, poet)),
+  prefetchGhazal: (n: number, poet?: string) => {
+    void cachedGet<GhazalFull>(ghazalUrl(n, poet)).catch(() => undefined);
   },
+  poets: () => cachedGet<PoetsList>("/api/poets"),
+  /** readers' verdicts on guesses, keyed "poet:ghazal:line:word:kind" */
+  feedback: (poet: string, ghazal: number) =>
+    request<{ tallies: Record<string, { right?: number; wrong?: number }> }>(
+      `/api/feedback?poet=${encodeURIComponent(poet)}&ghazal=${ghazal}`,
+    ),
+  sendFeedback: (body: { poet: string; ghazal: number; line: number; word: number; kind: string; verdict: "right" | "wrong"; text?: string }) =>
+    request<{ ok: boolean; tally: { right?: number; wrong?: number } }>("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
   taqti: (text: string, signal?: AbortSignal) =>
     request<PoemView>("/api/taqti", {
       method: "POST",

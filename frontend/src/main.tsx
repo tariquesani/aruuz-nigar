@@ -16,6 +16,8 @@ const ROUTER_BASE = import.meta.env.DEV ? "/static/studio" : "/studio";
 
 // The analysis page carries the force-layout code; load it only when opened.
 const Analysis = lazy(() => import("./pages/Analysis"));
+const Learn = lazy(() => import("./pages/Learn"));
+import Poets from "./pages/Poets";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -26,6 +28,9 @@ createRoot(document.getElementById("root")!).render(
           <Route path="scan" element={<Scan />} />
           <Route path="ghalib" element={<Divan />} />
           <Route path="ghalib/:n" element={<Ghazal />} />
+          <Route path="poets" element={<Poets />} />
+          <Route path="poets/:poet" element={<Divan />} />
+          <Route path="poets/:poet/:n" element={<Ghazal />} />
           <Route path="bahr" element={<Atlas />} />
           <Route path="bahr/:id" element={<MeterPage />} />
           <Route
@@ -33,6 +38,14 @@ createRoot(document.getElementById("root")!).render(
             element={
               <Suspense fallback={<Loading label="Loading the analysis tools" />}>
                 <Analysis />
+              </Suspense>
+            }
+          />
+          <Route
+            path="learn"
+            element={
+              <Suspense fallback={<Loading label="Loading the lessons" />}>
+                <Learn />
               </Suspense>
             }
           />

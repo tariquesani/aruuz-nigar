@@ -127,3 +127,90 @@ def bahr_family(name: str) -> Tuple[str, str]:
 def index_of(name: str) -> Optional[int]:
     ids = _indices_by_name().get(name)
     return ids[0] if ids else None
+
+
+# ---------------------------------------------------------------------------
+# تسکینِ اوسط and تخنیق applied to a meter pattern while matching
+# ---------------------------------------------------------------------------
+
+def _variations(pattern: str) -> List[str]:
+    """The four forms the matcher accepts for a pattern with "/" removed."""
+    m = pattern.replace("/", "")
+    return [m.replace("+", ""), m.replace("+", "") + "-", m.replace("+", "-") + "-", m.replace("+", "-")]
+
+
+def _fits(pattern: str, code: str) -> bool:
+    for m in _variations(pattern):
+        if len(m) == len(code) and all(c == "x" or c == p for p, c in zip(m, code)):
+            return True
+    return False
+
+
+@lru_cache(maxsize=4096)
+def taskeen_patterns(pattern: str, limit: int = 16) -> Tuple[Tuple[str, Tuple[Tuple[str, int, int], ...]], ...]:
+    """
+    Forms of a meter pattern under تسکینِ اوسط and تخنیق.
+
+    Three moving letters in a row (two shorts and the first letter of a
+    long, "--=") may lose the middle vowel, so the two shorts become one
+    long: "--=" -> "==". Inside one foot that is تسکینِ اوسط (فَعِلن -> فعْلن);
+    when the two shorts sit in two feet it is تخنیق (مفعولُ مفاعیلن ->
+    مفعولن مفعولن). The merged long stays in the first short's foot. The
+    rule never crosses the half-line break ("+").
+
+    Returns (form, applied) pairs, without the pattern itself; `applied`
+    lists (kind, foot index, second foot index) per change.
+    """
+    syl: List[Tuple[str, int, int]] = []   # (weight, foot, half)
+    foot = half = 0
+    for ch in pattern:
+        if ch == "/":
+            foot += 1
+        elif ch == "+":
+            foot += 1
+            half += 1
+        else:
+            syl.append((ch, foot, half))
+    sites = [i for i in range(len(syl) - 2)
+             if syl[i][0] == "-" and syl[i + 1][0] == "-" and syl[i + 2][0] == "="
+             and syl[i][2] == syl[i + 2][2]]
+    out = []
+    n = len(sites)
+    for mask in range(1, 1 << n):
+        chosen = [sites[k] for k in range(n) if mask >> k & 1]
+        if any(b - a < 2 for a, b in zip(chosen, chosen[1:])):
+            continue
+        drop = {i + 1 for i in chosen}
+        merged = set(chosen)
+        applied = tuple(("takhniq" if syl[i][1] != syl[i + 1][1] else "taskeen", syl[i][1], syl[i + 1][1])
+                        for i in chosen)
+        # rebuild with separators: walk feet
+        feet: Dict[int, str] = {}
+        halves: Dict[int, int] = {}
+        for i, (w, f, h) in enumerate(syl):
+            halves[f] = h
+            if i in drop:
+                feet.setdefault(f, "")
+                continue
+            feet[f] = feet.get(f, "") + ("=" if i in merged else w)
+        parts = []
+        order = sorted(feet)
+        for k, f in enumerate(order):
+            if k:
+                parts.append("+" if halves[f] != halves[order[k - 1]] else "/")
+            parts.append(feet[f])
+        form = "".join(parts)
+        out.append((form, applied))
+        if len(out) >= limit:
+            break
+    return tuple(out)
+
+
+def taskeen_match(pattern: str, code: str) -> Optional[Tuple[str, Tuple[Tuple[str, int, int], ...]]]:
+    """The first تسکین/تخنیق form of `pattern` that `code` fits, if the plain pattern does not."""
+    if _fits(pattern, code):
+        return None
+    for form, applied in taskeen_patterns(pattern):
+        if _fits(form, code):
+            return form, applied
+    return None

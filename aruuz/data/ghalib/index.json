@@ -1,5 +1,5 @@
 {
-"engine": "e0b39da05756",
+"engine": "31c5cdbdf22c",
 "ghazals": [
 {
 "number": 1,
@@ -21,7 +21,7 @@
 "فاعلن"
 ],
 "lines_fit": 9,
-"lines_scanned": 9,
+"lines_scanned": 10,
 "rhyme": {
 "radeef": "کا",
 "radeef_pass": true,
@@ -53,7 +53,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 2,
@@ -74,15 +74,15 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 1,
-"lines_scanned": 1,
+"lines_fit": 2,
+"lines_scanned": 2,
 "rhyme": {
 "radeef": "تحفہ، الماس ارمغاں، داغ جگر ہدیہ",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 3,
@@ -103,8 +103,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 10,
-"lines_scanned": 10,
+"lines_fit": 11,
+"lines_scanned": 11,
 "rhyme": {
 "radeef": "تہا",
 "radeef_pass": false,
@@ -136,7 +136,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 4,
@@ -198,7 +198,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 5,
@@ -227,7 +227,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 6,
@@ -248,8 +248,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 10,
-"lines_scanned": 10,
+"lines_fit": 12,
+"lines_scanned": 12,
 "rhyme": {
 "radeef": "جل گیا",
 "radeef_pass": true,
@@ -285,7 +285,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 7,
@@ -296,18 +296,18 @@
 ],
 "num_shers": 6,
 "num_lines": 12,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 10,
-"lines_scanned": 10,
+"lines_fit": 12,
+"lines_scanned": 12,
 "rhyme": {
 "radeef": "نکلا",
 "radeef_pass": true,
@@ -343,7 +343,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 8,
@@ -364,8 +364,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 11,
-"lines_scanned": 12,
+"lines_fit": 13,
+"lines_scanned": 13,
 "rhyme": {
 "radeef": "تہا",
 "radeef_pass": true,
@@ -405,7 +405,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 9,
@@ -426,15 +426,15 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 2,
-"lines_scanned": 4,
+"lines_fit": 4,
+"lines_scanned": 5,
 "rhyme": {
 "radeef": "پسند آیا",
 "radeef_pass": true,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 10,
@@ -455,8 +455,8 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 13,
-"lines_scanned": 13,
+"lines_fit": 14,
+"lines_scanned": 14,
 "rhyme": {
 "radeef": "نہ ہوا",
 "radeef_pass": true,
@@ -500,7 +500,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 11,
@@ -521,8 +521,8 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 17,
-"lines_scanned": 19,
+"lines_fit": 18,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "کا",
 "radeef_pass": true,
@@ -578,7 +578,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 12,
@@ -620,7 +620,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 13,
@@ -631,15 +631,15 @@
 ],
 "num_shers": 2,
 "num_lines": 4,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
 "lines_fit": 3,
 "lines_scanned": 4,
@@ -658,7 +658,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 14,
@@ -679,8 +679,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 13,
-"lines_scanned": 13,
+"lines_fit": 14,
+"lines_scanned": 14,
 "rhyme": {
 "radeef": "کا",
 "radeef_pass": true,
@@ -720,7 +720,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 15,
@@ -741,8 +741,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 16,
-"lines_scanned": 16,
+"lines_fit": 17,
+"lines_scanned": 17,
 "rhyme": {
 "radeef": "کہلا",
 "radeef_pass": true,
@@ -794,7 +794,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 16,
@@ -815,8 +815,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 14,
-"lines_scanned": 14,
+"lines_fit": 16,
+"lines_scanned": 16,
 "rhyme": {
 "radeef": "تہا",
 "radeef_pass": true,
@@ -860,7 +860,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 17,
@@ -881,8 +881,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 12,
-"lines_scanned": 12,
+"lines_fit": 13,
+"lines_scanned": 13,
 "rhyme": {
 "radeef": "تہا",
 "radeef_pass": true,
@@ -922,7 +922,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 18,
@@ -943,8 +943,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 9,
-"lines_scanned": 9,
+"lines_fit": 10,
+"lines_scanned": 10,
 "rhyme": {
 "radeef": "تہا",
 "radeef_pass": false,
@@ -972,7 +972,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 19,
@@ -983,18 +983,18 @@
 ],
 "num_shers": 9,
 "num_lines": 18,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 16,
-"lines_scanned": 16,
+"lines_fit": 17,
+"lines_scanned": 17,
 "rhyme": {
 "radeef": "ہونا",
 "radeef_pass": true,
@@ -1042,7 +1042,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 20,
@@ -1063,7 +1063,7 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 9,
+"lines_fit": 10,
 "lines_scanned": 10,
 "rhyme": {
 "radeef": "تہا",
@@ -1096,7 +1096,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 21,
@@ -1117,8 +1117,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 10,
-"lines_scanned": 11,
+"lines_fit": 11,
+"lines_scanned": 12,
 "rhyme": {
 "radeef": "گے کیا",
 "radeef_pass": false,
@@ -1154,7 +1154,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 22,
@@ -1175,8 +1175,8 @@
 "فَعِلات",
 "فاعلاتن"
 ],
-"lines_fit": 18,
-"lines_scanned": 18,
+"lines_fit": 22,
+"lines_scanned": 22,
 "rhyme": {
 "radeef": "ہوتا",
 "radeef_pass": false,
@@ -1228,7 +1228,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 23,
@@ -1239,16 +1239,16 @@
 ],
 "num_shers": 13,
 "num_lines": 26,
-"meter_name": "ہزج مسدس محذوف",
-"meter_roman": "Hazaj Musaddas Maḥdhūf",
-"bahr": "ہزج",
+"meter_name": "وافر مسدس مقطوف",
+"meter_roman": "Wāfir Musaddas Maqṭūf",
+"bahr": "وافر",
 "size": "مسدس",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
+"مفاعِلَتن",
+"مفاعِلَتن",
 "فعولن"
 ],
-"lines_fit": 23,
+"lines_fit": 25,
 "lines_scanned": 25,
 "rhyme": {
 "radeef": "کیا",
@@ -1313,7 +1313,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 24,
@@ -1334,7 +1334,7 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 16,
+"lines_fit": 17,
 "lines_scanned": 18,
 "rhyme": {
 "radeef": "نہ ہوا",
@@ -1383,7 +1383,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 25,
@@ -1394,15 +1394,15 @@
 ],
 "num_shers": 1,
 "num_lines": 2,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
 "lines_fit": 2,
 "lines_scanned": 2,
@@ -1412,7 +1412,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 26,
@@ -1423,15 +1423,15 @@
 ],
 "num_shers": 8,
 "num_lines": 16,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
 "lines_fit": 16,
 "lines_scanned": 16,
@@ -1441,7 +1441,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 27,
@@ -1462,8 +1462,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 17,
-"lines_scanned": 17,
+"lines_fit": 18,
+"lines_scanned": 18,
 "rhyme": {
 "radeef": "گا",
 "radeef_pass": true,
@@ -1511,7 +1511,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 28,
@@ -1584,7 +1584,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 29,
@@ -1595,15 +1595,15 @@
 ],
 "num_shers": 8,
 "num_lines": 16,
-"meter_name": "مجتث مثمن مخبون محذوف مسکن",
-"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf Muskann",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
 "bahr": "مجتث",
 "size": "مثمن",
 "feet": [
 "مفاعلن",
 "فَعِلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 16,
 "lines_scanned": 16,
@@ -1650,7 +1650,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 30,
@@ -1692,7 +1692,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 31,
@@ -1703,17 +1703,17 @@
 ],
 "num_shers": 4,
 "num_lines": 8,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 7,
+"lines_fit": 8,
 "lines_scanned": 8,
 "rhyme": {
 "radeef": "باندہا",
@@ -1742,7 +1742,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 32,
@@ -1784,7 +1784,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 33,
@@ -1830,7 +1830,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 34,
@@ -1841,15 +1841,15 @@
 ],
 "num_shers": 3,
 "num_lines": 6,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
 "lines_fit": 5,
 "lines_scanned": 5,
@@ -1876,7 +1876,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 35,
@@ -1897,8 +1897,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 12,
-"lines_scanned": 13,
+"lines_fit": 14,
+"lines_scanned": 14,
 "rhyme": {
 "radeef": "کا",
 "radeef_pass": true,
@@ -1938,7 +1938,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 36,
@@ -1949,17 +1949,17 @@
 ],
 "num_shers": 8,
 "num_lines": 16,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 12,
+"lines_fit": 13,
 "lines_scanned": 14,
 "rhyme": {
 "radeef": "سمجہا",
@@ -2004,7 +2004,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 37,
@@ -2015,14 +2015,14 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "رمل مسدس مخبون محذوف مسکن",
-"meter_roman": "Ramal Musaddas Makhbūn Maḥdhūf Muskann",
+"meter_name": "رمل مسدس مخبون محذوف",
+"meter_roman": "Ramal Musaddas Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مسدس",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 19,
 "lines_scanned": 20,
@@ -2077,7 +2077,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 38,
@@ -2155,7 +2155,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 39,
@@ -2176,8 +2176,8 @@
 "فعولن",
 "فعولن"
 ],
-"lines_fit": 3,
-"lines_scanned": 3,
+"lines_fit": 4,
+"lines_scanned": 4,
 "rhyme": {
 "radeef": "کا",
 "radeef_pass": true,
@@ -2197,7 +2197,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 40,
@@ -2226,7 +2226,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 41,
@@ -2247,8 +2247,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 5,
-"lines_scanned": 6,
+"lines_fit": 7,
+"lines_scanned": 7,
 "rhyme": {
 "radeef": "تہا",
 "radeef_pass": true,
@@ -2276,7 +2276,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 42,
@@ -2314,7 +2314,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 43,
@@ -2352,7 +2352,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 44,
@@ -2381,7 +2381,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 45,
@@ -2447,7 +2447,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 46,
@@ -2469,14 +2469,14 @@
 "فاعلن"
 ],
 "lines_fit": 11,
-"lines_scanned": 11,
+"lines_scanned": 12,
 "rhyme": {
 "radeef": "آشنا",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 47,
@@ -2498,7 +2498,7 @@
 "مفاعیلن"
 ],
 "lines_fit": 12,
-"lines_scanned": 13,
+"lines_scanned": 14,
 "rhyme": {
 "radeef": "اپنا",
 "radeef_pass": true,
@@ -2542,7 +2542,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 48,
@@ -2580,7 +2580,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 49,
@@ -2601,8 +2601,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 8,
-"lines_scanned": 8,
+"lines_fit": 9,
+"lines_scanned": 10,
 "rhyme": {
 "radeef": "کا",
 "radeef_pass": false,
@@ -2630,7 +2630,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 50,
@@ -2691,7 +2691,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 51,
@@ -2702,18 +2702,18 @@
 ],
 "num_shers": 2,
 "num_lines": 4,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
-"lines_fit": 3,
-"lines_scanned": 3,
+"lines_fit": 4,
+"lines_scanned": 4,
 "rhyme": {
 "radeef": "کا",
 "radeef_pass": false,
@@ -2729,7 +2729,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 52,
@@ -2740,18 +2740,18 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 19,
-"lines_scanned": 19,
+"lines_fit": 20,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "ہو جانا",
 "radeef_pass": true,
@@ -2803,7 +2803,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 53,
@@ -2832,7 +2832,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 54,
@@ -2853,15 +2853,15 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 1,
-"lines_scanned": 1,
+"lines_fit": 2,
+"lines_scanned": 2,
 "rhyme": {
 "radeef": "اڑتا ہے گلستاں کے ہواداروں کا",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 55,
@@ -2882,15 +2882,15 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 1,
-"lines_scanned": 1,
+"lines_fit": 2,
+"lines_scanned": 2,
 "rhyme": {
 "radeef": "و بے سامانئ فرعون توام ہے",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 56,
@@ -2901,14 +2901,14 @@
 ],
 "num_shers": 9,
 "num_lines": 18,
-"meter_name": "خفیف مسدس مخبون محذوف مقطوع",
-"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "خفیف مسدس مخبون محذوف",
+"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf",
 "bahr": "خفیف",
 "size": "مسدس",
 "feet": [
 "فاعلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 18,
 "lines_scanned": 18,
@@ -2955,7 +2955,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 57,
@@ -3001,7 +3001,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 58,
@@ -3012,25 +3012,25 @@
 ],
 "num_shers": 1,
 "num_lines": 2,
-"meter_name": "رمل مثمن محذوف",
-"meter_roman": "Ramal Musamman Maḥdhūf",
-"bahr": "رمل",
+"meter_name": "رجز مثمن مطوی",
+"meter_roman": "Rajaz Musamman Maṭwī",
+"bahr": "رجز",
 "size": "مثمن",
 "feet": [
-"فاعلاتن",
-"فاعلاتن",
-"فاعلاتن",
-"فاعلن"
+"مفتَعِلن",
+"مفتَعِلن",
+"مفتَعِلن",
+"مفتَعِلن"
 ],
 "lines_fit": 1,
-"lines_scanned": 1,
+"lines_scanned": 2,
 "rhyme": {
 "radeef": "کا دریافت کرنا، ہے ہنرمندی اسد",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 59,
@@ -3072,7 +3072,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 60,
@@ -3110,7 +3110,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 61,
@@ -3131,7 +3131,7 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 21,
+"lines_fit": 22,
 "lines_scanned": 23,
 "rhyme": {
 "radeef": "موج شراب",
@@ -3192,7 +3192,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 62,
@@ -3234,7 +3234,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 63,
@@ -3284,7 +3284,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 64,
@@ -3305,8 +3305,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 20,
-"lines_scanned": 21,
+"lines_fit": 22,
+"lines_scanned": 22,
 "rhyme": {
 "radeef": "دوست",
 "radeef_pass": true,
@@ -3362,7 +3362,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 65,
@@ -3391,7 +3391,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 66,
@@ -3437,7 +3437,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 67,
@@ -3466,7 +3466,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 68,
@@ -3487,7 +3487,7 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 1,
+"lines_fit": 2,
 "lines_scanned": 2,
 "rhyme": {
 "radeef": "ہم مریض عشق کے بیماردار ہیں",
@@ -3495,7 +3495,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 69,
@@ -3506,18 +3506,18 @@
 ],
 "num_shers": 6,
 "num_lines": 12,
-"meter_name": "مجتث مثمن مخبون محذوف مسکن",
-"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf Muskann",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
 "bahr": "مجتث",
 "size": "مثمن",
 "feet": [
 "مفاعلن",
 "فَعِلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 11,
-"lines_scanned": 11,
+"lines_fit": 12,
+"lines_scanned": 12,
 "rhyme": {
 "radeef": "کہینچ",
 "radeef_pass": true,
@@ -3553,7 +3553,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 70,
@@ -3564,15 +3564,15 @@
 ],
 "num_shers": 9,
 "num_lines": 18,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 18,
 "lines_scanned": 18,
@@ -3623,7 +3623,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 71,
@@ -3652,7 +3652,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 72,
@@ -3681,7 +3681,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 73,
@@ -3692,18 +3692,18 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "مجتث مثمن مخبون محذوف مسکن",
-"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf Muskann",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
 "bahr": "مجتث",
 "size": "مثمن",
 "feet": [
 "مفاعلن",
 "فَعِلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 19,
-"lines_scanned": 19,
+"lines_fit": 20,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "در و دیوار",
 "radeef_pass": true,
@@ -3755,7 +3755,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 74,
@@ -3776,7 +3776,7 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 18,
+"lines_fit": 17,
 "lines_scanned": 18,
 "rhyme": {
 "radeef": "کہے بغیر",
@@ -3825,7 +3825,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 75,
@@ -3846,8 +3846,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 20,
-"lines_scanned": 20,
+"lines_fit": 22,
+"lines_scanned": 22,
 "rhyme": {
 "radeef": "دیکہ کر",
 "radeef_pass": true,
@@ -3907,7 +3907,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 76,
@@ -3918,18 +3918,18 @@
 ],
 "num_shers": 8,
 "num_lines": 16,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
-"lines_fit": 15,
-"lines_scanned": 15,
+"lines_fit": 16,
+"lines_scanned": 16,
 "rhyme": {
 "radeef": "پر",
 "radeef_pass": true,
@@ -3973,7 +3973,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 77,
@@ -4051,7 +4051,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 78,
@@ -4072,8 +4072,8 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 1,
-"lines_scanned": 2,
+"lines_fit": 3,
+"lines_scanned": 3,
 "rhyme": {
 "radeef": "آخر",
 "radeef_pass": true,
@@ -4093,7 +4093,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 79,
@@ -4104,15 +4104,15 @@
 ],
 "num_shers": 6,
 "num_lines": 12,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
 "lines_fit": 11,
 "lines_scanned": 12,
@@ -4147,7 +4147,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 80,
@@ -4176,7 +4176,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 81,
@@ -4197,15 +4197,15 @@
 "مفاعیل",
 "فعولن"
 ],
-"lines_fit": 18,
-"lines_scanned": 19,
+"lines_fit": 19,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "کوئی دن اور",
 "radeef_pass": true,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 82,
@@ -4234,7 +4234,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 83,
@@ -4255,15 +4255,15 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 4,
-"lines_scanned": 4,
+"lines_fit": 5,
+"lines_scanned": 5,
 "rhyme": {
 "radeef": "ہنوز",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 84,
@@ -4308,7 +4308,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 85,
@@ -4329,8 +4329,8 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 3,
-"lines_scanned": 3,
+"lines_fit": 4,
+"lines_scanned": 4,
 "rhyme": {
 "radeef": "ہنوز",
 "radeef_pass": false,
@@ -4346,7 +4346,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 86,
@@ -4357,27 +4357,25 @@
 ],
 "num_shers": 1,
 "num_lines": 2,
-"meter_name": "بحرِ زمزمہ/ متدارک مسدس مضاعف",
-"meter_roman": "",
-"bahr": "زمزمہ",
-"size": "مسدس",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
 "feet": [
-"فعْلن",
-"فعْلن",
-"فَعِلن",
-"فَعِلن",
-"فعْلن",
+"فاعلاتن",
+"فَعِلاتن",
+"فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 1,
-"lines_scanned": 1,
+"lines_fit": 2,
+"lines_scanned": 2,
 "rhyme": {
 "radeef": "غنچے چٹکنے لگے اور صبح ہوئی",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 87,
@@ -4397,15 +4395,15 @@
 "مفاعلن",
 "فَعِلن"
 ],
-"lines_fit": 18,
-"lines_scanned": 19,
+"lines_fit": 20,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "میں اور اندیشہ ہاۓ دور دراز",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 88,
@@ -4426,7 +4424,7 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 12,
+"lines_fit": 13,
 "lines_scanned": 14,
 "rhyme": {
 "radeef": "کے پاس",
@@ -4463,7 +4461,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 89,
@@ -4492,7 +4490,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 90,
@@ -4503,15 +4501,15 @@
 ],
 "num_shers": 2,
 "num_lines": 4,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
 "lines_fit": 4,
 "lines_scanned": 4,
@@ -4530,7 +4528,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 91,
@@ -4559,7 +4557,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 92,
@@ -4580,8 +4578,8 @@
 "مفاعلن",
 "فَعِلن"
 ],
-"lines_fit": 12,
-"lines_scanned": 12,
+"lines_fit": 13,
+"lines_scanned": 13,
 "rhyme": {
 "radeef": "شمع",
 "radeef_pass": true,
@@ -4621,7 +4619,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 93,
@@ -4650,7 +4648,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 94,
@@ -4716,7 +4714,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 95,
@@ -4727,17 +4725,17 @@
 ],
 "num_shers": 7,
 "num_lines": 14,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 11,
+"lines_fit": 10,
 "lines_scanned": 13,
 "rhyme": {
 "radeef": "ہونے تک",
@@ -4774,7 +4772,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 96,
@@ -4795,8 +4793,8 @@
 "مفتَعِلن",
 "مفاعلن"
 ],
-"lines_fit": 13,
-"lines_scanned": 13,
+"lines_fit": 16,
+"lines_scanned": 17,
 "rhyme": {
 "radeef": "ایک",
 "radeef_pass": true,
@@ -4852,7 +4850,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 97,
@@ -4894,7 +4892,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 98,
@@ -4964,7 +4962,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 99,
@@ -4985,8 +4983,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 9,
-"lines_scanned": 9,
+"lines_fit": 10,
+"lines_scanned": 10,
 "rhyme": {
 "radeef": "ہم",
 "radeef_pass": false,
@@ -5014,7 +5012,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 100,
@@ -5043,7 +5041,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 101,
@@ -5081,7 +5079,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 102,
@@ -5102,8 +5100,8 @@
 "فعولن",
 "فعولن"
 ],
-"lines_fit": 6,
-"lines_scanned": 6,
+"lines_fit": 7,
+"lines_scanned": 7,
 "rhyme": {
 "radeef": "ہیں ہم",
 "radeef_pass": false,
@@ -5127,7 +5125,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 104,
@@ -5147,8 +5145,8 @@
 "مفاعلن",
 "فَعِلن"
 ],
-"lines_fit": 15,
-"lines_scanned": 15,
+"lines_fit": 16,
+"lines_scanned": 16,
 "rhyme": {
 "radeef": "کہاں",
 "radeef_pass": true,
@@ -5192,7 +5190,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 105,
@@ -5203,18 +5201,18 @@
 ],
 "num_shers": 9,
 "num_lines": 18,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 14,
-"lines_scanned": 17,
+"lines_fit": 16,
+"lines_scanned": 18,
 "rhyme": {
 "radeef": "کہتے ہیں",
 "radeef_pass": true,
@@ -5262,7 +5260,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 106,
@@ -5284,7 +5282,7 @@
 "فاعلن"
 ],
 "lines_fit": 18,
-"lines_scanned": 18,
+"lines_scanned": 19,
 "rhyme": {
 "radeef": "نہیں",
 "radeef_pass": true,
@@ -5340,7 +5338,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 107,
@@ -5361,8 +5359,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 6,
-"lines_scanned": 7,
+"lines_fit": 7,
+"lines_scanned": 8,
 "rhyme": {
 "radeef": "کہوں",
 "radeef_pass": false,
@@ -5386,7 +5384,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 108,
@@ -5397,15 +5395,15 @@
 ],
 "num_shers": 3,
 "num_lines": 6,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 5,
 "lines_scanned": 5,
@@ -5415,7 +5413,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 109,
@@ -5436,8 +5434,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 8,
-"lines_scanned": 8,
+"lines_fit": 9,
+"lines_scanned": 9,
 "rhyme": {
 "radeef": "ایک دن",
 "radeef_pass": true,
@@ -5469,7 +5467,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 110,
@@ -5490,8 +5488,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 20,
-"lines_scanned": 20,
+"lines_fit": 22,
+"lines_scanned": 23,
 "rhyme": {
 "radeef": "نہیں",
 "radeef_pass": true,
@@ -5551,7 +5549,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 111,
@@ -5567,12 +5565,12 @@
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
-"فاعلاتن",
+"فَعِلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 13,
+"lines_fit": 14,
 "lines_scanned": 14,
 "rhyme": {
 "radeef": "نہیں",
@@ -5613,7 +5611,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 112,
@@ -5642,7 +5640,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 113,
@@ -5663,7 +5661,7 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 5,
+"lines_fit": 6,
 "lines_scanned": 6,
 "rhyme": {
 "radeef": "چمن",
@@ -5684,7 +5682,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 114,
@@ -5741,7 +5739,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 115,
@@ -5799,7 +5797,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 116,
@@ -5885,7 +5883,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 117,
@@ -5906,7 +5904,7 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 19,
+"lines_fit": 20,
 "lines_scanned": 21,
 "rhyme": {
 "radeef": "میں",
@@ -5963,7 +5961,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 118,
@@ -6033,7 +6031,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 119,
@@ -6054,8 +6052,8 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 15,
-"lines_scanned": 15,
+"lines_fit": 16,
+"lines_scanned": 16,
 "rhyme": {
 "radeef": "نہیں",
 "radeef_pass": false,
@@ -6099,7 +6097,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 120,
@@ -6120,8 +6118,8 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 16,
-"lines_scanned": 18,
+"lines_fit": 18,
+"lines_scanned": 19,
 "rhyme": {
 "radeef": "نہیں",
 "radeef_pass": false,
@@ -6169,7 +6167,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 121,
@@ -6211,7 +6209,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 122,
@@ -6240,7 +6238,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 123,
@@ -6278,7 +6276,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 124,
@@ -6316,7 +6314,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 125,
@@ -6366,7 +6364,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 126,
@@ -6424,7 +6422,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 127,
@@ -6444,7 +6442,7 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 15,
+"lines_fit": 16,
 "lines_scanned": 16,
 "rhyme": {
 "radeef": "باندہتے ہیں",
@@ -6489,7 +6487,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 128,
@@ -6500,15 +6498,15 @@
 ],
 "num_shers": 1,
 "num_lines": 2,
-"meter_name": "مجتث مثمن مخبون محذوف مسکن",
-"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf Muskann",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
 "bahr": "مجتث",
 "size": "مثمن",
 "feet": [
 "مفاعلن",
 "فَعِلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 2,
 "lines_scanned": 2,
@@ -6518,7 +6516,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 129,
@@ -6539,8 +6537,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 14,
-"lines_scanned": 15,
+"lines_fit": 15,
+"lines_scanned": 16,
 "rhyme": {
 "radeef": "نہیں ہوں میں",
 "radeef_pass": true,
@@ -6584,7 +6582,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 130,
@@ -6605,8 +6603,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 27,
-"lines_scanned": 28,
+"lines_fit": 29,
+"lines_scanned": 30,
 "rhyme": {
 "radeef": "ہو گئیں",
 "radeef_pass": false,
@@ -6678,7 +6676,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 131,
@@ -6699,8 +6697,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 18,
-"lines_scanned": 18,
+"lines_fit": 20,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "بہی نہیں",
 "radeef_pass": true,
@@ -6752,7 +6750,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 132,
@@ -6773,7 +6771,7 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 14,
+"lines_fit": 15,
 "lines_scanned": 16,
 "rhyme": {
 "radeef": "میں",
@@ -6822,7 +6820,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 133,
@@ -6884,7 +6882,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 134,
@@ -6905,8 +6903,8 @@
 "مفتَعِلن",
 "مفاعلن"
 ],
-"lines_fit": 16,
-"lines_scanned": 17,
+"lines_fit": 17,
+"lines_scanned": 18,
 "rhyme": {
 "radeef": "کیوں",
 "radeef_pass": true,
@@ -6954,7 +6952,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 135,
@@ -6975,15 +6973,15 @@
 "مفتَعِلن",
 "مفاعلن"
 ],
-"lines_fit": 14,
-"lines_scanned": 14,
+"lines_fit": 15,
+"lines_scanned": 15,
 "rhyme": {
 "radeef": "کہ یوں",
 "radeef_pass": true,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 136,
@@ -7004,15 +7002,15 @@
 "مفاعیل",
 "فعولن"
 ],
-"lines_fit": 1,
-"lines_scanned": 1,
+"lines_fit": 2,
+"lines_scanned": 2,
 "rhyme": {
 "radeef": "پوچہو کہ کہاں ناصیہ سا ہیں",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 137,
@@ -7033,7 +7031,7 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 13,
+"lines_fit": 14,
 "lines_scanned": 14,
 "rhyme": {
 "radeef": "یا نہ کہوں",
@@ -7074,7 +7072,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 138,
@@ -7152,7 +7150,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 139,
@@ -7163,16 +7161,14 @@
 ],
 "num_shers": 1,
 "num_lines": 2,
-"meter_name": "بحرِ زمزمہ/ متدارک مسدس مضاعف",
-"meter_roman": "",
-"bahr": "زمزمہ",
-"size": "مسدس",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
+"bahr": "مجتث",
+"size": "مثمن",
 "feet": [
-"فَعِلن",
-"فعْلن",
-"فعْلن",
-"فعْلن",
-"فعْلن",
+"مفاعلن",
+"مفعولن",
+"مفاعلن",
 "فَعِلن"
 ],
 "lines_fit": 1,
@@ -7192,7 +7188,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 140,
@@ -7203,15 +7199,15 @@
 ],
 "num_shers": 1,
 "num_lines": 2,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 2,
 "lines_scanned": 2,
@@ -7221,7 +7217,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 141,
@@ -7241,7 +7237,7 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 1,
+"lines_fit": 2,
 "lines_scanned": 2,
 "rhyme": {
 "radeef": "مے کشی کو نہ سمجہ بےحاصل",
@@ -7249,7 +7245,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 142,
@@ -7271,7 +7267,7 @@
 "فاعلن"
 ],
 "lines_fit": 6,
-"lines_scanned": 8,
+"lines_scanned": 11,
 "rhyme": {
 "radeef": "پاوں",
 "radeef_pass": true,
@@ -7315,7 +7311,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 143,
@@ -7361,7 +7357,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 144,
@@ -7383,7 +7379,7 @@
 "فاعلن"
 ],
 "lines_fit": 7,
-"lines_scanned": 7,
+"lines_scanned": 8,
 "rhyme": {
 "radeef": "کو",
 "radeef_pass": false,
@@ -7407,7 +7403,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 145,
@@ -7428,7 +7424,7 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 19,
+"lines_fit": 20,
 "lines_scanned": 20,
 "rhyme": {
 "radeef": "ہی کیوں نہ ہو",
@@ -7481,7 +7477,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 146,
@@ -7510,7 +7506,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 147,
@@ -7539,7 +7535,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 148,
@@ -7550,18 +7546,18 @@
 ],
 "num_shers": 12,
 "num_lines": 24,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
-"lines_fit": 21,
-"lines_scanned": 22,
+"lines_fit": 23,
+"lines_scanned": 24,
 "rhyme": {
 "radeef": "کو",
 "radeef_pass": true,
@@ -7621,7 +7617,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 149,
@@ -7642,7 +7638,7 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 3,
+"lines_fit": 4,
 "lines_scanned": 4,
 "rhyme": {
 "radeef": "سے نہ ہو",
@@ -7659,7 +7655,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 150,
@@ -7670,15 +7666,15 @@
 ],
 "num_shers": 11,
 "num_lines": 22,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 22,
 "lines_scanned": 22,
@@ -7737,7 +7733,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 151,
@@ -7799,7 +7795,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 152,
@@ -7810,15 +7806,15 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "مجتث مثمن مخبون محذوف مسکن",
-"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf Muskann",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
 "bahr": "مجتث",
 "size": "مثمن",
 "feet": [
 "مفاعلن",
 "فَعِلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 19,
 "lines_scanned": 19,
@@ -7873,7 +7869,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 153,
@@ -7884,17 +7880,17 @@
 ],
 "num_shers": 11,
 "num_lines": 22,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
-"lines_fit": 20,
+"lines_fit": 21,
 "lines_scanned": 21,
 "rhyme": {
 "radeef": "کیوں ہو",
@@ -7951,7 +7947,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 154,
@@ -7997,7 +7993,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 155,
@@ -8018,7 +8014,7 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 17,
+"lines_fit": 18,
 "lines_scanned": 18,
 "rhyme": {
 "radeef": "ہو",
@@ -8063,7 +8059,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 156,
@@ -8074,18 +8070,18 @@
 ],
 "num_shers": 14,
 "num_lines": 28,
-"meter_name": "مجتث مثمن مخبون محذوف مسکن",
-"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf Muskann",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
 "bahr": "مجتث",
 "size": "مثمن",
 "feet": [
 "مفاعلن",
 "فَعِلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 25,
-"lines_scanned": 25,
+"lines_fit": 26,
+"lines_scanned": 26,
 "rhyme": {
 "radeef": "تکیہ",
 "radeef_pass": true,
@@ -8153,7 +8149,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 157,
@@ -8191,7 +8187,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 158,
@@ -8229,7 +8225,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 159,
@@ -8267,7 +8263,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 160,
@@ -8305,7 +8301,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 161,
@@ -8355,7 +8351,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 162,
@@ -8377,7 +8373,7 @@
 "فاعلن"
 ],
 "lines_fit": 16,
-"lines_scanned": 16,
+"lines_scanned": 17,
 "rhyme": {
 "radeef": "چاہیے",
 "radeef_pass": true,
@@ -8425,7 +8421,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 163,
@@ -8436,15 +8432,15 @@
 ],
 "num_shers": 7,
 "num_lines": 14,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
 "lines_fit": 14,
 "lines_scanned": 14,
@@ -8487,7 +8483,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 164,
@@ -8537,7 +8533,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 165,
@@ -8575,7 +8571,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 166,
@@ -8606,7 +8602,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 167,
@@ -8617,15 +8613,15 @@
 ],
 "num_shers": 5,
 "num_lines": 10,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
 "lines_fit": 10,
 "lines_scanned": 10,
@@ -8660,7 +8656,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 168,
@@ -8689,7 +8685,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 169,
@@ -8751,7 +8747,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 170,
@@ -8833,7 +8829,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 171,
@@ -8891,7 +8887,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 172,
@@ -8912,7 +8908,7 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 13,
+"lines_fit": 14,
 "lines_scanned": 14,
 "rhyme": {
 "radeef": "ہے",
@@ -8953,7 +8949,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 173,
@@ -8991,7 +8987,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 174,
@@ -9012,8 +9008,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 11,
-"lines_scanned": 11,
+"lines_fit": 12,
+"lines_scanned": 12,
 "rhyme": {
 "radeef": "ہے",
 "radeef_pass": false,
@@ -9045,7 +9041,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 175,
@@ -9056,17 +9052,17 @@
 ],
 "num_shers": 1,
 "num_lines": 2,
-"meter_name": "رمل مثمن مشکول مسکّن",
-"meter_roman": "Ramal Musamman Mashkūl Muskann",
-"bahr": "رمل",
+"meter_name": "ہزج مثمن اخرب مکفوف محذوف",
+"meter_roman": "Hazaj Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "ہزج",
 "size": "مثمن",
 "feet": [
 "مفعول",
-"فاعلاتن",
-"مفعول",
-"فاعلاتن"
+"مفاعیل",
+"مفاعیل",
+"فعولن"
 ],
-"lines_fit": 1,
+"lines_fit": 2,
 "lines_scanned": 2,
 "rhyme": {
 "radeef": "بہی کہاروں کو بدلنے نہیں دیتے",
@@ -9074,7 +9070,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 176,
@@ -9095,8 +9091,8 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 6,
-"lines_scanned": 6,
+"lines_fit": 7,
+"lines_scanned": 8,
 "rhyme": {
 "radeef": "ہے",
 "radeef_pass": true,
@@ -9124,7 +9120,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 177,
@@ -9166,7 +9162,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 178,
@@ -9212,7 +9208,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 179,
@@ -9285,7 +9281,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 180,
@@ -9339,7 +9335,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 181,
@@ -9368,7 +9364,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 182,
@@ -9389,8 +9385,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 15,
-"lines_scanned": 16,
+"lines_fit": 17,
+"lines_scanned": 17,
 "rhyme": {
 "radeef": "کیے",
 "radeef_pass": true,
@@ -9438,7 +9434,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 183,
@@ -9500,7 +9496,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 184,
@@ -9521,15 +9517,15 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 16,
-"lines_scanned": 16,
+"lines_fit": 19,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "جائے ہے",
 "radeef_pass": true,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 185,
@@ -9579,7 +9575,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 186,
@@ -9625,7 +9621,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 187,
@@ -9654,7 +9650,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 188,
@@ -9716,7 +9712,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 189,
@@ -9786,7 +9782,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 190,
@@ -9807,8 +9803,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 11,
-"lines_scanned": 11,
+"lines_fit": 12,
+"lines_scanned": 12,
 "rhyme": {
 "radeef": "ملے",
 "radeef_pass": true,
@@ -9848,7 +9844,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 191,
@@ -9905,7 +9901,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 192,
@@ -9916,14 +9912,14 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "خفیف مسدس مخبون محذوف مقطوع",
-"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "خفیف مسدس مخبون محذوف",
+"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf",
 "bahr": "خفیف",
 "size": "مسدس",
 "feet": [
-"فَعِلاتن",
+"فاعلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 18,
 "lines_scanned": 20,
@@ -9978,7 +9974,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 193,
@@ -10055,7 +10051,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 194,
@@ -10076,8 +10072,8 @@
 "مفاعیل",
 "فعولن"
 ],
-"lines_fit": 15,
-"lines_scanned": 15,
+"lines_fit": 17,
+"lines_scanned": 17,
 "rhyme": {
 "radeef": "آئے",
 "radeef_pass": true,
@@ -10125,7 +10121,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 195,
@@ -10136,16 +10132,16 @@
 ],
 "num_shers": 14,
 "num_lines": 28,
-"meter_name": "خفیف مسدس مخبون محذوف مقطوع",
-"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "خفیف مسدس مخبون محذوف",
+"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf",
 "bahr": "خفیف",
 "size": "مسدس",
 "feet": [
 "فاعلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 24,
+"lines_fit": 25,
 "lines_scanned": 27,
 "rhyme": {
 "radeef": "ہے",
@@ -10214,7 +10210,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 196,
@@ -10260,7 +10256,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 197,
@@ -10281,7 +10277,7 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 9,
+"lines_fit": 10,
 "lines_scanned": 10,
 "rhyme": {
 "radeef": "کی",
@@ -10314,7 +10310,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 198,
@@ -10335,8 +10331,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 19,
-"lines_scanned": 19,
+"lines_fit": 18,
+"lines_scanned": 18,
 "rhyme": {
 "radeef": "ہوئے",
 "radeef_pass": true,
@@ -10388,7 +10384,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 199,
@@ -10417,7 +10413,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 200,
@@ -10438,7 +10434,7 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 24,
+"lines_fit": 25,
 "lines_scanned": 25,
 "rhyme": {
 "radeef": "ہے",
@@ -10503,7 +10499,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 201,
@@ -10524,7 +10520,7 @@
 "مفتَعِلن",
 "فِع"
 ],
-"lines_fit": 11,
+"lines_fit": 13,
 "lines_scanned": 13,
 "rhyme": {
 "radeef": "نہیں ہے",
@@ -10565,7 +10561,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 202,
@@ -10576,14 +10572,14 @@
 ],
 "num_shers": 4,
 "num_lines": 8,
-"meter_name": "خفیف مسدس مخبون محذوف مقطوع",
-"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "خفیف مسدس مخبون محذوف",
+"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf",
 "bahr": "خفیف",
 "size": "مسدس",
 "feet": [
 "فاعلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 8,
 "lines_scanned": 8,
@@ -10610,7 +10606,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 203,
@@ -10631,8 +10627,8 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 5,
-"lines_scanned": 5,
+"lines_fit": 6,
+"lines_scanned": 6,
 "rhyme": {
 "radeef": "ہے",
 "radeef_pass": true,
@@ -10656,7 +10652,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 204,
@@ -10698,7 +10694,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 205,
@@ -10776,7 +10772,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 206,
@@ -10797,8 +10793,8 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 19,
-"lines_scanned": 19,
+"lines_fit": 20,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "اچہا ہے",
 "radeef_pass": true,
@@ -10850,7 +10846,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 207,
@@ -10912,7 +10908,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 208,
@@ -10974,7 +10970,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 209,
@@ -10985,18 +10981,18 @@
 ],
 "num_shers": 13,
 "num_lines": 26,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 24,
-"lines_scanned": 24,
+"lines_fit": 26,
+"lines_scanned": 26,
 "rhyme": {
 "radeef": "ہوتا ہے",
 "radeef_pass": true,
@@ -11060,7 +11056,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 210,
@@ -11071,17 +11067,17 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "مجتث مثمن مخبون محذوف مسکن",
-"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf Muskann",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
 "bahr": "مجتث",
 "size": "مثمن",
 "feet": [
 "مفاعلن",
 "فَعِلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 19,
+"lines_fit": 20,
 "lines_scanned": 20,
 "rhyme": {
 "radeef": "کیا ہے",
@@ -11134,7 +11130,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 211,
@@ -11195,7 +11191,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 212,
@@ -11206,14 +11202,14 @@
 ],
 "num_shers": 7,
 "num_lines": 14,
-"meter_name": "خفیف مسدس مخبون محذوف مقطوع",
-"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "خفیف مسدس مخبون محذوف",
+"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf",
 "bahr": "خفیف",
 "size": "مسدس",
 "feet": [
 "فاعلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 13,
 "lines_scanned": 14,
@@ -11223,7 +11219,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 213,
@@ -11265,7 +11261,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 214,
@@ -11276,14 +11272,14 @@
 ],
 "num_shers": 9,
 "num_lines": 18,
-"meter_name": "رمل مسدس مخبون محذوف مسکن",
-"meter_roman": "Ramal Musaddas Makhbūn Maḥdhūf Muskann",
+"meter_name": "رمل مسدس مخبون محذوف",
+"meter_roman": "Ramal Musaddas Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مسدس",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 18,
 "lines_scanned": 18,
@@ -11334,7 +11330,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 215,
@@ -11345,15 +11341,15 @@
 ],
 "num_shers": 3,
 "num_lines": 6,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 6,
 "lines_scanned": 6,
@@ -11376,7 +11372,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 216,
@@ -11424,7 +11420,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 217,
@@ -11478,7 +11474,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 218,
@@ -11516,7 +11512,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 219,
@@ -11554,7 +11550,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 220,
@@ -11574,7 +11570,7 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 19,
+"lines_fit": 20,
 "lines_scanned": 20,
 "rhyme": {
 "radeef": "چاہیے",
@@ -11627,7 +11623,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 221,
@@ -11638,18 +11634,18 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 17,
-"lines_scanned": 18,
+"lines_fit": 18,
+"lines_scanned": 19,
 "rhyme": {
 "radeef": "مجہ سے",
 "radeef_pass": true,
@@ -11701,7 +11697,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 222,
@@ -11771,7 +11767,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 223,
@@ -11825,7 +11821,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 224,
@@ -11875,7 +11871,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 225,
@@ -11896,7 +11892,7 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 11,
+"lines_fit": 12,
 "lines_scanned": 12,
 "rhyme": {
 "radeef": "بستر ہے",
@@ -11933,7 +11929,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 226,
@@ -11975,7 +11971,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 227,
@@ -11995,8 +11991,8 @@
 "مفاعلن",
 "فعولن"
 ],
-"lines_fit": 10,
-"lines_scanned": 12,
+"lines_fit": 12,
+"lines_scanned": 14,
 "rhyme": {
 "radeef": "نہیں ہے",
 "radeef_pass": false,
@@ -12032,7 +12028,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 228,
@@ -12070,7 +12066,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 229,
@@ -12116,7 +12112,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 230,
@@ -12162,7 +12158,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 231,
@@ -12204,7 +12200,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 232,
@@ -12274,7 +12270,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 233,
@@ -12295,8 +12291,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 17,
-"lines_scanned": 17,
+"lines_fit": 18,
+"lines_scanned": 18,
 "rhyme": {
 "radeef": "مجہے",
 "radeef_pass": true,
@@ -12344,7 +12340,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 234,
@@ -12365,15 +12361,15 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 9,
-"lines_scanned": 9,
+"lines_fit": 10,
+"lines_scanned": 10,
 "rhyme": {
 "radeef": "مجہے",
 "radeef_pass": true,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 235,
@@ -12384,18 +12380,18 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
-"lines_fit": 16,
-"lines_scanned": 17,
+"lines_fit": 15,
+"lines_scanned": 16,
 "rhyme": {
 "radeef": "کی آزمائش ہے",
 "radeef_pass": true,
@@ -12447,7 +12443,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 236,
@@ -12458,25 +12454,25 @@
 ],
 "num_shers": 8,
 "num_lines": 16,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
-"lines_fit": 13,
-"lines_scanned": 14,
+"lines_fit": 14,
+"lines_scanned": 15,
 "rhyme": {
 "radeef": "مجہ سے",
 "radeef_pass": true,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 237,
@@ -12526,7 +12522,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 238,
@@ -12547,8 +12543,8 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 4,
-"lines_scanned": 6,
+"lines_fit": 5,
+"lines_scanned": 7,
 "rhyme": {
 "radeef": "دے مجہے",
 "radeef_pass": true,
@@ -12576,7 +12572,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 239,
@@ -12597,8 +12593,8 @@
 "مفاعیل",
 "فعولن"
 ],
-"lines_fit": 24,
-"lines_scanned": 25,
+"lines_fit": 26,
+"lines_scanned": 26,
 "rhyme": {
 "radeef": "مرے آگے",
 "radeef_pass": true,
@@ -12666,7 +12662,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 240,
@@ -12677,15 +12673,15 @@
 ],
 "num_shers": 11,
 "num_lines": 22,
-"meter_name": "مجتث مثمن مخبون محذوف مسکن",
-"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf Muskann",
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
 "bahr": "مجتث",
 "size": "مثمن",
 "feet": [
 "مفاعلن",
 "فَعِلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 19,
 "lines_scanned": 19,
@@ -12744,7 +12740,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 241,
@@ -12806,7 +12802,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 242,
@@ -12828,7 +12824,7 @@
 "فاعلن"
 ],
 "lines_fit": 3,
-"lines_scanned": 3,
+"lines_scanned": 4,
 "rhyme": {
 "radeef": "نغمہ ہے",
 "radeef_pass": false,
@@ -12844,7 +12840,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 243,
@@ -12894,7 +12890,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 244,
@@ -12936,7 +12932,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 245,
@@ -12957,8 +12953,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 21,
-"lines_scanned": 22,
+"lines_fit": 23,
+"lines_scanned": 24,
 "rhyme": {
 "radeef": "کرے کوئی",
 "radeef_pass": true,
@@ -13018,7 +13014,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 246,
@@ -13029,14 +13025,14 @@
 ],
 "num_shers": 10,
 "num_lines": 20,
-"meter_name": "خفیف مسدس مخبون محذوف مقطوع",
-"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "خفیف مسدس مخبون محذوف",
+"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf",
 "bahr": "خفیف",
 "size": "مسدس",
 "feet": [
 "فاعلاتن",
 "مفاعلن",
-"فِعْلن"
+"فَعِلن"
 ],
 "lines_fit": 19,
 "lines_scanned": 19,
@@ -13091,7 +13087,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 247,
@@ -13112,8 +13108,8 @@
 "مفاعلن",
 "فِعْلن"
 ],
-"lines_fit": 10,
-"lines_scanned": 10,
+"lines_fit": 11,
+"lines_scanned": 11,
 "rhyme": {
 "radeef": "کیا ہے",
 "radeef_pass": true,
@@ -13153,7 +13149,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 248,
@@ -13207,7 +13203,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 249,
@@ -13228,8 +13224,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 3,
-"lines_scanned": 4,
+"lines_fit": 4,
+"lines_scanned": 5,
 "rhyme": {
 "radeef": "کی",
 "radeef_pass": true,
@@ -13253,7 +13249,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 250,
@@ -13264,18 +13260,18 @@
 ],
 "num_shers": 11,
 "num_lines": 22,
-"meter_name": "ہزج مثمن سالم",
-"meter_roman": "Hazaj Musamman Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
 "size": "مثمن",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
-"lines_fit": 19,
-"lines_scanned": 19,
+"lines_fit": 20,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "نکلے",
 "radeef_pass": true,
@@ -13331,7 +13327,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 251,
@@ -13352,7 +13348,7 @@
 "فاعلاتن",
 "فاعلن"
 ],
-"lines_fit": 3,
+"lines_fit": 4,
 "lines_scanned": 4,
 "rhyme": {
 "radeef": "ہو جائیے",
@@ -13369,7 +13365,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 252,
@@ -13390,8 +13386,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 5,
-"lines_scanned": 5,
+"lines_fit": 6,
+"lines_scanned": 6,
 "rhyme": {
 "radeef": "ہے",
 "radeef_pass": true,
@@ -13415,7 +13411,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 253,
@@ -13448,7 +13444,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 254,
@@ -13486,7 +13482,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 255,
@@ -13515,7 +13511,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 256,
@@ -13536,15 +13532,15 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 1,
-"lines_scanned": 1,
+"lines_fit": 2,
+"lines_scanned": 2,
 "rhyme": {
 "radeef": "گر جاوے دم تحریر کاغذ پر",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 257,
@@ -13565,7 +13561,7 @@
 "مفاعیلن",
 "مفاعیلن"
 ],
-"lines_fit": 9,
+"lines_fit": 10,
 "lines_scanned": 10,
 "rhyme": {
 "radeef": "ہے",
@@ -13598,7 +13594,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 258,
@@ -13619,8 +13615,8 @@
 "مفاعلن",
 "فَعِلن"
 ],
-"lines_fit": 2,
-"lines_scanned": 2,
+"lines_fit": 4,
+"lines_scanned": 5,
 "rhyme": {
 "radeef": "نکلتی ہے",
 "radeef_pass": true,
@@ -13644,7 +13640,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 259,
@@ -13718,7 +13714,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 260,
@@ -13739,8 +13735,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 13,
-"lines_scanned": 13,
+"lines_fit": 14,
+"lines_scanned": 14,
 "rhyme": {
 "radeef": "کہیں جسے",
 "radeef_pass": true,
@@ -13780,7 +13776,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 261,
@@ -13801,8 +13797,8 @@
 "مفاعیل",
 "فعولن"
 ],
-"lines_fit": 17,
-"lines_scanned": 19,
+"lines_fit": 18,
+"lines_scanned": 20,
 "rhyme": {
 "radeef": "ہے",
 "radeef_pass": true,
@@ -13858,7 +13854,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 262,
@@ -13879,8 +13875,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 15,
-"lines_scanned": 16,
+"lines_fit": 17,
+"lines_scanned": 17,
 "rhyme": {
 "radeef": "کی",
 "radeef_pass": true,
@@ -13928,7 +13924,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 263,
@@ -13949,15 +13945,15 @@
 "مفاعیل",
 "فعولن"
 ],
-"lines_fit": 15,
-"lines_scanned": 16,
+"lines_fit": 17,
+"lines_scanned": 17,
 "rhyme": {
 "radeef": "بہت ہے",
 "radeef_pass": true,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 264,
@@ -13978,8 +13974,8 @@
 "مفاعیل",
 "فاعلن"
 ],
-"lines_fit": 31,
-"lines_scanned": 31,
+"lines_fit": 34,
+"lines_scanned": 34,
 "rhyme": {
 "radeef": "کئے ہوئے",
 "radeef_pass": true,
@@ -14059,7 +14055,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 266,
@@ -14080,8 +14076,8 @@
 "فَعِلاتن",
 "فَعِلن"
 ],
-"lines_fit": 13,
-"lines_scanned": 13,
+"lines_fit": 14,
+"lines_scanned": 14,
 "rhyme": {
 "radeef": "ہے تو سہی",
 "radeef_pass": true,
@@ -14121,7 +14117,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 267,
@@ -14132,17 +14128,17 @@
 ],
 "num_shers": 7,
 "num_lines": 14,
-"meter_name": "رمل مثمن مخبون محذوف مقطوع",
-"meter_roman": "Ramal Musamman Makhbūn Maḥdhūf Maqṭūʿ",
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
 "bahr": "رمل",
 "size": "مثمن",
 "feet": [
 "فاعلاتن",
 "فَعِلاتن",
 "فَعِلاتن",
-"فِعْلن"
+"فَعِلن"
 ],
-"lines_fit": 13,
+"lines_fit": 14,
 "lines_scanned": 14,
 "rhyme": {
 "radeef": "آۓ",
@@ -14183,7 +14179,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 268,
@@ -14253,7 +14249,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 269,
@@ -14282,7 +14278,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 270,
@@ -14324,7 +14320,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 271,
@@ -14355,7 +14351,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 272,
@@ -14377,14 +14373,14 @@
 "فاعلن"
 ],
 "lines_fit": 1,
-"lines_scanned": 1,
+"lines_scanned": 2,
 "rhyme": {
 "radeef": "قتل یک عالم ہے جلاد فلک",
 "radeef_pass": false,
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 273,
@@ -14413,7 +14409,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 274,
@@ -14424,16 +14420,16 @@
 ],
 "num_shers": 1,
 "num_lines": 2,
-"meter_name": "ہزج مسدس سالم",
-"meter_roman": "Hazaj Musaddas Sālim",
-"bahr": "ہزج",
+"meter_name": "وافر مسدس سالم",
+"meter_roman": "Wāfir Musaddas Sālim",
+"bahr": "وافر",
 "size": "مسدس",
 "feet": [
-"مفاعیلن",
-"مفاعیلن",
-"مفاعیلن"
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
 ],
-"lines_fit": 1,
+"lines_fit": 2,
 "lines_scanned": 2,
 "rhyme": {
 "radeef": "روۓ غنچہ سوۓ آشیاں پہر جاۓ",
@@ -14441,7 +14437,7 @@
 "qafiya_suffix": "",
 "qafiya_words": {}
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 },
 {
 "number": 295,
@@ -14462,8 +14458,8 @@
 "مفاعلن",
 "فَعِلن"
 ],
-"lines_fit": 23,
-"lines_scanned": 23,
+"lines_fit": 25,
+"lines_scanned": 25,
 "rhyme": {
 "radeef": "کے لئے",
 "radeef_pass": true,
@@ -14531,7 +14527,7 @@
 }
 }
 },
-"engine": "e0b39da05756"
+"engine": "31c5cdbdf22c"
 }
 ]
 }

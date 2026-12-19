@@ -46,11 +46,34 @@ export interface LineFoot {
   taqti: string;
 }
 
+export interface PoetInfo {
+  slug: string;
+  name: string;
+  name_en: string;
+  years: string;
+  /** still under copyright: imported for local study, not committed */
+  local_only?: boolean;
+}
+export interface PoetsList {
+  poets: (PoetInfo & {
+    totals: { ghazals: number; shers: number; lines: number; lines_fit: number; fit_rate: number };
+    top_bahrs: { bahr: string; ghazals: number }[];
+  })[];
+}
+
+export interface WordNote {
+  key: string;
+  title: string;
+  text: string;
+}
+
 export interface BlameSuspect {
   index: number;
   word: string;
   codes: string[];
   needed: string;
+  notes?: WordNote[];
+  hints?: WordNote[];
 }
 
 export interface Blame {
@@ -58,7 +81,15 @@ export interface Blame {
   suspects: BlameSuspect[];
 }
 
-export type Fit = "exact" | "variant" | "other" | "none";
+export type Fit = "exact" | "variant" | "guess" | "other" | "none";
+
+/** a reading the text does not mark, which readers are asked to confirm */
+export interface LineGuess {
+  kind: "izafat";
+  word_index: number;
+  word: string;
+  text: string;
+}
 
 export interface LineView {
   text: string;
@@ -72,6 +103,10 @@ export interface LineView {
   full_code?: string;
   resolved_code?: string;
   words?: string[];
+  word_notes?: WordNote[][];
+  guess?: LineGuess;
+  /** meter-level rules the reading needed (taskeen-e-ausat, takhniq) */
+  line_notes?: WordNote[];
   approximate?: boolean;
   feet?: LineFoot[];
   syllables?: Syllable[];
@@ -101,6 +136,9 @@ export interface Rhyme {
 
 export interface GhazalSummary {
   number: number;
+  /** poet slug; absent for Ghalib */
+  poet?: string;
+  title?: string;
   radeef_section: string;
   matla: [string, string];
   num_shers: number;
@@ -121,7 +159,9 @@ export interface GhazalFull extends GhazalSummary {
 }
 
 export interface DivanIndex {
-  source: { title: string; author: string; url: string; license: string; fetched: string };
+  source: { title?: string; author?: string; url: string; license?: string; fetched?: string; name?: string; credit?: string };
+  /** set for poets other than Ghalib */
+  poet?: PoetInfo;
   engine: string | null;
   stale: boolean;
   totals: { ghazals: number; shers: number; lines: number; lines_fit: number; fit_rate: number };

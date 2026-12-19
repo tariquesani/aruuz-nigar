@@ -35,6 +35,7 @@ export function bahrColor(bahr: string | null | undefined): string {
 export const FIT_LABEL: Record<Fit, string> = {
   exact: "in the bahr",
   variant: "variant of the bahr",
+  guess: "fits with a guessed izafat",
   other: "another meter",
   none: "no meter found",
 };
@@ -42,6 +43,7 @@ export const FIT_LABEL: Record<Fit, string> = {
 export const FIT_CLASS: Record<Fit, string> = {
   exact: "ok",
   variant: "ok",
+  guess: "warn",
   other: "warn",
   none: "bad",
 };
