@@ -1,0 +1,74 @@
+/* The sky before sunrise: night at the header, lapis overhead, gold along the horizon,
+   then the page. --rise is the height of the lit band; text always stays above it. */
+.masthead { --rise: clamp(230px, 34vh, 340px); position: relative; isolation: isolate; color: var(--brand-page); overflow: hidden; }
+.masthead a:hover { text-decoration: none; }
+
+.masthead::before {
+  content: ""; position: absolute; inset: 0; z-index: -3;
+  background: linear-gradient(in oklab to bottom,
+    var(--brand-night) 0,
+    #14265a 26%,
+    var(--brand-accent) calc(100% - var(--rise)),
+    #5674c4 calc(100% - var(--rise) * 0.66),
+    #93a5dc calc(100% - var(--rise) * 0.38),
+    #c5c8e2 calc(100% - var(--rise) * 0.16),
+    var(--brand-page) 100%);
+}
+/* the warm band runs from cool on the left to gold on the right, and brightens as the sher is read */
+.mh-sky {
+  position: absolute; inset: auto 0 0; height: calc(var(--rise) * 1.15); z-index: -2;
+  background: linear-gradient(in oklab to right, #a9a3c9 0%, #c9b3ae 28%, #dcc5a2 55%, #f0d9ae 80%, #e6cda4 100%);
+  -webkit-mask-image: linear-gradient(transparent 0, rgb(0 0 0 / 0.12) 26%, rgb(0 0 0 / 0.5) 52%, #000 74%, rgb(0 0 0 / 0.55) 88%, transparent 100%);
+  mask-image: linear-gradient(transparent 0, rgb(0 0 0 / 0.12) 26%, rgb(0 0 0 / 0.5) 52%, #000 74%, rgb(0 0 0 / 0.55) 88%, transparent 100%);
+  opacity: calc(0.3 + var(--dawn) * 0.7); transition: opacity 0.9s linear;
+}
+/* fine paper grain, so the long gradient never bands */
+.masthead::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.2; mix-blend-mode: soft-light;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.mh-in {
+  max-width: 1680px; min-height: min(calc(100svh - 106px), 860px); margin: 0 auto;
+  padding: clamp(2.5rem, 7vh, 5rem) var(--gutter) calc(var(--rise) * 0.5);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: 1fr auto; gap: clamp(2.25rem, 6vh, 4rem) clamp(2.5rem, 6vw, 7rem); align-items: center;
+}
+
+/* the sher is lettering, not text: both lines run to one width on their kashidas */
+.mh-sher { max-width: 760px; margin-left: auto; touch-action: pan-y; cursor: default; }
+.mh-misra { container-type: inline-size; }
+.mh-misra + .mh-misra { margin-top: 0.75rem; }
+.mh-line { display: block; width: 100%; height: auto; overflow: visible; }
+.mh-line path { fill: #8fa1d6; transition: fill 0.5s ease; }
+.mh-line .read { fill: #fff; }
+
+/* scansion in its own marks: a stroke for a long syllable, a cup for a short */
+.mh-marks { position: relative; height: 18px; margin-top: clamp(2px, 1cqw, 6px); }
+.mh-marks i { position: absolute; top: 2px; opacity: 0.38; transition: opacity 0.5s ease; }
+.mh-marks i.L { width: clamp(9px, 2.4cqw, 15px); transform: translateX(-50%); border-top: 1.5px solid #c9d4f5; }
+.mh-marks i.S { width: clamp(6px, 1.3cqw, 8px); height: 4px; top: 0; transform: translateX(-50%); border: solid #c9d4f5; border-width: 0 1.5px 1.5px; border-radius: 0 0 5px 5px; }
+.mh-marks i.read { opacity: 0.95; }
+.mh-nuqta { position: absolute; left: 0; top: 9px; width: 0; color: var(--brand-gold); opacity: 0; transition: transform 0.26s var(--glide), opacity 0.4s ease; pointer-events: none; }
+.mh-nuqta.on { opacity: 1; }
+.mh-nuqta svg { display: block; width: 7px; height: 7px; margin-left: -3.5px; }
+
+.mh-source { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.75rem; font-size: 0.9rem; margin-top: 1.4rem; }
+.mh-source a, .mh-source button { color: #c9d4f5; background: none; border: 0; padding: 0.4rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgb(201 212 245 / 0.3); text-underline-offset: 0.35em; transition: color 0.18s ease, text-decoration-color 0.18s ease; }
+.mh-source a:hover, .mh-source button:hover:enabled { color: #fff; text-decoration: underline; text-decoration-color: var(--brand-gold); }
+.mh-source button:disabled { opacity: 0.55; cursor: default; }
+
+.mh-copy h1 { font-size: clamp(2.3rem, 4.1vw, 4rem); line-height: 1.06; letter-spacing: -0.022em; font-weight: 400; text-wrap: balance; margin: 0 0 1.25rem; }
+.mh-copy p { color: #d5dcf2; font-size: 1.05rem; line-height: 1.6; max-width: 52ch; margin: 0; text-wrap: pretty; }
+.mh-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.mh-actions a { background: var(--brand-night); color: var(--brand-page); font-weight: 500; padding: 0.85rem 1.6rem; border-radius: 3px; transition: background-color 0.18s ease; }
+.mh-actions a:hover { background: #1b2a56; text-decoration: none; }
+.mh-actions .mh-primary { background: var(--brand-page); color: var(--brand-night); }
+.mh-actions .mh-primary:hover { background: #fff; }
+.mh-actions .mh-primary:active { background: var(--brand-line); }
+
+@media (max-width: 860px) {
+  .mh-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; gap: 2.5rem; padding-top: 2.25rem; }
+  .mh-sher { margin-inline: auto; }
+  .mh-source { justify-content: center; }
+}

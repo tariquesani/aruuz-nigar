@@ -1,0 +1,78 @@
+/* Aruuz Nigar logo loaders. Geometry is the approved trace, unmodified.
+   write: 4s loop. pulse: fa-i-la-tun, 7 matras at 0.32s = 2.24s loop.
+   Colour follows currentColor. */
+.aruuz-loader{display:inline-block;line-height:0;color:inherit}
+.aruuz-loader>svg{display:block;width:100%;height:auto;overflow:visible}
+.aruuz-loader__label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes aruuz-loader-breathe{50%{opacity:.55}}
+
+/* write */
+.aruuz-loader__stroke{fill:none;stroke:#fff;stroke-linecap:round;stroke-dasharray:100 300;stroke-dashoffset:0;animation:4s linear infinite}
+.aruuz-loader__mark{opacity:0;animation:4s linear infinite both}
+.aruuz-loader__hair{animation-name:aruuz-loader-hair}
+.aruuz-loader__sweep{animation-name:aruuz-loader-sweep}
+.aruuz-loader__neck{animation-name:aruuz-loader-neck}
+.aruuz-loader__bowl{animation-name:aruuz-loader-bowl}
+.aruuz-loader__inner{animation-name:aruuz-loader-inner}
+.aruuz-loader__ribbon{animation-name:aruuz-loader-ribbon}
+.aruuz-loader__ring{animation-name:aruuz-loader-ring}
+.aruuz-loader__quill{animation-name:aruuz-loader-quill}
+.aruuz-loader__swash{animation-name:aruuz-loader-swash}
+.aruuz-loader__arc{animation-name:aruuz-loader-arc}
+.aruuz-loader__base{animation-name:aruuz-loader-base}
+.aruuz-loader__thread{animation-name:aruuz-loader-thread}
+.aruuz-loader__nuqta{transform-origin:632px 493px;animation-name:aruuz-loader-nuqta}
+.aruuz-loader__star{transform-origin:366px 214px;animation-name:aruuz-loader-star}
+.aruuz-loader__drop{transform-origin:674px 291px;animation-name:aruuz-loader-drop}
+.aruuz-loader__tail{transform-origin:726px 402px;animation-name:aruuz-loader-tail}
+.aruuz-loader__drip{transform-origin:458px 811px;animation-name:aruuz-loader-drip}
+.aruuz-loader__seal{fill:#fff;animation:aruuz-loader-seal 4s linear infinite}
+@keyframes aruuz-loader-hair{0%{stroke-dashoffset:106;animation-timing-function:cubic-bezier(.45,0,.55,1)}5.5%,83.5%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}87%,100%{stroke-dashoffset:-106}}
+@keyframes aruuz-loader-sweep{0%,3.25%{stroke-dashoffset:121;animation-timing-function:cubic-bezier(.45,0,.55,1)}10.75%,84.5%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}89.5%,100%{stroke-dashoffset:-121}}
+@keyframes aruuz-loader-neck{0%,9.25%{stroke-dashoffset:124;animation-timing-function:cubic-bezier(.45,0,.55,1)}15.75%,87.75%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}92.75%,100%{stroke-dashoffset:-124}}
+@keyframes aruuz-loader-bowl{0%,13.5%{stroke-dashoffset:111;animation-timing-function:cubic-bezier(.45,0,.55,1)}26%,88.5%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}99.5%,100%{stroke-dashoffset:-111}}
+@keyframes aruuz-loader-inner{0%,23.5%{stroke-dashoffset:119;animation-timing-function:cubic-bezier(.45,0,.55,1)}30%,85%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}90.5%,100%{stroke-dashoffset:-119}}
+@keyframes aruuz-loader-ribbon{0%,27.5%{stroke-dashoffset:104;animation-timing-function:cubic-bezier(.45,0,.55,1)}49%,85%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}98%,100%{stroke-dashoffset:-104}}
+@keyframes aruuz-loader-ring{0%,37.5%{stroke-dashoffset:104;animation-timing-function:cubic-bezier(.45,0,.55,1)}48.5%,84.5%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}94%,100%{stroke-dashoffset:-104}}
+@keyframes aruuz-loader-quill{0%,46.5%{stroke-dashoffset:116;animation-timing-function:cubic-bezier(.45,0,.55,1)}58%,87%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}96.5%,100%{stroke-dashoffset:-116}}
+@keyframes aruuz-loader-swash{0%,43.5%{stroke-dashoffset:105;animation-timing-function:cubic-bezier(.45,0,.55,1)}51%,86.5%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}95%,100%{stroke-dashoffset:-105}}
+@keyframes aruuz-loader-arc{0%,48%{stroke-dashoffset:105;animation-timing-function:cubic-bezier(.45,0,.55,1)}57%,86.5%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}96.5%,100%{stroke-dashoffset:-105}}
+@keyframes aruuz-loader-base{0%,52.5%{stroke-dashoffset:105;animation-timing-function:cubic-bezier(.45,0,.55,1)}61.5%,86%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}96%,100%{stroke-dashoffset:-105}}
+@keyframes aruuz-loader-thread{0%,59.5%{stroke-dashoffset:106;animation-timing-function:cubic-bezier(.45,0,.55,1)}63%,91.5%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.645,.045,.355,1)}96%,100%{stroke-dashoffset:-106}}
+@keyframes aruuz-loader-nuqta{0%,57.5%{opacity:0;transform:translate(0,-10px) scale(1.3);animation-timing-function:cubic-bezier(.23,1,.32,1)}61.5%{opacity:1;transform:none}74%{opacity:1;transform:none;animation-timing-function:step-end}74.25%{opacity:0;transform:none;animation-timing-function:step-end}82%,84.5%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}89.5%,100%{opacity:0;transform:scale(.7)}}
+@keyframes aruuz-loader-star{0%,60%{opacity:0;transform:scale(.55) rotate(-45deg);animation-timing-function:cubic-bezier(.23,1,.32,1)}66%{opacity:1;transform:none}74%{opacity:1;transform:none;animation-timing-function:step-end}74.25%{opacity:0;transform:none;animation-timing-function:step-end}82%,87%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}92%,100%{opacity:0;transform:scale(.55)}}
+@keyframes aruuz-loader-drop{0%,62.5%{opacity:0;transform:translate(0,-26px) scale(.8);animation-timing-function:cubic-bezier(.23,1,.32,1)}67.5%{opacity:1;transform:none}74%{opacity:1;transform:none;animation-timing-function:step-end}74.25%{opacity:0;transform:none;animation-timing-function:step-end}82%,83.5%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}88.5%,100%{opacity:0;transform:translate(0,22px)}}
+@keyframes aruuz-loader-tail{0%,64.5%{opacity:0;transform:scale(.5);animation-timing-function:cubic-bezier(.23,1,.32,1)}70.5%{opacity:1;transform:none}74%{opacity:1;transform:none;animation-timing-function:step-end}74.25%{opacity:0;transform:none;animation-timing-function:step-end}82%,85%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}90%,100%{opacity:0;transform:translate(0,26px)}}
+@keyframes aruuz-loader-drip{0%,66.5%{opacity:0;transform:scale(.5);animation-timing-function:cubic-bezier(.23,1,.32,1)}72.5%{opacity:1;transform:none}74%{opacity:1;transform:none;animation-timing-function:step-end}74.25%{opacity:0;transform:none;animation-timing-function:step-end}82%,91%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}96%,100%{opacity:0;transform:translate(0,20px)}}
+@keyframes aruuz-loader-seal{0%{opacity:0;animation-timing-function:step-end}73%{opacity:1;animation-timing-function:step-end}83%,100%{opacity:0}}
+
+/* pulse */
+.aruuz-loader__rest{opacity:0.46}
+.aruuz-loader__beat{opacity:0;animation:2.24s linear infinite both}
+.aruuz-loader__fa{animation-name:aruuz-loader-fa}
+.aruuz-loader__fa.aruuz-loader__beat-mark{animation-name:aruuz-loader-fa,aruuz-loader-fa-press}
+.aruuz-loader__i{animation-name:aruuz-loader-i}
+.aruuz-loader__i.aruuz-loader__beat-mark{animation-name:aruuz-loader-i,aruuz-loader-i-press}
+.aruuz-loader__la{animation-name:aruuz-loader-la}
+.aruuz-loader__la.aruuz-loader__beat-mark{animation-name:aruuz-loader-la,aruuz-loader-la-press}
+.aruuz-loader__tun{animation-name:aruuz-loader-tun}
+.aruuz-loader__tun.aruuz-loader__beat-mark{animation-name:aruuz-loader-tun,aruuz-loader-tun-press}
+.aruuz-loader__at-tail{transform-origin:726px 402px}
+.aruuz-loader__at-drop{transform-origin:674px 291px}
+.aruuz-loader__at-nuqta{transform-origin:632px 493px}
+.aruuz-loader__at-star{transform-origin:366px 214px}
+.aruuz-loader__at-drip{transform-origin:458px 811px}
+@keyframes aruuz-loader-fa{0%{opacity:0;animation-timing-function:cubic-bezier(.23,1,.32,1)}5%{opacity:1;animation-timing-function:linear}22.86%{opacity:1;animation-timing-function:cubic-bezier(.645,.045,.355,1)}41.43%{opacity:0;animation-timing-function:linear}100%{opacity:0}}
+@keyframes aruuz-loader-fa-press{0%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}6.43%{transform:scale(1.32);animation-timing-function:linear}22.86%{transform:scale(1.32);animation-timing-function:cubic-bezier(.645,.045,.355,1)}41.43%{transform:none;animation-timing-function:linear}100%{transform:none}}
+@keyframes aruuz-loader-i{0%{opacity:0}28.57%{opacity:0;animation-timing-function:cubic-bezier(.23,1,.32,1)}33.57%{opacity:1;animation-timing-function:linear}40%{opacity:1;animation-timing-function:cubic-bezier(.645,.045,.355,1)}55.71%{opacity:0;animation-timing-function:linear}100%{opacity:0}}
+@keyframes aruuz-loader-i-press{0%{transform:none}28.57%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}35%{transform:scale(1.18);animation-timing-function:linear}40%{transform:scale(1.18);animation-timing-function:cubic-bezier(.645,.045,.355,1)}55.71%{transform:none;animation-timing-function:linear}100%{transform:none}}
+@keyframes aruuz-loader-la{0%{opacity:0}42.86%{opacity:0;animation-timing-function:cubic-bezier(.23,1,.32,1)}47.86%{opacity:1;animation-timing-function:linear}65.71%{opacity:1;animation-timing-function:cubic-bezier(.645,.045,.355,1)}84.29%{opacity:0;animation-timing-function:linear}100%{opacity:0}}
+@keyframes aruuz-loader-la-press{0%{transform:none}42.86%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}49.29%{transform:scale(1.32);animation-timing-function:linear}65.71%{transform:scale(1.32);animation-timing-function:cubic-bezier(.645,.045,.355,1)}84.29%{transform:none;animation-timing-function:linear}100%{transform:none}}
+@keyframes aruuz-loader-tun{0%{opacity:0}71.43%{opacity:0;animation-timing-function:cubic-bezier(.23,1,.32,1)}76.43%{opacity:1;animation-timing-function:linear}94.29%{opacity:1;animation-timing-function:cubic-bezier(.645,.045,.355,1)}100%{opacity:0;animation-timing-function:linear}}
+@keyframes aruuz-loader-tun-press{0%{transform:none}71.43%{transform:none;animation-timing-function:cubic-bezier(.23,1,.32,1)}77.86%{transform:scale(1.32);animation-timing-function:linear}94.29%{transform:scale(1.32);animation-timing-function:cubic-bezier(.645,.045,.355,1)}100%{transform:none;animation-timing-function:linear}}
+
+@media (prefers-reduced-motion:reduce){
+.aruuz-loader>svg *{animation:none!important}
+.aruuz-loader>svg .aruuz-loader__rest{opacity:1}
+.aruuz-loader>svg{animation:aruuz-loader-breathe 3.2s ease-in-out infinite}
+}

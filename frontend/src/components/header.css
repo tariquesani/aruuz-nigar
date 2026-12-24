@@ -1,0 +1,62 @@
+/* Lājvard, the brand palette (source: brand/tokens.css). */
+:root {
+  --brand-night: #0f1a38;
+  --brand-ink: #141b2e;
+  --brand-page: #f2f3f6;
+  --brand-surface: #ffffff;
+  --brand-line: #d8dce5;
+  --brand-accent: #24479e;
+  --brand-accent-dark: #9db4f0;
+  --brand-gold: #d1bfa8;
+  --brand-bronze: #775e40;
+  --night-rule: #2c3b68;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--brand-night); color: var(--brand-page); }
+.site-header a:hover { text-decoration: none; }
+.site-header :focus-visible, .masthead :focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 4px; border-radius: 2px; }
+.site-header ::selection, .masthead ::selection { background: var(--brand-gold); color: var(--brand-night); }
+
+.sh-in { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); height: 104px; max-width: 1680px; margin: 0 auto; padding: 0 var(--gutter); }
+.sh-side { display: flex; align-items: center; gap: clamp(1.5rem, 3vw, 3rem); }
+.sh-side.end { justify-content: flex-end; }
+.sh-link { font-family: var(--serif); font-size: 1.125rem; line-height: 1; padding: 0.9rem 0; color: #c3cce6; white-space: nowrap; transition: color 0.18s ease; }
+.sh-link:hover, .sh-link.active { color: #fff; }
+
+.sh-logo { display: block; }
+.sh-logo img { display: block; height: 84px; width: auto; }
+
+.sh-button { font-family: var(--serif); font-size: 1.125rem; line-height: 1; padding: 0.8rem 1.5rem; border-radius: 3px; background: var(--brand-gold); color: var(--brand-night); white-space: nowrap; transition: background-color 0.18s ease; }
+.sh-button:hover { background: #e6d8c6; }
+.sh-button:active { background: #bda98f; }
+
+.sh-mark { position: absolute; left: 0; top: calc(50% + 17px); width: 0; color: var(--brand-gold); transition: transform 0.55s var(--glide); pointer-events: none; }
+.sh-mark svg { display: block; width: 8px; height: 8px; margin-left: -4px; }
+
+.sh-toggle, .sh-menu { display: none; }
+
+/* a hairline at rest; the beats of the line only appear as the page is read */
+.sh-beats { display: flex; flex-direction: row-reverse; gap: 3px; height: 2px; background: linear-gradient(var(--night-rule), var(--night-rule)) bottom / 100% 1px no-repeat; }
+.sh-beats i { flex: 1; transition: background-color 0.25s ease; }
+.sh-beats i.L { flex: 2; }
+.sh-beats i.ends:not(:last-child) { margin-left: 9px; }
+.sh-beats i.read { background: var(--brand-gold); }
+
+@media (max-width: 860px) {
+  .sh-in { height: 80px; gap: 1rem; }
+  .sh-logo img { height: 64px; }
+  .sh-link, .sh-mark { display: none; }
+  .sh-side:not(.end) { display: none; }
+  .sh-toggle { display: block; justify-self: start; background: none; border: 0; color: var(--brand-page); font-family: var(--serif); font-size: 1.125rem; line-height: 1; padding: 0.9rem 0.9rem 0.9rem 0; cursor: pointer; }
+  .sh-button { padding: 0.75rem 1.1rem; }
+  .sh-menu {
+    position: absolute; inset: 100% 0 auto; display: grid; align-content: start; background: var(--brand-night);
+    padding: 0.5rem var(--gutter) 2rem; height: calc(100dvh - 82px); overflow-y: auto;
+    visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.42s var(--glide), visibility 0s 0.42s;
+  }
+  .site-header.open .sh-menu { visibility: visible; clip-path: inset(0); transition: clip-path 0.42s var(--glide), visibility 0s; }
+  .sh-menu a { font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; padding: 0.8rem 0; color: #c3cce6; border-bottom: 1px solid var(--night-rule); }
+  .sh-menu a.active { color: var(--brand-gold); }
+}

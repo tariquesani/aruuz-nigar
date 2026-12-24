@@ -1,0 +1,50 @@
+/* ---- the poem being written, over the meter it turns out to be in ---- */
+.bk-top > .sc-top { display: grid; grid-template: "intro poem" 1fr "examples meter" auto / minmax(0, 1fr) minmax(0, 2.6fr); gap: 1.25rem 2.5rem; }
+.sc-intro { grid-area: intro; }
+.sc-intro p { margin: 0.9rem 0 0; max-width: 17rem; font-size: 1rem; line-height: 1.55; color: #c9d5f7; text-wrap: pretty; }
+
+/* a page to write on: no box, only the rule under the words */
+.sc-poem { grid-area: poem; container-type: inline-size; --cap: clamp(30px, 10svh - 22px, 3.6rem); }
+.sc-poem.many { --cap: clamp(24px, 6svh - 14px, 2.2rem); }
+.sc-field { display: grid; border-bottom: 1px solid #a9b8e2; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+.sc-field:hover { border-color: #fff; }
+.sc-field:focus-within { border-color: var(--brand-gold); box-shadow: 0 1px var(--brand-gold); }
+.sc-field > * { grid-area: 1 / 1; box-sizing: border-box; width: calc(100% + 0.35em); min-width: 0; margin: 0; padding: 0.35em 0.45em 0.2em 0; border: 0; max-height: 44svh; min-height: calc(2em * 2.3 + 0.55em); direction: rtl; text-align: right; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 max(1.1rem, min(100cqw / var(--wide), var(--cap))) / 2.3 var(--urdu); }
+.sc-size { visibility: hidden; overflow: hidden; }
+.sc-field textarea { display: block; height: 100%; resize: none; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #7f90c4 transparent; background: none; color: #fff; caret-color: var(--brand-gold); }
+.sc-field textarea:focus-visible { outline: none; }
+.sc-field textarea::placeholder { color: #a9b8e2; opacity: 1; }
+.sc-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1rem; }
+.sc-tools label { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-size: 1rem; color: #c9d5f7; cursor: pointer; }
+.sc-tools input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand-gold); }
+.sc-go { height: 44px; padding: 0 1.5rem; border: 0; border-radius: 3px; background: var(--brand-gold); color: var(--brand-night); font: 400 1.125rem / 1 var(--serif); cursor: pointer; transition: background-color 0.18s ease; }
+.sc-go:hover { background: #e3d5c2; }
+.sc-go:disabled { background: #39497c; color: #c9d5f7; cursor: default; }
+
+/* the meter's place is kept, so nothing moves when the answer comes */
+.sc-meter { --most: min(100cqw / 11, clamp(26px, 6.4svh, 3.4rem)); grid-area: meter; container-type: inline-size; align-self: end; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(clamp(26px, 6.4svh, 3.4rem) * 2.5 + 3.6rem); }
+.sc-meter .at-line { --most: min(100cqw / 11, clamp(26px, 6.4svh, 3.4rem)); }
+.sc-meter p { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.25rem; margin: 0.8rem 0 0; font-size: 1rem; line-height: 1.7; color: #c9d5f7; text-align: right; }
+.sc-meter button { padding: 0; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; text-decoration-color: rgb(209 191 168 / 0.7); text-underline-offset: 0.3em; cursor: pointer; }
+.sc-old { opacity: 0.55; }
+.sc-meter > *, .lines .ln-shers { transition: opacity 0.25s ease; }
+
+.sc-examples { grid-area: examples; align-self: end; list-style: none; margin: 0; padding: 0; }
+.sc-examples li { display: flex; align-items: center; min-height: 44px; }
+.sc-examples button { display: flex; align-items: baseline; gap: 0.7rem; min-height: 44px; padding: 0; border: 0; background: none; color: #c9d5f7; font: 400 1rem / 1.4 Inter, "Segoe UI", system-ui, sans-serif; text-align: left; cursor: pointer; transition: color 0.18s ease; }
+/* the example without Urdu sits on the same baseline as the others */
+.sc-examples button::after { content: "\200c"; font: 400 1.125rem / 2.3 var(--urdu); }
+.sc-examples .urdu { font-size: 1.125rem; line-height: 2.3; white-space: nowrap; }
+.sc-examples button:hover { color: #fff; }
+.sc-examples [aria-pressed="true"] { color: var(--brand-gold); }
+
+/* one sher needs no number */
+.sc-one > li { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 860px) {
+  .bk-top > .sc-top { grid-template: "intro" auto "poem" 1fr "meter" auto "examples" auto / minmax(0, 1fr); }
+  .sc-intro p { max-width: none; margin-top: 0.5rem; }
+  .sc-tools { justify-content: space-between; }
+  .sc-examples { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-meter > *, .lines .ln-shers { transition: none; } }

@@ -1,0 +1,78 @@
+/* ---- lines of verse and their scansion (LineCard, Taqti), on the light page; the box around .ln-shers is a size container ---- */
+.lines { --ink: var(--brand-ink); --ink-2: #3d4866; --ink-3: #5a6480; --line: var(--brand-line); --card: transparent; --paper: #fff; --muted-bg: #e6e9f1; --gold: var(--brand-accent); --accent: var(--brand-accent); --bad: #9a2f22; --bad-bg: #f5e4e1; --warn: #7d4e10; --warn-bg: #f3eadb; --shadow: none; }
+.lines .bk-bar h2 small { margin-left: 0.8rem; font: 400 1rem / 1.4 Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: 0; color: #4d5877; }
+.ln-all { padding: 0.85rem 1.3rem; border: 0; border-radius: 3px; background: var(--brand-accent); color: #fff; font: 400 1.0625rem / 1 var(--serif); cursor: pointer; transition: background-color 0.18s ease; }
+.ln-all:hover { background: #1b3880; }
+.ln-shers { list-style: none; margin: 1.5rem 0 0; padding: 0; border-bottom: 1px solid var(--brand-line); }
+.ln-shers > li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0 1rem; padding: 0.9rem 0; border-top: 1px solid var(--brand-line); }
+.ln-shers > li > b { padding-top: 1.15rem; font: 400 1.5rem / 1 var(--serif); font-variant-numeric: tabular-nums; color: var(--brand-accent); }
+.lines .line-card { border: 0; border-radius: 0; background: none; }
+.lines .line-head { grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.5rem; padding: 0; }
+.lines .line-head > .row:first-child { display: none; }
+.lines .line-head > .urdu { grid-column: 2; grid-row: 1; font-size: min(1.6rem, 6cqw); line-height: 2.2; transition: color 0.18s ease; }
+.lines .line-head:hover > .urdu { color: var(--brand-accent); }
+.lines .line-head > .row:last-child { grid-column: 1; grid-row: 1; justify-content: flex-start !important; flex-wrap: nowrap; gap: 1rem !important; justify-self: stretch; }
+.lines mark.qafiya { background: none; color: var(--brand-accent); padding: 0; }
+.lines mark.radeef { background: linear-gradient(#8fa3d4, #8fa3d4) 0 calc(100% - 0.12em) / 100% 1.5px no-repeat; color: inherit; padding: 0 0 0.05em; border-radius: 0; }
+.lines .line-head .chip { order: 2; padding: 0; background: none; font-size: 0.93rem; font-weight: 400; }
+.lines .fits-exact .line-head .chip, .lines .fits-variant .line-head .chip { display: none; }
+.lines .rhythm { gap: 8px; }
+.lines .rhythm .foot { padding: 0; border: 0 !important; }
+.lines .rhythm.small i { height: 3px; border-radius: 0; background: #7f8aa8; }
+.lines .rhythm.small i.L { width: 10px; }
+.lines .rhythm.small i.S { width: 5px; height: 3px; }
+.lines .line-head:hover .rhythm i, .lines .line-head[aria-expanded="true"] .rhythm i { background: var(--brand-accent); }
+
+.lines .line-body { border: 0; padding: 0.4rem 0 1.5rem; }
+.lines .line-body > .spread { margin: 0 !important; }
+.lines .line-body > .spread > div:first-child { font-size: 0.93rem; }
+.lines .line-body > .spread .urdu { font-size: 1.05rem; }
+.lines .chip.outline { border-color: #b9c1d3; }
+.lines .seg { border-radius: 3px; border-color: #b9c1d3; background: #fff; font-size: 0.93rem; }
+.lines .seg button { min-height: 40px; }
+.lines .seg button.on { background: var(--brand-accent); }
+.lines .btn { min-height: 40px; border-radius: 3px; border-color: #b9c1d3; background: #fff; }
+.lines .btn.ghost { border-color: transparent; background: none; color: var(--brand-accent); }
+.lines .taqti { flex-wrap: wrap; overflow: visible; gap: clamp(0.9rem, 2cqw, 2rem); padding: 0.5rem 0 0.8rem; }
+.lines .t-foot { border: 0; border-radius: 0; background: none; padding: 0; flex: 1 0 auto; max-width: 21rem; }
+.lines .t-foot.caesura { margin-left: 1rem; box-shadow: calc(-1rem - 1px) 0 0 -0px transparent; border-left: 1px solid #b9c1d3; padding-left: 1.5rem; }
+.lines .t-foot-name { font-size: 1.05rem; line-height: 2.1; color: #5a6480; }
+.lines .t-foot-name .mono { display: none; }
+.lines .t-grid { gap: 5px; grid-auto-flow: row; }
+.lines .t-syl { padding: 0 0.2rem; border-radius: 0; background: none; font-size: 1.6rem; line-height: 2.2; }
+.lines .t-syl.extra { border: 0; color: #6f7996; }
+.lines .t-weight { align-self: center; justify-self: center; height: 4px; width: 100%; background: var(--brand-ink); font-size: 0; }
+.lines .t-weight.S { width: 50%; }
+.lines .t-part { margin-top: 5px; height: 3px; padding: 0; border-radius: 0; background: #aeb7cd; color: var(--brand-ink); font-weight: 400; }
+.lines .t-part.Wm, .lines .t-part.Wf { background: var(--brand-accent); }
+.lines .t-part .urdu { display: none; }
+.lines [data-level="2"] .t-part { height: auto; padding-top: 3px; background: none; border-top: 3px solid #aeb7cd; }
+.lines [data-level="2"] .t-part.Wm, .lines [data-level="2"] .t-part.Wf { border-color: var(--brand-accent); }
+.lines [data-level="2"] .t-part .urdu { display: block; font-size: 0.86rem; line-height: 2 !important; }
+.lines .t-harakat { font-size: 0.93rem; color: #4d5877; }
+.lines .p-silent, .lines .p-dropped { color: #6f7996; }
+.lines .p-ghunna { color: #1f6a4a; }
+.lines .p-wasl, .lines .p-ataf { color: var(--brand-accent); }
+.lines .note, .lines .guess.note { border: 0; border-radius: 3px; background: #e6e9f1; color: #3d4866; padding: 0.9rem 1.1rem; font-size: 0.93rem; }
+.lines .rules-used { border: 0; padding: 0; }
+.lines .rules-used .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 400; color: var(--brand-ink); }
+.lines .rules-used dl { gap: 0.6rem; }
+.lines .rules-used dt, .lines .rules-used dd { font-size: 0.93rem; font-weight: 400; }
+.lines .rules-used dt { color: var(--brand-accent); }
+.lines .rules-used dd { max-width: 70ch; }
+.lines .muted { color: #5a6480; }
+.lines .word-codes > span { border-radius: 3px; background: #e6e9f1; }
+.lines .word-codes .rule-tag { border: 0; background: none !important; color: #4d5877; font-size: 0.86rem; }
+.lines .kv, .lines .legend, .lines .line-body .small, .lines .tiny { font-size: 0.93rem; }
+.lines .kv dt { color: #5a6480; }
+
+@container (max-width: 760px) {
+  .ln-shers > li { grid-template-columns: minmax(0, 1fr); }
+  .ln-shers > li > b { padding: 0.3rem 0 0; font-size: 1.25rem; }
+  .lines .line-head { grid-template-columns: minmax(0, 1fr); padding-bottom: 0.7rem; }
+  .lines .line-head > .urdu { grid-column: 1; }
+  .lines .line-head > .row:last-child { grid-column: 1; grid-row: 2; flex-direction: row-reverse; flex-wrap: wrap; margin-top: 0.4rem; }
+  .lines .line-head .chip { white-space: normal; text-align: right; }
+  .lines .bk-bar h2 small { display: block; margin: 0.3rem 0 0; }
+  .ln-all { width: 100%; }
+}

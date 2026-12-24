@@ -1,0 +1,30 @@
+/* ---- a meter written out large; the box around it is a size container ---- */
+.at-write { display: block; margin-inline: -12px; padding-inline: 12px; color: #fff; animation: rm-write 0.55s var(--glide);
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+  mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%)); }
+a.at-write:hover { color: var(--brand-gold); text-decoration: none; }
+.at-line { --most: min(100cqw / 11, max(10.5svh - 14px, 26px), 5.4rem); --em: min(100cqw / var(--ems), var(--most)); direction: rtl; display: flex; gap: clamp(8px, 1.8cqw, 22px); }
+.at-line > span { flex: 1 1 0; min-width: 0; }
+.at-word { display: flex; justify-content: center; align-items: flex-end; height: calc(var(--most) * 2.5 + 10px); }
+.at-word .urdu { flex: none; font-size: var(--em); line-height: 2.3; white-space: nowrap; }
+.at-foot { display: flex; gap: 5px; }
+.at-foot i, .at-beats i { display: block; height: 4px; background: currentColor; }
+.at-foot i { flex: 2 1 5px; }
+.at-foot .s { flex: 1 1 0; }
+.at-line .e, .at-beats .e { background: linear-gradient(to right, currentColor calc(50% - 1.5px), transparent 0 calc(50% + 1.5px), currentColor 0); }
+.at-line .turned { color: var(--brand-gold); }
+.at-was { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.7rem; min-height: 3.2rem; padding-top: 0.35rem; color: #c9d5f7; text-align: center; }
+.at-was .urdu { font-size: clamp(0.9rem, 1.9cqw, 1.2rem); line-height: 2.3; white-space: nowrap; }
+.at-was small { font-size: 0.93rem; line-height: 1.35; }
+
+/* every pattern on one scale, so a longer meter is a longer line; it starts at the right */
+.at-beats { --u: min(5px, 0.35cqw); direction: rtl; display: flex; gap: 8px; color: var(--brand-ink); }
+.at-beats > span { display: flex; gap: 2px; }
+.at-beats i { height: 3px; width: calc(var(--u) * 2); }
+.at-beats .s { width: var(--u); }
+
+@media (max-width: 860px) {
+  .at-foot { gap: 3px; }
+  .at-was small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .at-write { animation: none; } }

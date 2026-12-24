@@ -40,7 +40,7 @@ function FootBox({ foot, showHarakat }: { foot: LineFoot; showHarakat: boolean }
           </div>
         ))}
         {foot.syllables.map((s, i) => (
-          <div key={`w${i}`} className="t-weight" style={{ gridRow: 2, gridColumn: i + 1 }}>
+          <div key={`w${i}`} className={`t-weight ${s.weight === "=" ? "L" : "S"}`} style={{ gridRow: 2, gridColumn: i + 1 }}>
             {s.weight === "=" ? "—" : "◡"}
           </div>
         ))}
