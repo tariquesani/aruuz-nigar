@@ -6,304 +6,391 @@
 <title>Aruuz Lab</title>
 <!-- Embedded by the studio's Learn page (frontend/src/pages/Learn.tsx).
      Lessons, practice, circles, rukn lab and tables; adapted from the
-     "Aruuz Lab" artifact to the studio's colours and local Nastaliq font. -->
+     "Aruuz Lab" artifact to the studio's colours and local Nastaliq font.
+     Framed, the studio's page shows the sections; opened on its own, the header here does. -->
 <style>
 @font-face{font-family:"Nastaliq";src:url("/static/fonts/noto-nastaliq-urdu-v23-arabic_latin_latin-ext-500.woff2") format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:"Nastaliq";src:url("/static/fonts/noto-nastaliq-urdu-v23-arabic_latin_latin-ext-700.woff2") format("woff2");font-weight:600 700;font-display:swap}
+/* the studio's colours: a peg (watad) is blue, a cord (sabab) grey; red is only for what was removed or is wrong */
 :root{color-scheme:light;
---bg:#fffdf8;--ink:#2b2118;--mut:#6f6254;--line:#e2d7c3;--card:#f7f2e8;
---wat:#a8326e;--watbg:#f6e1ec;--sab:#2f7d4f;--sabbg:#e3f1e7;
---cor:#a33a2a;--corbg:#f8e1dc;--acc:#2b2118}
+--bg:#fff;--page:#f2f3f6;--ink:#141b2e;--mut:#4d5877;--line:#d8dce5;--edge:#b9c1d3;--card:#e6e9f1;
+--wat:#24479e;--sab:#5a6480;--cord:#aeb7cd;--ok:#1f6a4a;--okbg:#e2eee9;--cor:#9a2f22;--corbg:#f5e4e1;--gold:#d1bfa8;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--ur:"Nastaliq","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+--gutter:clamp(1rem,4vw,3.5rem);--glide:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{background:transparent}
-body{margin:0;background:transparent;color:var(--ink);font:15px/1.55 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
-.ur,[lang=ur]{font-family:"Nastaliq","Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;line-height:2.1}
-h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600}h2{font-size:clamp(22px,3.6vw,28px)}h3{font-size:18px}
+/* framed, the studio's page has the sections and the scrolling */
+.framed{overflow:hidden;--gutter:12px}.framed header,.framed .lsn>nav,.framed.course .notation{display:none}.framed .lsn{display:block}
+body{margin:0;display:flow-root;background:var(--page);color:var(--ink);font:16px/1.65 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.ur,[lang=ur]{font-family:var(--ur);font-weight:400;line-height:2.2}
+h2,h3,h4{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(1.6rem,2.2vw,2.1rem)}h3{font-size:1.35rem}
+h2 .ur{font-size:.85em;line-height:1.6;margin-left:.35em;color:var(--mut)}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--wat);outline-offset:2px}
-.wrap{max-width:none;margin:0;padding:0 2px}
-.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--wat);text-decoration:underline;text-decoration-color:rgb(36 71 158/.35);text-underline-offset:.3em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--wat);outline-offset:3px;border-radius:2px}
+::selection{background:var(--wat);color:#fff}
+.wrap{max-width:1680px;margin:0 auto;padding-inline:var(--gutter)}
+code{overflow-wrap:anywhere}
+.eyebrow,.lsn-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* sections, for the file opened on its own */
+header{background:#0f1a38}
+header nav{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+header nav a{padding:1rem 0;color:#c9d5f7;font:400 1.15rem/1.2 var(--serif);text-decoration:none}
+header nav a[aria-current=page]{color:var(--gold)}
+
+/* the key to the signs: a quiet word at the right, on the heading's line */
+.notation{position:relative;z-index:1}
+.notation summary{display:flex;align-items:center;width:fit-content;min-height:44px;margin:1rem 0 -3.75rem auto;color:var(--wat);cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:rgb(36 71 158/.35);text-underline-offset:.3em}
+.notation summary::-webkit-details-marker{display:none}
+.notation details[open] summary{margin-bottom:0}
+.notation details:not([open])>div,details.tq:not([open])>div{display:none}
+.notation ul{margin:0;padding:1rem 0 1.5rem;list-style:none;display:grid;gap:.35rem 3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));border-block:1px solid var(--line);color:var(--mut)}
+.notation b{color:var(--ink)}
+.key{display:flex;gap:.25rem 1.25rem;flex-wrap:wrap}
+.sw{display:inline-block;width:26px;height:4px;vertical-align:.25em;margin-right:.3em}
+.sw.w{background:var(--wat)}.sw.s{background:var(--cord)}.sw.c{height:0;border-top:2px dashed var(--cor)}
+
+main section{padding:clamp(1.75rem,4vw,2.75rem) 0 clamp(3rem,7vw,5.5rem)}
+main section[hidden]{display:none}
+.lede{color:var(--mut);max-width:68ch;margin:.6rem 0 0;text-wrap:pretty}
+.pills{position:relative;display:flex;flex-wrap:wrap;gap:0 clamp(1.25rem,2.4vw,2.25rem);margin:1.25rem 0 0;border-bottom:1px solid var(--line)}
+.pills button{position:relative;min-height:48px;padding:.6rem 0 .7rem;border:0;background:none;color:var(--mut);font:400 1.25rem/1.25 var(--serif);text-align:left;transition:color .2s ease}
+.pills button::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--wat);scale:0 1;transform-origin:left;transition:scale .45s var(--glide)}
+.pills button[aria-pressed=true]::after{scale:1 1}
+.pills button:hover,.pills button[aria-pressed=true]{color:var(--wat)}
+.pills button small{display:block;font:400 .93rem/1.5 "Inter","Segoe UI",system-ui,sans-serif;color:var(--sab)}
+.pills .ur{font-size:1.45rem;line-height:2.1}
+.btn{min-height:44px;padding:.55rem 1.15rem;border-radius:3px;border:1px solid var(--edge);background:var(--bg);transition:background-color .18s ease,border-color .18s ease}
+.btn:hover:not(:disabled){border-color:var(--wat)}
+.btn.pri{border-color:var(--wat);background:var(--wat);color:#fff;font:400 1.0625rem/1.2 var(--serif)}
+.btn.pri:hover{background:#1b3880}
+.btn:disabled{color:var(--sab);background:none;border-color:var(--line);cursor:default}
+.k{margin:1.75rem 0 0;font:400 1.35rem/1.3 var(--serif);letter-spacing:-.012em}
+.note{color:var(--mut);margin:.5rem 0 0}
+.back[hidden]{display:none}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:-.75rem}
+
+/* a long syllable is a long bar, a short one a short bar */
+.bars{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;vertical-align:middle;direction:ltr}
+.bars i{flex:none;height:4px;font-size:0;background:currentColor}
+.bars i.L{width:24px}.bars i.S{width:11px}
+.bars i.X{width:11px;height:0;background:none;border-top:4px dotted var(--cor)}
+.bars i.B{width:10px;background:none}
+span.p{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .5em;max-width:100%;vertical-align:middle}.p .t{color:var(--mut)}
+a.bahr{color:inherit}a.bahr:hover{color:var(--wat)}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:1rem}
+.links a{display:inline-flex;align-items:center;min-height:36px}
+
+/* ---- lessons ---- */
+.lsn{display:grid;grid-template-columns:minmax(13rem,17rem) minmax(0,1fr);gap:clamp(2.5rem,7vw,7.5rem);align-items:start}
+.steps{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.steps a{display:grid;grid-template-columns:1.75rem 1fr;align-items:baseline;padding:.72rem 0;border-top:1px solid var(--line);color:var(--ink);font:400 1.0625rem/1.35 var(--serif);text-decoration:none;transition:color .18s ease}
+.steps li:first-child a{border-top:0;padding-top:.35rem}
+.steps .n{color:var(--sab);font-variant-numeric:tabular-nums}
+.steps a:hover,.steps a[aria-current=step],.steps a[aria-current=step] .n{color:var(--wat)}
+.steps a[aria-current=step] .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
+.steps .new{display:none}
+.lsn>nav{position:sticky;top:0;padding-top:.5rem}
+.tick{color:var(--wat)}.steps a[aria-current=step] .tick{text-decoration:none}
+/* one grid of two columns: the text, and beside it what it talks about */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(2rem,5vw,4.5rem);align-items:start;padding:clamp(1.25rem,2.6vw,2.1rem) 0;border-top:1px solid var(--line)}
+.pair.wide{grid-template-columns:minmax(0,1fr);border-top:0}
+.vis{container-type:inline-size;padding-top:.3rem}
+.pair .vis>:first-child{margin-top:0}.pair .vis>:last-child,.pair .txt>:last-child{margin-bottom:0}
+.vis .fig{padding:0;border:0}
+.vis .tile{width:clamp(36px,12.6cqw,84px)}
+.vis .tile .ch{font-size:clamp(1.6rem,8.4cqw,2.9rem)}
+.vis .sylrow{gap:1.5rem 7cqw}
+.vis .morph{grid-template-columns:minmax(0,1fr);justify-items:start;gap:.75rem}.vis .morph .side,.vis .morph .nm{justify-items:start;text-align:left}.vis .morph .sylrow{justify-content:flex-start}.vis .morph>.arrow{rotate:90deg;justify-self:start}
+.wide .mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lbody h3{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:1.5rem}
+.lbody p,.lbody ul{max-width:68ch;margin:0 0 1.1rem;font-size:1.0625rem;line-height:1.75;text-wrap:pretty}
+.lbody ul{padding:0;list-style:none}
+.lbody li{padding:.55rem 0;border-top:1px solid var(--line)}.lbody li:first-child{border-top:0;padding-top:0}
+.lbody p .ur,.lbody li .ur{font-size:1.2em;line-height:1.7}
+.fig{margin:2rem 0 2.25rem;padding:1.75rem 0;border-block:1px solid var(--line)}
+.fig svg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto}
+.fig svg text{font-family:"Inter","Segoe UI",system-ui,sans-serif}
+.fig figcaption{margin-top:1rem;color:var(--mut)}
+.sylrow{display:flex;flex-wrap:wrap;gap:1.5rem clamp(1.25rem,3.5vw,2.75rem);align-items:flex-start}
+.syl{display:grid;justify-items:center;gap:.6rem;text-align:center}
+.syl b{font:400 clamp(2rem,4vw,3rem)/1.1 var(--serif);letter-spacing:-.02em}
+.syl .faint{opacity:.75;text-decoration:line-through}
+.syl .bars i.L{width:clamp(56px,8vw,96px)}.syl .bars i.S{width:clamp(26px,3.8vw,46px)}
+.syl.add{color:var(--wat)}
+.syl small{font-size:.93rem;line-height:1.4;color:var(--mut)}
+.arrow{align-self:center;font-size:1.5rem;color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));gap:1.75rem 1.75rem;margin:1.75rem 0 2.25rem}
+.mini>div{padding-top:.6rem;border-top:1px solid var(--edge)}
+.mini .watad{border-top:4px solid var(--wat)}.mini .sabab{border-top:4px solid var(--cord)}
+.mini b{display:block;font-weight:400}.mini b .ur{font-size:2rem;line-height:2.15}
+.mini span{color:var(--mut)}.mini>div>.ur{font-size:1.25rem;color:var(--ink)}
+.mini .bars{color:var(--ink)}
+.wordrow{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.75rem,4vw,3.25rem);margin:1.5rem 0 2rem}
+.wordrow>div{display:grid;justify-items:center}
+.wordrow .ur{font-size:1.9rem;line-height:2.75}
+.gh{color:var(--sab);text-decoration:underline dotted;text-underline-offset:.3em}
+.morph{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.5rem clamp(1rem,3vw,2.5rem);align-items:center}
+.morph .side{display:grid;gap:.5rem;justify-items:center}
+.morph .nm{font-size:1.15rem;text-align:center}.morph .nm .ur{font-size:1.6rem}
+.morph .sylrow{justify-content:center;gap:1rem 1.25rem}.morph .syl b{font-size:1.6rem}
+.morph .syl .bars i.L{width:44px}.morph .syl .bars i.S{width:20px}
+.morph .tiles{justify-content:center;margin:0}
+.studio{padding:1rem 1.2rem;border-radius:3px;background:var(--card);font-size:1rem!important;color:#3d4866}
+.ts{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;margin:.75rem 0 1.5rem}
+.ts .f{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:0 .75rem;justify-items:center}
+.ts .sy{grid-row:1;display:grid;justify-items:center;gap:.35rem;font:400 1.2rem/1.2 var(--serif)}
+.ts .sy .bars{order:1}
+.ts .fn{grid-row:2;grid-column:1/-1;color:var(--mut)}.ts .fn .ur{font-size:1.15rem}
+
+/* letters of a foot, from the right: the letters of one block share a bar */
+.tiles{display:flex;flex-wrap:wrap;direction:rtl;width:fit-content;max-width:100%;row-gap:1.25rem;margin:1rem 0 1.75rem}
+.tile{position:relative;width:clamp(38px,6.6vw,84px);direction:ltr;text-align:center;border-bottom:4px solid var(--cord)}
+.tile.nb{margin-right:clamp(5px,1vw,12px)}.tile:first-child{margin-right:0}
+.tile.watad{border-bottom-color:var(--wat)}
+.tile.added{border-bottom:4px dotted var(--cor)}
+.tile .ch{display:block;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:2.3}
+.tile .pos,.tile .st{font-size:.93rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.tile .st{padding-bottom:.3rem;display:block;line-height:1.5}
+.tile .bk{position:absolute;top:100%;left:0;right:0;padding-top:.4rem;font-size:.86rem;line-height:1.3;color:var(--sab)}
+.tile:not(.nb) .bk{display:none}.tile.watad .bk{color:var(--wat)}
+.tiles{padding-bottom:1.6rem}
+.tile .st.star{color:var(--cor);font-weight:600}
+.tile.gone{border-bottom:2px dashed var(--cor);margin-bottom:2px}
+.tile.gone .ch{color:var(--mut);opacity:.8}
+.tile.gone::before{content:"";position:absolute;left:15%;right:15%;top:52%;height:2px;background:var(--cor);rotate:-18deg}
+
+/* ---- questions ---- */
+.lbody h4{font-size:clamp(1.6rem,2.2vw,2.1rem)}
+.check{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 2rem;margin-top:1rem;padding-top:2.5rem;border-top:1px solid var(--line)}
+.help{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;color:var(--mut);font-size:.93rem}
+.help select,.sortbar select,.filter{height:44px;border-radius:3px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;padding:0 .75rem}
+.help b{font-weight:400;color:var(--ink)}
+.q{margin:1.25rem 0 0;padding:1.5rem 0 2rem;border-top:1px solid var(--line)}
+.q fieldset{border:0;margin:0;padding:0}
+.q legend{padding:0;margin-bottom:.75rem;font:400 1.35rem/1.55 var(--serif)}
+.q legend .ur{font-size:1.25em;line-height:1.7}.q legend b{font-weight:400;color:var(--wat)}
+.q .qn{margin-left:auto;font-size:.93rem;color:var(--mut)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opt{display:flex;align-items:center;gap:.8rem;min-height:56px;padding:.3rem 1rem;border:1px solid var(--edge);border-radius:3px;background:var(--bg);cursor:pointer;transition:border-color .18s ease}
+.opt:hover:not(:has(:disabled)),.opt:has(input:checked){border-color:var(--wat)}
+.opt:has(input:checked){box-shadow:inset 0 0 0 1px var(--wat)}
+.opt:has(input:focus-visible){outline:2px solid var(--wat);outline-offset:3px}
+.opt:has(:disabled){cursor:default}
+.opt input{width:18px;height:18px;accent-color:var(--wat);flex:none;margin:0}
+.opt .ur{font-size:1.35em}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border:1px dashed var(--cor);box-shadow:none}
+.opt.right::after{content:"✓ answer";margin-left:auto;white-space:nowrap;font-size:.93rem;color:var(--ok)}
+.opt.wrong::after{content:"✗ not this";margin-left:auto;white-space:nowrap;font-size:.93rem;color:var(--cor)}
+.qbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.hints{margin:1rem 0 0;padding:0;list-style:none;color:#3d4866}
+.hints li{padding:.5rem 0;border-top:1px solid var(--line)}
+.hints b{font-weight:400;color:var(--wat)}
+.fb,.hints li{scroll-margin-block:170px 24px}
+.fb:empty{display:none}
+.fb{margin-top:1rem;padding:.75rem 1rem;border-radius:3px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--corbg)}
+.fb.ok b{color:var(--ok)}.fb.no b{color:var(--cor)}
+.hints .ur,.fb .ur{font-size:1.2em;line-height:1.8}
+.fin{display:flex;gap:.6rem;align-items:baseline;min-height:1.75em;margin:0!important;color:var(--wat)}
+.lnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:.75rem;margin-top:.75rem}
+.lnav a{display:inline-flex;align-items:center;min-height:44px;font:400 1.125rem/1.3 var(--serif)}
+.lnav a{align-content:center;padding:1.1rem 1.35rem;border:1px solid var(--edge);border-radius:3px;text-decoration:none}
+.lnav a:hover{border-color:var(--wat)}
+.lnav small{display:block;font:400 .93rem/1.5 "Inter","Segoe UI",system-ui,sans-serif;color:var(--mut)}
+.lnav a.pri{grid-column:2;justify-content:space-between;gap:1rem;border-color:var(--wat);background:var(--wat);color:#fff;font-size:1.5rem}
+.lnav a.pri small{color:#d5def7}
+.lnav a.pri:hover{background:#1b3880}
+
+/* ---- practice ---- */
+.prac{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:0 clamp(2.5rem,7vw,7.5rem);align-items:start}
+.prac .q{margin-top:0}
+.side-p{padding-top:1.5rem;display:grid;gap:1.25rem}
+.score{display:grid;border-bottom:1px solid var(--line)}
+.score div{display:flex;flex-direction:row-reverse;justify-content:space-between;padding:.55rem 0;border-top:1px solid var(--line);color:var(--mut)}
+.score b{font:400 1.25rem/1.3 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---- circles, as on the home page ---- */
+.circ{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:1.75rem}
+.ring{display:block;width:min(100%,460px);margin:0 auto;overflow:visible;touch-action:manipulation}
+.ring .seg{cursor:pointer;outline:none}
+.ring .hit{fill:none;stroke:transparent;stroke-width:62;pointer-events:stroke}
+.ring .beat{fill:none;stroke-width:5;transition:stroke .2s ease}
+.ring .watad .beat{stroke:var(--wat)}.ring .sabab .beat{stroke:var(--cord)}
+.ring .seg:hover .beat{stroke-width:8}
+.ring .seg:focus-visible .hit{stroke:rgb(36 71 158/.14)}
+.ring text{font-family:"Inter","Segoe UI",system-ui,sans-serif;fill:var(--sab);text-anchor:middle}
+.ring .lab{font-size:15px}.ring .watad .lab{fill:var(--wat)}
+.ring .idx{font-size:15px;fill:var(--mut)}
+.ring .seg.on .idx{fill:var(--ink);font-weight:700}
+.ring .dot{fill:var(--gold);stroke:var(--page);stroke-width:2.4;paint-order:stroke}
+.ring text.ctr1{font:400 62px var(--ur);fill:var(--ink)}
+.ring .ctr2{font:400 23px var(--serif);fill:var(--mut)}
+.caption{margin:1.25rem 0 0;text-align:center;color:var(--mut)}
+.panel h3{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.1}
+.panel h3 .ur{font-size:.8em;line-height:1.7;margin-left:.4em}
+.panel h3 .bahr{text-decoration:none}
+.says{margin:.5rem 0 0;color:var(--mut)}
+.says .tag{color:var(--ink)}
+.feet{display:flex;flex-wrap:wrap;direction:rtl;gap:.75rem clamp(1rem,2vw,1.75rem);justify-content:flex-end;margin-top:1.25rem}
+.foot{flex:0 1 auto;display:grid;justify-items:center;gap:.4rem}
+.foot b{font-weight:400}.foot .ur{font-size:clamp(1.7rem,3vw,2.6rem);line-height:2.2;white-space:nowrap}
+.foot .bars{direction:rtl}.foot .bars i.L{width:clamp(20px,2.3vw,34px)}.foot .bars i.S{width:clamp(9px,1.1vw,16px)}
+.units{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:1.5rem 0 0;padding:.9rem 0;border-block:1px solid var(--line)}
+.u{display:inline-flex;align-items:center;gap:.5rem;color:var(--sab)}.u.watad{color:var(--wat)}
+.u.sabab .bars{color:var(--cord)}
+
+/* ---- rukn lab ---- */
+.labgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:start;margin-top:1.5rem}
+#v-lab .pills{gap:0 clamp(1.25rem,2.6vw,2.75rem)}
+.groups{display:grid;gap:1.5rem}
+.grp h3{margin-bottom:.6rem}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5rem),1fr));gap:.5rem}
+.chg button{min-height:56px;padding:.45rem .85rem;border-radius:3px;border:1px solid var(--edge);background:var(--bg);font:400 1.1rem/1.3 var(--serif);text-align:left;transition:border-color .18s ease,color .18s ease}
+.chg button small{display:block;font:400 .86rem/1.4 "Inter","Segoe UI",system-ui,sans-serif;color:var(--sab)}
+.chg button:hover{border-color:var(--wat);color:var(--wat)}
+.res .nm{font:400 clamp(2rem,3vw,2.75rem)/1.4 var(--serif);min-height:2.2em;display:flex;align-items:center}
+.res .nm .ur{font-size:1.25em;line-height:2}
+.res .pat .bars i{height:5px}.res .pat .bars i.L{width:clamp(38px,4vw,62px)}.res .pat .bars i.S{width:clamp(17px,1.9vw,29px)}
+.res .pat .bars i.X{height:0;border-top-width:5px;width:17px}
+.res .line{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--line)}.res .line .ur{font-size:1.25em}
+.applied{color:var(--mut)}
+.msg{margin-top:1rem;padding:.75rem 1rem;border-radius:3px;background:var(--card);color:#3d4866}
+.msg .ur{font-size:1.15em;line-height:1.8}
+.msg.bad{background:var(--corbg);color:var(--ink)}.msg.bad b{color:var(--cor)}
+.try{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:0 2.5rem;margin-top:.5rem}
+.try button{min-height:52px;padding:.2rem 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);transition:color .18s ease}
+.try button:hover{color:var(--wat)}.try .ur{font-size:1.25em}
+.empty{color:var(--mut)}
+
+/* ---- tables ---- */
+.jump{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:1rem 0 0}
+.jump button{min-height:40px;padding:0;border:0;background:none;color:var(--wat);text-decoration:underline;text-decoration-color:rgb(36 71 158/.35);text-underline-offset:.3em}
+.tbl{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem 2rem;align-items:end;scroll-margin-top:120px}
+.tbl>*{grid-column:1/-1}
+.tbl h3{grid-column:1;font-size:clamp(1.5rem,2vw,1.85rem)}
+.tbl .sub{grid-column:1;color:var(--mut);margin:0}
+.filter{grid-column:2;grid-row:1/span 2;width:16rem}
+.filter::placeholder{color:var(--sab)}
+table{border-collapse:collapse;width:100%;margin-top:.75rem}
+th,td{text-align:left;padding:.7rem 1.25rem .7rem 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+th{border-bottom-color:var(--edge);font-weight:400;font-size:.93rem;color:var(--mut);white-space:nowrap}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;min-height:32px}
+th button:hover{color:var(--wat)}th button:focus-visible{outline:2px solid var(--wat);outline-offset:2px}
+th[aria-sort=ascending] button::after{content:"▲";font-size:.7em}
+th[aria-sort=descending] button::after{content:"▼";font-size:.7em}
+th[aria-sort=none] button::after{content:"↕";font-size:.8em}
+td:first-child{font-family:var(--serif);font-size:1.1rem}
+td .ur{font-size:1.3rem;line-height:1.9}
+td.p{letter-spacing:.05em}
+.tent{color:#3d4866;margin:1rem 0 0;max-width:70ch}
+details.tq summary{cursor:pointer;color:var(--wat);min-height:32px}
+.sortbar{display:none;gap:.6rem;align-items:center;color:var(--mut)}
+
+@media(max-width:1000px){.prac{grid-template-columns:minmax(0,1fr)}.side-p{order:-1}.score{display:flex;flex-wrap:wrap;gap:0 1.25rem;border:0}.score div{gap:.35rem;border:0;padding:0;align-items:baseline}}
+@media(max-width:860px){
+.lsn{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+.steps{display:flex;gap:0 .4rem;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
+.steps li{flex:none}.steps a,.steps li:first-child a{display:flex;gap:.5rem;justify-content:center;min-width:40px;min-height:48px;align-items:center;padding:0;border:0}
+.steps a:focus-visible{outline-offset:-3px}
+.steps .t{display:none}.steps a[aria-current=step]{padding-inline:.5rem;box-shadow:inset 0 -2px var(--wat)}.steps a[aria-current=step] .t{display:inline;text-decoration:none}
+.lsn>nav{position:static}
+.pair,.wide .mini{grid-template-columns:minmax(0,1fr)}.pair{gap:1.5rem}
+.wide .mini{grid-template-columns:1fr 1fr}
+.circ,.labgrid{grid-template-columns:minmax(0,1fr)}
+/* the result right under the letters, before the changes */
+.labgrid>div:first-child{display:contents}.groups{order:1}
+.ring{width:min(92%,400px)}
+.notation summary{margin:.5rem 0 -1rem}
+.tbl{grid-template-columns:minmax(0,1fr)}.filter{grid-column:1;grid-row:auto;width:100%;margin-top:.5rem}
+.stack thead{display:none}.stack tr:not([hidden]){display:grid;padding-block:.8rem;border-bottom:1px solid var(--line)}
+.stack td{display:grid;grid-template-columns:7rem minmax(0,1fr);border:0;padding:.2rem 0;font-family:inherit;font-size:1rem}
+.stack td::before{content:attr(data-l);color:var(--mut);font-size:.93rem}
+.stack td:empty{display:none}td.p{white-space:normal}.sortbar{display:flex}
+}
+@media(max-width:640px){
+.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
+.pills button{flex:none}.pills button::after{bottom:0}.pills button:focus-visible{outline-offset:-3px}
+#v-lab .pills{flex-wrap:wrap}
+.chg{grid-template-columns:1fr 1fr}
+.opts,.lnav{grid-template-columns:minmax(0,1fr)}.lnav a.pri{grid-column:1;grid-row:1}
+.morph{grid-template-columns:minmax(0,1fr)}.morph>.arrow{rotate:90deg;justify-self:center}
+.mini{grid-template-columns:1fr 1fr;gap:1.5rem 1.25rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* the key on the heading's own line while it is closed */
+@media(min-width:861px){.notation:not([open]) summary{position:relative;top:1.9rem}}
+@media(min-width:861px){.steps a{grid-template-columns:1.75rem 1fr auto}}
 </style>
+<script>if(parent!==window)document.documentElement.className='framed course'</script>
 </head>
 <body>
 
-<style>
-header{margin-bottom:4px}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:4px}
-header nav{display:flex;gap:6px;flex-wrap:wrap}
-header nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:22px;text-decoration:none;color:var(--ink);border:1px solid var(--line);font-weight:600;background:var(--bg)}
-header nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.notation{background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px;margin:8px 0 0}
-.notation summary{cursor:pointer;padding:8px 12px;font-weight:600;min-height:40px;display:flex;align-items:center}
-.notation details>div{padding:0 12px}
-.notation details:not([open])>div,details.tq:not([open])>div{display:none}
-.notation ul{margin:0 0 12px;padding-left:20px;display:grid;gap:2px}
-.key{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:1.5px solid}
-.sw.w{background:repeating-linear-gradient(45deg,var(--watbg) 0 3px,var(--wat) 3px 4.5px);border-color:var(--wat)}
-.sw.s{background:var(--sabbg);border-color:var(--sab)}
-.sw.c{background:var(--corbg);border-color:var(--cor);border-style:dashed}
-</style>
 <header><div class="wrap">
 <nav aria-label="Sections">
 <a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#circles">Circles</a><a href="#lab">Rukn lab</a><a href="#tables">Tables</a>
 </nav></div></header>
-<div class="notation"><details class="wrap"><summary>Notation used on this page</summary><div>
+<div class="notation"><details class="wrap"><summary>What the signs mean</summary><div>
 <ul>
 <li><b>m</b> = mutaharrik (letter followed by a vowel), <b>s</b> = sākin (letter with no vowel). Long vowels <span class="ur" lang="ur">ا و ی</span> count as sākin.</li>
 <li>Long syllable <b>—</b> = an m followed by an s. Short syllable <b>u</b> = an m not followed by an s. <b>x</b> (on the Scan page) = either.</li>
 <li>Sabab khafīf <b>SK</b> = m s = —. Sabab saqīl <b>SQ</b> = m m = u u. Watad majmūʿ <b>WM</b> = m m s = u —. Watad mafrūq <b>WF</b> = m s m = — u.</li>
-<li class="key"><span><span class="sw w"></span> watad (magenta, striped)</span> <span><span class="sw s"></span> sabab (green, solid)</span> <span><span class="sw c"></span> changed / removed (red, dashed)</span></li>
+<li class="key"><span><span class="sw w"></span> watad (blue)</span> <span><span class="sw s"></span> sabab (grey)</span> <span><span class="sw c"></span> added or removed (red)</span></li>
 <li>Urdu letter rows read right to left.</li>
 </ul></div></details></div>
 
-<style>
-main section{padding:22px 0 40px}
-main section[hidden]{display:none}
-.lede{color:var(--mut);max-width:70ch;margin:0 0 18px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.pills button,.btn{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
-.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pills button small{font-weight:400;opacity:.8}
-.circ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:820px){.circ{grid-template-columns:minmax(0,1fr)}}
-.ring{width:100%;max-width:540px;display:block;margin:0 auto;touch-action:manipulation}
-.ring .seg{cursor:pointer}
-.ring .base.sabab{fill:var(--sabbg);stroke:var(--sab)}
-.ring .base.watad{fill:var(--watbg);stroke:var(--wat)}
-.ring .base{stroke-width:1.5}
-.ring .hatch line{stroke:var(--wat);stroke-width:1.6;opacity:.55}
-.ring .seg.on .base{stroke:var(--acc);stroke-width:4}
-.ring .seg:focus{outline:none}.ring .seg:focus-visible .base{stroke:var(--acc);stroke-width:4;stroke-dasharray:6 3}
-.ring text{fill:var(--ink);font-family:"Inter","Segoe UI",system-ui,sans-serif}
-.ring .lab.watad{fill:var(--wat)}.ring .lab.sabab{fill:var(--sab)}
-.ring text.ur{font-family:"Nastaliq","Noto Nastaliq Urdu",serif}
-.foot b .ur{font-size:22px;line-height:1.9}.nm .ur{font-size:1.25em}.try .ur,.line .ur,.chg .ur,.pills .ur{font-size:1.2em}h3 .ur{font-size:1.05em}.ring .lab{font-size:16px;font-weight:700}.ring .wt{font-size:16px;font-weight:600}
-.ring .idx{font-size:14px;font-weight:800}
-.ring .dot{fill:var(--cor);stroke:var(--bg);stroke-width:3}
-.ring .ctr1{font-size:22px;font-weight:800}.ring .ctr2{font-size:12px;fill:var(--mut)}
-.caption{text-align:center;color:var(--mut);font-size:14px;margin:6px 0 0}
-.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
-.panel h3{font-size:clamp(24px,4vw,30px);margin-bottom:6px}
-.tag{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600;border:1.5px solid var(--line)}
-.tag.used{border-color:var(--sab);color:var(--sab)}
-.tag.persian{border-color:var(--wat);color:var(--wat);border-style:dotted}
-.tag.muhmal{border-color:var(--cor);color:var(--cor);border-style:dashed}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
-.u{display:inline-flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:8px;border:1.5px solid;font-size:13px;font-weight:700;line-height:1.3}
-.u.sabab{background:var(--sabbg);border-color:var(--sab)}
-.u.watad{background:repeating-linear-gradient(45deg,var(--watbg) 0 6px,transparent 6px 9px),var(--watbg);border-color:var(--wat)}
-.u span{font-weight:400}
-.k{font-size:13px;color:var(--mut);margin:12px 0 2px;font-weight:600}
-.feet{display:flex;flex-wrap:wrap;gap:8px}
-.foot{padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
-.foot b{display:block}.foot span{color:var(--mut);font-size:14px;letter-spacing:.06em}
-.pat{font-size:clamp(20px,3.4vw,26px);letter-spacing:.08em;font-weight:600;word-spacing:.15em}
-.note{font-size:14px;color:var(--mut);margin:8px 0 0}
-</style>
 <main class="wrap">
-<style>
-.back[hidden]{display:none}
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--wat);font-weight:600;text-decoration:none;margin-bottom:6px}
-.lsn{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
-@media(max-width:860px){.lsn{grid-template-columns:minmax(0,1fr);gap:16px}}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-@media(max-width:860px){.steps{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scroll-snap-type:x mandatory}.steps li{flex:none;scroll-snap-align:start}.steps .t{display:none}.steps a[aria-current=step] .t{display:inline}}
-.steps a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
-.steps a:hover{background:var(--card)}
-.steps a[aria-current=step]{background:var(--card);font-weight:700}
-.steps .n{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;background:var(--bg)}
-.steps a[aria-current=step] .n{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.steps .new{font-size:11px;font-weight:700;color:var(--sab);border:1px solid var(--sab);border-radius:10px;padding:0 6px;margin-left:auto}
-.lbody{max-width:74ch}
-.lbody h3{font-size:clamp(26px,4.4vw,34px);margin:2px 0 12px}
-.lbody p,.lbody ul{margin:0 0 12px}.lbody li{margin:3px 0}
-.eyebrow{font-size:14px;color:var(--mut);font-weight:600}
-.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 14px}
-.mini div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px;border-bottom:5px solid var(--line)}
-.mini .watad{border-bottom-color:var(--wat);border-bottom-style:double}.mini .sabab{border-bottom-color:var(--sab)}
-.mini b{display:block;font-size:20px}.mini b .ur{font-size:28px;line-height:1.8}.mini span .ur,.mini>div>.ur{font-size:20px}.mini span{font-size:14px;color:var(--mut)}
-.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:20px 0;background:var(--bg)}
-.q fieldset{border:0;margin:0;padding:0}
-.q legend{font-weight:700;font-size:17px;margin-bottom:6px;padding:0}
-.q legend .ur{font-size:1.3em}
-.q .qn{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px;margin-top:8px}
-.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
-.opt:has(input:checked){border-color:var(--ink)}
-.opt:has(input:focus-visible){outline:3px solid var(--wat);outline-offset:2px}
-.opt input{width:20px;height:20px;accent-color:var(--wat);flex:none;margin:0}
-.opt .ur{font-size:1.25em}
-.opt.right{border-color:var(--sab);background:var(--sabbg)}
-.opt.wrong{border-color:var(--cor);border-style:dashed}
-.opt.right::after{content:"✓ answer";margin-left:auto;font-size:13px;font-weight:700;color:var(--sab)}
-.opt.wrong::after{content:"✗ not this";margin-left:auto;font-size:13px;font-weight:700;color:var(--cor)}
-.qbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:default}
-.hints{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.hints li{padding:8px 12px;border-radius:8px;background:var(--card);border-left:4px solid var(--wat);font-size:15px}
-.fb:empty{display:none}
-.fb{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:15px}
-.fb.ok{background:var(--sabbg);border-left:4px solid var(--sab)}
-.fb.no{background:var(--corbg);border-left:4px solid var(--cor)}
-.fb.ok b{color:var(--sab)}.fb.no b{color:var(--cor)}
-.help{font-size:14px;color:var(--mut);display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin:0 0 6px}
-.help select{font:inherit;font-size:15px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
-.help b{color:var(--ink)}
-.lnav{display:flex;justify-content:space-between;gap:8px;margin-top:26px;flex-wrap:wrap}
-.lnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;background:var(--bg)}
-.lnav a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.score{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 0}
-.score div{font-size:14px;color:var(--mut)}.score b{display:block;font-size:28px;color:var(--ink);line-height:1.1}
-.drill{max-width:780px}
-.wordrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.wordrow div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px;text-align:center}
-.wordrow .ur{font-size:24px;line-height:1.9;display:block}
-.wordrow i{font-size:14px}.wordrow .p{display:block;font-weight:700;letter-spacing:.06em}
-.gh{color:var(--sab);font-weight:700;text-decoration:underline dotted;text-underline-offset:4px}
-.bars{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;direction:ltr}
-.bars i{display:inline-block;height:11px;border-radius:6px;font-size:0;flex:none}
-.bars i.L{width:26px;background:var(--ink)}
-.bars i.S{width:11px;border:2px solid var(--ink);background:var(--bg);box-sizing:border-box}
-.bars i.X{width:9px;height:9px;border-radius:2px;border:2px dashed var(--cor)}
-.bars i.B{width:2px;height:18px;background:var(--line);margin:0 4px;border-radius:0}
-.p .t{font-size:.82em;color:var(--mut);margin-left:6px;letter-spacing:.06em}
-a.bahr{color:inherit;text-decoration:underline dotted var(--wat);text-underline-offset:5px}
-a.bahr:hover{color:var(--wat)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.links a{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:20px;border:1px solid var(--wat);color:var(--wat);text-decoration:none;font-weight:600;font-size:14px;background:var(--bg)}
-.links a:hover{background:var(--watbg)}
-.fig{margin:12px 0 16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.fig svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
-.fig figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
-.sylrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end;margin:6px 0}
-.syl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);min-width:60px}
-.syl b{font-size:17px}.syl .faint{opacity:.45;text-decoration:line-through dotted var(--sab)}
-.syl.add{border-style:dashed;border-color:var(--wat);background:var(--watbg)}
-.syl small{font-size:12px;color:var(--mut)}
-.arrow{font-size:22px;color:var(--mut);align-self:center}
-.morph{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
-.morph .side{display:grid;gap:6px;justify-items:center;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-.morph .nm{font-weight:700}
-.morph .tiles{flex-wrap:nowrap;justify-content:center;gap:5px}.morph .tile{width:48px}.morph .tile .ch{font-size:24px;height:48px}
-@media(max-width:560px){.morph{grid-template-columns:minmax(0,1fr)}.morph>.arrow{transform:rotate(90deg);justify-self:center}}
-.studio{background:var(--card);border-left:4px solid #b88a2c;border-radius:8px;padding:8px 12px;font-size:14px}
-</style>
-<section id="learn" aria-labelledby="h-learn">
-<h2 id="h-learn">Learn ʿarūż step by step</h2>
-<p class="lede">Ten short lessons, from single letters to scanning a line by Ghalib, reading real Urdu words and the two Urdu rules taskīn and takhnīq. Each one ends with questions: predict first, then check. Hints are there when you need them and fade as you get answers right.</p>
+<section id="v-learn" aria-labelledby="h-learn">
+<h2 id="h-learn" class="lsn-h">Lessons</h2>
 <div class="lsn"><nav aria-label="Lessons"><ol class="steps" id="steps"></ol></nav><div id="lesson" class="lbody"></div></div>
 </section>
-<section id="practice" aria-labelledby="h-prac" hidden>
+<section id="v-practice" aria-labelledby="h-prac" hidden>
 <h2 id="h-prac">Practice</h2>
-<p class="lede">Endless questions built from the same data as the lessons. Pick a focus, answer, and move on.</p>
+<p class="lede">Endless questions on what the lessons teach.</p>
 <div class="pills" id="dTypes" role="group" aria-label="Practice focus"></div>
-<div class="help" id="helpP"></div>
-<div class="score" id="score" aria-live="polite"></div>
-<div class="drill" id="drill"></div>
+<div class="prac"><div class="drill" id="drill"></div>
+<div class="side-p"><div class="score" id="score" aria-live="polite"></div><div class="help" id="helpP"></div></div></div>
 </section>
 
-<section id="circles" aria-labelledby="h-circ" hidden>
+<section id="v-circles" aria-labelledby="h-circ" hidden>
 <a class="back" hidden href="#learn">← Back to the lesson</a>
 <h2 id="h-circ">Circles <span class="ur" lang="ur">دوائر</span></h2>
-<p class="lede">Each circle is a chain of building blocks. Pick a circle, then click a segment to start reading there (fakk). The units are read clockwise for one full turn. Khalīl ibn Aḥmad (8th c.) found the Arabic bahrs fall into these five rings; Urdu poetry mostly uses Mujtaliba, Muttafiqa and Mushtabiha.</p>
+<p class="lede">Each circle is a chain of building blocks. Click a block to start reading there (fakk). The units are read clockwise for one full turn. Khalīl ibn Aḥmad (8th c.) found the Arabic bahrs fall into these five rings; Urdu poetry mostly uses Mujtaliba, Muttafiqa and Mushtabiha.</p>
 <div class="pills" id="circBtns" role="group" aria-label="Choose a circle"></div>
 <div class="circ">
-<div><svg class="ring" id="ring" viewBox="0 0 440 440" role="group" aria-label="Circle diagram"></svg>
+<div><svg class="ring" id="ring" viewBox="24 24 392 392" role="group" aria-label="Circle diagram"></svg>
 <p class="caption">Same chain, different starting point = different bahr.</p></div>
 <div class="panel" id="reading" aria-live="polite"></div>
 </div>
 </section>
 
-<style>
-.groups{display:grid;gap:14px;margin:14px 0}
-.grp h3{font-size:15px;color:var(--mut);margin:0 0 6px;font-family:inherit}
-.tiles{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;justify-content:flex-start;margin:4px 0 6px}
-.tile{width:62px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-bottom:6px solid var(--line);text-align:center;padding:2px 2px 6px;direction:ltr;position:relative}
-.tile.sabab{border-bottom-color:var(--sab)}
-.tile.watad{border-bottom-color:var(--wat);border-bottom-style:double}
-.tile.added{border-bottom-color:var(--cor);border-bottom-style:dashed;background:var(--corbg)}
-.tile .ch{font-size:30px;line-height:1.9;height:58px;overflow:hidden;display:block}
-.tile .pos{position:absolute;top:3px;left:6px;font-size:12px;font-weight:700;color:var(--mut)}
-.tile .st{font-size:14px;font-weight:700}
-.tile .bk{font-size:11px;color:var(--mut);display:block}
-.tile .st.star{color:var(--cor)}
-.tile.gone{opacity:.38;border-style:dashed;border-color:var(--cor)}
-.tile.gone .ch{text-decoration:line-through;text-decoration-color:var(--cor);text-decoration-thickness:3px}
-.tile.gone::after{content:"removed";position:absolute;bottom:-20px;left:0;right:0;font-size:11px;color:var(--cor)}
-.tiles.has-gone{margin-bottom:24px;row-gap:26px}
-.chg{display:flex;flex-wrap:wrap;gap:6px}
-.chg button{min-height:44px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:14px;line-height:1.2;text-align:left}
-.chg button small{display:block;color:var(--mut);font-size:12px}
-.chg button:hover{border-color:var(--ink)}
-.labgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
-@media(max-width:860px){.labgrid{grid-template-columns:minmax(0,1fr)}}
-.res .pat{font-size:clamp(24px,4vw,32px)}
-.res .nm{font-size:clamp(22px,3.6vw,28px);font-weight:800}
-.res .line{font-size:17px;font-weight:600;margin:10px 0;padding:8px 12px;background:var(--card);border-radius:8px;border:1px solid var(--line)}
-.msg{padding:8px 12px;border-radius:8px;font-size:14px;border-left:4px solid var(--sab);background:var(--card)}
-.msg.bad{border-left-color:var(--cor);background:var(--corbg)}
-.msg.bad b{color:var(--cor)}
-.applied{font-size:14px;color:var(--mut)}
-.try{display:flex;flex-wrap:wrap;gap:8px}
-.try button{min-height:44px;padding:6px 12px;border-radius:22px;border:1px dashed var(--wat);background:var(--bg);font-size:14px;text-align:left}
-.try button:hover{background:var(--watbg)}
-.empty{color:var(--mut);font-size:15px}
-</style>
-<section id="lab" aria-labelledby="h-lab" hidden>
+<section id="v-lab" aria-labelledby="h-lab" hidden>
 <a class="back" hidden href="#learn">← Back to the lesson</a>
 <h2 id="h-lab">Rukn lab <span class="ur" lang="ur">ارکان</span></h2>
-<p class="lede">Pick a rukn, then stack changes. Positions always refer to the original letter numbers, even after letters are removed.</p>
-<div class="k">Step 1 — choose a rukn</div>
+<p class="lede">Pick a rukn, then change it. The letters read from the right. Positions always refer to the original letter numbers, even after letters are removed.</p>
 <div class="pills" id="ruknBtns" role="group" aria-label="Choose a rukn"></div>
 <div class="labgrid">
 <div>
-<div class="k">Letters (read right to left)</div>
 <div class="tiles" id="tiles" aria-label="Letters of the rukn"></div>
-<div class="k">Step 2 — apply changes</div>
 <div class="groups">
-<div class="grp"><h3>Zihāfāt (sabab only)</h3><div class="chg" id="zBtns"></div></div>
+<div class="grp"><h3>Zihāfāt, on a sabab only</h3><div class="chg" id="zBtns"></div></div>
 <div class="grp"><h3>ʿIlal</h3><div class="chg" id="iBtns"></div></div>
 <div><button class="btn" id="reset" type="button">Reset</button></div>
 </div>
 </div>
 <div class="panel res" id="result" aria-live="polite"></div>
 </div>
-<div class="k" style="margin-top:22px">Try these</div>
+<h3 class="k">Try these</h3>
 <div class="try" id="tryBtns"></div>
 </section>
 
-<style>
-.tbl{margin:0 0 40px}
-.tbl h3{font-size:21px;margin-bottom:4px}
-.tbl .sub{color:var(--mut);font-size:14px;margin:0 0 8px}
-.filter{width:100%;max-width:340px;min-height:42px;font:inherit;font-size:15px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0 0 8px}
-table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg);border-radius:10px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
-th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:32px}
-th button:focus-visible{outline:3px solid var(--wat)}
-th[aria-sort=ascending] button::after{content:"▲";font-size:10px}
-th[aria-sort=descending] button::after{content:"▼";font-size:10px}
-th[aria-sort=none] button::after{content:"↕";font-size:10px;opacity:.5}
-td .ur{font-size:20px}
-td.p{letter-spacing:.05em;white-space:nowrap}
-.tent{background:var(--card);border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:15px}
-.ts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
-.ts .f{display:flex;gap:3px;padding:4px 6px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
-.ts .sy{display:flex;flex-direction:column;align-items:center;font-size:14px;min-width:30px}
-.ts .sy b{font-size:15px}
-.ts .fn{font-size:12px;color:var(--mut);align-self:center;padding-left:4px}
-details.tq summary{cursor:pointer;color:var(--wat);font-weight:600;min-height:32px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}td.p{white-space:normal}.sortbar{display:flex}}
-.sortbar{display:none;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut);margin:0 0 6px}
-.sortbar select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-</style>
-<section id="tables" aria-labelledby="h-tab" hidden>
+<section id="v-tables" aria-labelledby="h-tab" hidden>
 <h2 id="h-tab">Tables</h2>
-<p class="lede">Reference tables. Click a column heading to sort; type in the box to filter (transliteration works too — “tawil” finds طویل).</p>
+<p class="lede">Reference tables. Click a heading to sort. The filters understand transliteration: “tawil” finds طویل.</p>
+<div class="jump" id="jump" role="group" aria-label="Go to a table"></div>
 <div id="tblHost"></div>
 </section>
 </main>
@@ -393,7 +480,7 @@ const WORDS=[
 const RULE_NAME={ghunna:'Noon ghunna','ghunna-final':'Final ں','izafat-hamza':'Izafat on ئِ',izafat:'Izafat',heh:'Silent final ہ','not-ghunna':'Real ن, not ghunna'};
 
 /* ===================== helpers ===================== */
-/* rhythm bars: a long syllable is a wide bar, a short one a small ring */
+/* rhythm bars: a long syllable is a long bar, a short one a short bar */
 const bars=k=>`<span class="bars" aria-hidden="true">${String(k).split(/\s+/).map(t=>t==='—'?'<i class="L">—</i>':t==='u'?'<i class="S">u</i>':t==='+'?'<i class="X">+</i>':t==='|'?'<i class="B">|</i>':'').join('')}</span>`;
 /* links to the studio's own pages (the bahr atlas, Ghalib's ghazals) */
 const STUDIO='/studio';
@@ -411,44 +498,41 @@ const ORD=['','1st','2nd','3rd','4th','5th','6th','7th'];
 const FOOTLEN=f=>/^(faʿūlun|fāʿilun)$/.test(f)?2:3;
 
 /* ===================== Circles ===================== */
-let ci=0,start=0;
+let ci=0,start=0,turned=0;
 /* how often Ghalib used each reading, from the studio's atlas (circles share Khalil's order) */
 let GHALIB=null;
-fetch('/api/atlas').then(r=>r.ok?r.json():null).then(a=>{if(!a)return;GHALIB=a.circles.map(c=>c.rotations.map(r=>r.ghalib_ghazals||0));if(!$('circles').hidden)drawCircles()}).catch(()=>{});
+fetch('/api/atlas').then(r=>r.ok?r.json():null).then(a=>{if(!a)return;GHALIB=a.circles.map(c=>c.rotations.map(r=>r.ghalib_ghazals||0));if(!$('v-circles').hidden)drawCircles()}).catch(()=>{});
 function readOf(c,s){const n=c.units.length,seq=[];for(let k=0;k<n;k++)seq.push(c.units[(s+k)%n]);return seq}
 function drawCircles(){
- $('circBtns').innerHTML=CIRCLES.map((c,i)=>`<button type="button" aria-pressed="${i===ci}" data-c="${i}">${i+1}. ${c.n} <small>${c.units.length} units</small></button>`).join('');
- const c=CIRCLES[ci],n=c.units.length,C=220,R1=88,R2=134,RL=170,gap=n>6?1.4:1.8;
- const pt=(r,a)=>[C+r*Math.cos((a-90)*Math.PI/180),C+r*Math.sin((a-90)*Math.PI/180)];
- const arc=(a0,a1)=>{const[x1,y1]=pt(R2,a0),[x2,y2]=pt(R2,a1),[x3,y3]=pt(R1,a1),[x4,y4]=pt(R1,a0),lg=a1-a0>180?1:0;
-  return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${R2} ${R2} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}L${x3.toFixed(1)} ${y3.toFixed(1)}A${R1} ${R1} 0 ${lg} 0 ${x4.toFixed(1)} ${y4.toFixed(1)}Z`};
- let s=`<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><g class="hatch"><line x1="0" y1="0" x2="0" y2="7"/></g></pattern></defs>`;
+ $('circBtns').innerHTML=CIRCLES.map((c,i)=>`<button type="button" aria-pressed="${i===ci}" data-c="${i}">${c.n} <small>${c.units.length} units</small></button>`).join('');
+ const c=CIRCLES[ci],C=220,R=150,wt=w=>w==='—'?2:1,sum=c.units.flatMap(u=>UNIT[u].w).reduce((a,w)=>a+wt(w),0);
+ const pt=(r,a)=>[C+r*Math.sin(a*Math.PI/180),C-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
+ const arc=(a0,a1)=>`M${pt(R,a0).join(' ')}A${R} ${R} 0 ${a1-a0>180?1:0} 1 ${pt(R,a1).join(' ')}`;
+ /* one arc to a syllable, twice as long for a long one; a block is its arcs, its number inside and its name outside */
+ let s='',deg=0;const from=[];
  c.units.forEach((u,i)=>{
-  const a0=i*360/n+gap,a1=(i+1)*360/n-gap,am=(a0+a1)/2,U=UNIT[u],d=arc(a0,a1);
-  const [lx,ly]=pt(RL,am),[ix,iy]=pt((R1+R2)/2,am),cs=Math.sin(am*Math.PI/180);
-  const anc=Math.abs(cs)<.3?'middle':cs>0?'start':'end';
-  s+=`<g class="seg${i===start?' on':''}" tabindex="0" role="button" data-i="${i}" aria-pressed="${i===start}" aria-label="Unit ${i}: ${U.full}, ${U.w.join(' ')}. Start reading here.">
-   <path class="base ${U.k}" d="${d}"/>${U.k==='watad'?`<path d="${d}" fill="url(#hatch)" pointer-events="none"/>`:''}
-   <text class="idx" x="${ix.toFixed(1)}" y="${(iy+5).toFixed(1)}" text-anchor="middle">${i}</text>
-   <text class="lab ${U.k}" x="${lx.toFixed(1)}" y="${(ly-3).toFixed(1)}" text-anchor="${anc}">${u}</text>
-   <text class="wt" x="${lx.toFixed(1)}" y="${(ly+16).toFixed(1)}" text-anchor="${anc}">${U.w.join(' ')}</text></g>`;
+  const U=UNIT[u],a0=deg;from.push(a0);
+  const beats=U.w.map(w=>{const b=deg;deg+=wt(w)/sum*360;return `<path class="beat" d="${arc(b+1.8,deg-1.8)}"/>`}).join('');
+  const am=(a0+deg)/2,[lx,ly]=pt(R+29,am),[ix,iy]=pt(R-27,am);
+  s+=`<g class="seg ${U.k}${i===start?' on':''}" tabindex="0" role="button" data-i="${i}" aria-pressed="${i===start}" aria-label="Unit ${i}: ${U.full}, ${U.w.join(' ')}. Start reading here.">
+   <path class="hit" d="${arc(a0+1,deg-1)}"/>${beats}<text class="lab" x="${lx}" y="${+ly+5}">${u}</text><text class="idx" x="${ix}" y="${+iy+5}">${i}</text></g>`;
  });
- const [dx,dy]=pt(R2+8,start*360/n+gap);
  const rd=c.r[start];
- s+=`<circle class="dot" cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="8"><title>Start point</title></circle>
-  <text class="ctr1 ur" x="${C}" y="${C+6}" text-anchor="middle">${rd[1]?AR[rd[1]]:'—'}</text><text class="ctr2" x="${C}" y="${C+22}" text-anchor="middle">${esc(c.n)} · start ${start}</text>`;
+ s+=`<g class="turn" transform="rotate(${from[start]} ${C} ${C})"><path class="dot" transform="translate(${C} ${C-R}) scale(2)" d="M0-5C1.7-3.2 3.3-1.5 5.2 0C3.2 1.6 1.6 3.2 0 5C-1.5 3-3.2 1.4-5.2 0C-3.2-1.6-1.6-3.2 0-5Z"/></g>
+  <text class="ctr1 ur" x="${C}" y="${C+8}">${rd[1]?AR[rd[1]]:'—'}</text><text class="ctr2" x="${C}" y="${C+66}">${rd[1]?esc(rd[1]):'no name'}</text>`;
  $('ring').innerHTML=s;
+ /* the nuqta travels the shorter way round to its new start */
+ const go=((from[start]-turned)%360+540)%360-180;turned=from[start];
+ if(go&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const g=$('ring').querySelector('.turn');g.style.transformOrigin=`${C}px ${C}px`;g.animate([{transform:`rotate(${turned-go}deg)`},{transform:`rotate(${turned}deg)`}],{duration:750,easing:'cubic-bezier(.22,1,.36,1)'})}
  const seq=readOf(c,start),names=rd[0].startsWith('(')?[rd[0]]:rd[0].split(' ');
  let k=0;const feet=names.map(f=>{const len=names.length===1?seq.length:FOOTLEN(f),us=seq.slice(k,k+len);k+=len;return{f,us,w:us.flatMap(u=>UNIT[u].w).join(' ')}});
  const T=TAG[rd[2]];
  const gh=GHALIB&&GHALIB[ci]?GHALIB[ci][start]:null;
- $('reading').innerHTML=`<div class="k" style="margin-top:0">${esc(c.n)} circle</div>
-  <h3>${rd[1]?BL(rd[1]):'No name'}</h3><span class="tag ${rd[2]}"><span aria-hidden="true">${T[1]}</span>${T[0]}</span>
-  ${gh!=null&&rd[1]?`<span class="tag used" style="margin-left:6px">Ghalib: ${gh} ghazal${gh===1?'':'s'}</span>`:''}
-  <div class="k">Starting at unit ${start}: units read clockwise for one full turn</div>
-  <div class="row">${seq.map(u=>`<span class="u ${UNIT[u].k}">${u}<span>${UNIT[u].w.join(' ')}</span></span>`).join('')}</div>
-  <div class="k">Feet</div><div class="feet">${feet.map(x=>`<div class="foot"><b>${A(x.f)}</b>${bars(x.w)}<span> ${x.w}</span></div>`).join('')}</div>
-  <div class="k">Full weight pattern</div><div class="pat">${bars(feet.map(x=>x.w).join(' | '))}</div><div class="note">${feet.map(x=>x.w).join(' | ')}</div>
+ $('reading').innerHTML=`<h3>${rd[1]?esc(rd[1])+' '+BL(rd[1]):'No name'}</h3>
+  <p class="says"><span class="tag ${rd[2]}">${T[0]}</span>${gh!=null&&rd[1]?`. Ghalib: ${gh} ghazal${gh===1?'':'s'}`:''}</p>
+  <div class="feet">${feet.map(x=>`<div class="foot"><b>${A(x.f)}</b>${bars(x.w)}</div>`).join('')}</div>
+  <p class="note">${esc(rd[0])} = ${feet.map(x=>x.w).join(' | ')}</p>
+  <div class="units" aria-label="Starting at unit ${start}: units read clockwise for one full turn">${seq.map(u=>`<span class="u ${UNIT[u].k}">${u} ${bars(UNIT[u].w.join(' '))}</span>`).join('')}</div>
   <p class="note">${c.note.startsWith('=')?'The chain itself = '+A(c.note.slice(2))+'.':esc(c.note)}${rd[3]?' '+esc(rd[3]):''}</p>${rd[1]?bahrLinks(rd[1]):''}`;
 }
 $('circBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;start=0;drawCircles()});
@@ -494,24 +578,23 @@ function drawLab(){
  $('ruknBtns').innerHTML=ARKAN.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${r===S.r}">${A(r.tr)}</button>`).join('');
  const anyGone=S.L.some(l=>l.gone);
  $('tiles').className='tiles'+(anyGone?' has-gone':'');
- $('tiles').innerHTML=S.L.map(l=>{const k=kind(l.b);
-  return `<div class="tile ${k}${l.gone?' gone':''}" role="img" aria-label="${l.added?'added letter':'letter '+l.pos}: ${l.ch}, ${l.st==='m'?'mutaharrik':'sākin'}${l.star?' (made sākin)':''}, ${k==='added'?'added':blk(l.b)}${l.gone?', removed':''}">
+ $('tiles').innerHTML=S.L.map((l,i)=>{const k=kind(l.b);
+  return `<div class="tile ${k}${l.b!==S.L[i-1]?.b?' nb':''}${l.gone?' gone':''}" role="img" aria-label="${l.added?'added letter':'letter '+l.pos}: ${l.ch}, ${l.st==='m'?'mutaharrik':'sākin'}${l.star?' (made sākin)':''}, ${k==='added'?'added':blk(l.b)}${l.gone?', removed':''}">
   <span class="pos">${l.added?'+':l.pos}</span><span class="ch ur" lang="ur">${l.ch}</span><span class="st${l.star?' star':''}">${l.st}${l.star?'*':''}</span><span class="bk">${k==='added'?'added':blk(l.b)}</span></div>`}).join('');
  const p=scan(S),nm=nameOf(p),lb=labels(S.applied);
  const line=lb.length?`${A(S.r.tr)} → ${lb.map(x=>x.a).join(' ')} = ${nm?A(nm):'no standard name'}`:`${A(S.r.tr)} (sālim — no change applied yet)`;
  const L=S.last;
- $('result').innerHTML=`<div class="k" style="margin-top:0">Weight pattern</div><div class="pat">${p?bars(p):''}</div><div class="note">${p||'(empty)'}</div>
-  <div class="k">Name of the new rukn</div><div class="nm">${nm?A(nm):'<span class="empty">no standard name</span>'}</div>
+ $('result').innerHTML=`<div class="nm">${nm?A(nm):'<span class="empty">no standard name</span>'}</div>
+  <div class="pat">${p?bars(p):''}</div><div class="note">${p||'(empty)'}</div>
   <div class="line">${line}</div>
   ${lb.length?`<div class="applied">Applied: ${lb.map(x=>`${x.n} (${x.a})`).join(' + ')}</div>`:''}
-  <div class="k">Last change</div>
-  ${L?(L.ok?`<div class="msg">${L.m}</div>`:`<div class="msg bad"><b>Can't apply here</b> — ${ALL[L.id].n}: ${L.m}</div>`):'<div class="msg">No change yet. Pick one on the left.</div>'}`;
+  ${L?(L.ok?`<div class="msg">${L.m}</div>`:`<div class="msg bad"><b>✗ Can't apply here.</b> ${ALL[L.id].n}: ${L.m}</div>`):'<div class="msg">No change yet. Pick one of the zihāfāt or ʿilal.</div>'}`;
 }
 $('zBtns').innerHTML=ZIH.map(c=>`<button type="button" data-x="${c.id}">${c.n} <small>${c.a} · ${c.act==='drop'?'drop':'make sākin'} ${c.pos} if ${c.need}</small></button>`).join('');
 $('iBtns').innerHTML=ILAL.map(c=>`<button type="button" data-x="${c.id}">${c.n} <small>${c.a}</small></button>`).join('');
 $('tryBtns').innerHTML=PRESETS.map(([r,seq,ex],i)=>`<button type="button" data-p="${i}">${A(r)} + ${seq.map(s=>ALL[s].n).join(' + ')} → ${ex.replace(/^\S+/,w=>arOf(w)?A(w):w)}</button>`).join('');
 $('ruknBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S=fresh(ARKAN[+b.dataset.r]);drawLab()});
-document.querySelector('#lab .groups').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;apply(S,b.dataset.x);drawLab()});
+document.querySelector('#v-lab .groups').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;apply(S,b.dataset.x);drawLab()});
 $('reset').addEventListener('click',()=>{S=fresh(S.r);drawLab()});
 $('tryBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[r,seq]=PRESETS[+b.dataset.p];S=fresh(ARKAN.find(a=>a.tr===r));seq.forEach(id=>apply(S,id));drawLab();$('result').scrollIntoView({block:'nearest',behavior:'smooth'})});
 function runSeq(r,seq){const T=fresh(ARKAN.find(a=>a.tr===r));seq.forEach(id=>apply(T,id));const p=scan(T);return{p,nm:nameOf(p)||'no standard name',ok:T.last.ok}}
@@ -548,7 +631,7 @@ table('G','G. Circles','Every reading of every circle.',['Circle','Base units','
 table('H','H. Meter size','',['Name','Feet per sher'],[['murabbaʿ',4],['musaddas',6],['musamman',8]]);
 const TQ=[[['di','u'],['le','u'],['nā','—'],['dāñ','—']],[['tu','u'],['jhe','—'],['hu','u'],['ā','—']],[['kyā','—'],['hai','—']]];
 const TQ2=[[['ā','—'],['khi','u'],['ris','—'],['dar','—']],[['d','u'],['kī','—'],['da','u'],['vā','—']],[['kyā','—'],['hai','—']]];
-const tqHtml=m=>`<div class="ts">${m.map(f=>{const p=f.map(x=>x[1]).join(' ');return `<div class="f">${f.map(([s,w])=>`<span class="sy"><b>${w}</b>${s}</span>`).join('')}<span class="fn">${LOOKUP[p]?A(LOOKUP[p]):''}</span></div>`}).join('')}</div>`;
+const tqHtml=m=>`<div class="ts">${m.map(f=>{const p=f.map(x=>x[1]).join(' ');return `<div class="f">${f.map(([s,w])=>`<span class="sy">${bars(w)}${s}</span>`).join('')}<span class="fn">${LOOKUP[p]?A(LOOKUP[p]):''}</span></div>`}).join('')}</div>`;
 table('I','I. Worked examples from Ghalib','',['Bahr','Feet','Line'],[
  [BL('Hazaj musamman sālim'),AS('mafāʿīlun mafāʿīlun mafāʿīlun mafāʿīlun'),'<i>hazāroñ khwāhisheñ aisī ki har khwāhish pe dam nikle</i>'],
  [BL('Khafīf musaddas makhbūn maḥżūf'),AS('fāʿilātun mafāʿilun faʿilun')+`<br><small>(first foot may be ${A('faʿilātun')}; last may be ${A('faʿlun')})</small>`,'<i>dil-e-nādāñ tujhe huā kyā hai</i><details class="tq"><summary>Taqṭīʿ of the matlaʿ</summary>'+tqHtml(TQ)+tqHtml(TQ2)+'</details>'],
@@ -562,11 +645,13 @@ table('K','K. Urdu rules: taskīn and takhnīq','Three moving letters in a row: 
  ['Taskīn-e-ausat','inside one foot',`${A('faʿilātun')} ${patK('u u — —')}`,`${A('mafʿūlun')} ${patK('— — —')}`],
  ['Taskīn-e-ausat','inside one foot',`${A('muftaʿilun')} ${patK('— u u —')}`,`${A('mafʿūlun')} ${patK('— — —')}`],
  ['Takhnīq','across two feet',`${A('mafʿūlu')} ${A('mafāʿīlun')} ${patK('— — u | u — — —')}`,`${A('mafʿūlun')} ${A('mafʿūlun')} ${patK('— — — | — — —')}`]]);
-$('tblHost').innerHTML=TABLES.map(t=>`<div class="tbl" id="t${t.id}"><h3>${t.title}</h3>${t.sub?`<p class="sub">${t.sub}</p>`:''}
+$('tblHost').innerHTML=TABLES.map(t=>`<div class="tbl" id="t${t.id}"><h3>${t.title.slice(3)}</h3>${t.sub?`<p class="sub">${t.sub}</p>`:''}
  <input class="filter" id="f${t.id}" type="search" placeholder="Filter ${t.title.slice(3)}…" aria-label="Filter table ${t.id}">
  <div class="sortbar"><label for="s${t.id}">Sort by</label><select id="s${t.id}"><option value="">original order</option>${t.cols.map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select></div>
  <div><table class="stack"><thead><tr>${t.cols.map((c,i)=>`<th aria-sort="none"><button type="button" data-i="${i}">${c}</button></th>`).join('')}</tr></thead>
  <tbody>${t.rows.map((r,ri)=>`<tr data-o="${ri}">${r.map(v=>`<td${/^[u—+ |]+$/.test(String(v))?' class="p"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.extra}</div>`).join('');
+$('jump').innerHTML=TABLES.map(t=>`<button type="button" data-t="${t.id}">${t.title.slice(3)}</button>`).join('');
+$('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('t'+b.dataset.t).scrollIntoView()});
 const sortTbl=(tb,i,dir)=>{const body=tb.tBodies[0],rows=[...body.rows];
  rows.sort((a,b)=>i===''?a.dataset.o-b.dataset.o:dir*norm(a.cells[i].textContent).localeCompare(norm(b.cells[i].textContent),undefined,{numeric:true}));
  rows.forEach(r=>body.appendChild(r));
@@ -594,12 +679,12 @@ function Q(box,q,onDone){
  const auto=st.shown;
  const draw=focus=>{
   const sel=box.querySelector(`input[name="${id}"]:checked`)?.value;
-  box.innerHTML=`<div class="q">${q.n?`<div class="qn">${q.n}</div>`:''}<fieldset><legend>${q.prompt}</legend>${q.pre||''}
+  box.innerHTML=`<div class="q"><fieldset><legend>${q.prompt}</legend>${q.pre||''}
   <div class="opts">${q.opts.map(o=>`<label class="opt${st.done&&o.k===q.ans?' right':''}${st.wrong.includes(o.k)?' wrong':''}"><input type="radio" name="${id}" value="${esc(o.k)}"${sel===o.k?' checked':''}${st.done?' disabled':''}><span>${o.html}</span></label>`).join('')}</div></fieldset>
   ${st.shown?`<ol class="hints">${q.hints.slice(0,st.shown).map((h,i)=>`<li tabindex="-1"><b>Hint ${i+1}:</b> ${h}</li>`).join('')}</ol>`:''}
   <div class="fb ${st.fbc||''}" tabindex="-1">${st.fb}</div>
   <div class="qbar">${st.done?'':`<button type="button" class="btn pri" data-a="check">Check</button><button type="button" class="btn" data-a="hint"${st.shown>=maxH?' disabled':''}>${st.shown>=maxH?'No more hints':`Show a hint (${maxH-st.shown} left)`}</button>`}
-  ${q.demo?`<button type="button" class="btn" data-a="demo">${q.demo[0]==='lab'?'Try it in the lab':'Open the circle'}</button>`:''}${st.done&&q.next?`<button type="button" class="btn pri" data-a="next">Next question</button>`:''}</div></div>`;
+  ${q.demo?`<button type="button" class="btn" data-a="demo">${q.demo[0]==='lab'?'Try it in the lab':'Open the circle'}</button>`:''}${st.done&&q.next?`<button type="button" class="btn pri" data-a="next">Next question</button>`:''}${q.n?`<span class="qn">${q.n}</span>`:''}</div></div>`;
   if(focus)box.querySelector(focus)?.focus();
  };
  box.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
@@ -620,7 +705,7 @@ function openLab(r,seq){S=fresh(ARKAN.find(a=>a.tr===r));seq.forEach(id=>apply(S
 function openCircle(c,s){ci=c;start=s;drawCircles();backTo();location.hash='circles'}
 function backTo(){const h=location.hash||'#learn';document.querySelectorAll('.back').forEach(b=>{b.hidden=!/^#(learn|practice)/.test(h);b.href=h;b.textContent=/^#practice/.test(h)?'← Back to practice':'← Back to the lesson'})}
 const ruknCards=list=>`<div class="mini">${list.map(r=>`<div><b>${A(r.tr)}</b><span>${blocksOf(r).join(' + ')}</span><br>${pat(scan(fresh(r)))}</div>`).join('')}</div>`;
-const tileStatic=r=>`<div class="tiles" aria-label="Letters of ${r.tr}">${r.L.map(([ch,st,b],i)=>`<div class="tile ${kind(b)}" role="img" aria-label="letter ${i+1}: ${ch}, ${st==='m'?'mutaharrik':'sākin'}, ${blk(b)}"><span class="pos">${i+1}</span><span class="ch ur" lang="ur">${ch}</span><span class="st">${st}</span><span class="bk">${blk(b)}</span></div>`).join('')}</div>`;
+const tileStatic=r=>`<div class="tiles" aria-label="Letters of ${r.tr}">${r.L.map(([ch,st,b],i)=>`<div class="tile ${kind(b)}${b!==r.L[i-1]?.[2]?' nb':''}" role="img" aria-label="letter ${i+1}: ${ch}, ${st==='m'?'mutaharrik':'sākin'}, ${blk(b)}"><span class="pos">${i+1}</span><span class="ch ur" lang="ur">${ch}</span><span class="st">${st}</span><span class="bk">${blk(b)}</span></div>`).join('')}</div>`;
 const R_=tr=>ARKAN.find(a=>a.tr===tr);
 const nameOpt=k=>k==='CANT'?"Can't apply here":LOOKUP[k]?pat(k):A(k);
 function changeQ(r,seq,extra={}){const o=runSeq(r,seq),T=fresh(R_(r));seq.forEach(id=>apply(T,id));
@@ -642,7 +727,7 @@ const LESSONS=[
 <div class="syl"><b>nā</b>${bars('—')}<small>n = m · ā = s</small></div>
 <div class="syl"><b>ka</b>${bars('u')}<small>k = m · no s</small></div>
 <div class="syl"><b>mal</b>${bars('—')}<small>m = m · l = s</small></div></div>
-<figcaption>A wide bar is a long syllable (—), a small ring a short one (u). <i>ka-mal</i> = ${bars('u —')}</figcaption></figure>
+<figcaption>A long bar is a long syllable (—), a short bar a short one (u). <i>ka-mal</i> = ${bars('u —')}</figcaption></figure>
 <p>Here is ${A('faʿūlun')} letter by letter. Read the row right to left; position 1 is on the right.</p>${tileStatic(R_('faʿūlun'))}`,
  qs:[()=>({prompt:'Is the <i>ka</i> in <i>kamal</i> long or short?',opts:[{k:'u',html:'Short (u)'},{k:'—',html:'Long (—)'}],ans:'u',
    hints:['Ask: is the <i>k</i> followed by a sākin letter?','After <i>ka</i> comes <i>m</i>, which has its own vowel — so it is not sākin.'],why:'The <i>k</i> is an m with no s after it, so <i>ka</i> is short.'}),
@@ -758,13 +843,36 @@ ${wordCards([W_('دلِ'),W_('ساقیِ'),W_('تریاکئِ')])}
    hints:['The rule needs two shorts next to each other.'],why:`${pat('u — u —')} never has two shorts together, so there are no three moving letters in a row.`})]}
 ];
 let lsnI=0;
+/* progress, kept in this browser: the lessons whose questions have all been answered, and the last one worked on */
+const SAVE='aruuz-learn';let saved={done:[],stop:null};
+try{const o=JSON.parse(localStorage.getItem(SAVE)),ok=n=>Number.isInteger(n)&&n>0&&n<=LESSONS.length;if(o)saved={done:(o.done||[]).filter(ok),stop:ok(o.stop)?o.stop:null}}catch(e){}
+const keep=()=>{try{localStorage.setItem(SAVE,JSON.stringify(saved))}catch(e){}};
+/* where to go on: the last lesson worked on or, once that is done, the next one that is not */
+const goOn=()=>{const s=saved.stop;if(!s||!saved.done.includes(s))return s;for(let n=s+1;n<=LESSONS.length;n++)if(!saved.done.includes(n))return n;return null};
+/* the studio page draws the list of lessons beside the frame, from this */
+const tell=()=>{try{parent.postMessage({aruuzLab:'lessons',titles:LESSONS.map(l=>l.t),at:lsnI+1,done:[...saved.done],stop:goOn(),parts:[...document.querySelectorAll('[data-part]')].map(e=>e.dataset.part||e.textContent)},location.origin)}catch(e){}};
+function drawSteps(){$('steps').innerHTML=LESSONS.map((l,i)=>`<li><a href="#learn-${i+1}"${i===lsnI?' aria-current="step"':''}><span class="n">${i+1}</span><span class="t">${l.t}</span>${saved.done.includes(i+1)?'<span class="tick" role="img" aria-label="done">✓</span>':''}</a></li>`).join('')}
+/* sets each stretch of text beside the figure, letters or list that follows it, and marks the paragraphs that open with a heading in bold */
+function lay(box){
+ const vis=e=>e.matches('.fig,.mini,.tiles,.wordrow,.ts,.studio,ul'),out=[];let p=null;
+ for(const e of [...box.children]){const v=vis(e),big=e.matches('.mini')&&e.children.length>4;
+  if(!v&&e.matches('p')&&e.firstChild?.nodeName==='B')e.dataset.part=e.firstChild.textContent.replace(/\s*\(.*\)|\.\s*$/g,'');
+  if(big){const w=document.createElement('div');w.className='pair wide';w.append(e);out.push(w);p=null;continue}
+  if(!p||(!v&&p.children[1].children.length)){p=document.createElement('div');p.className='pair';p.innerHTML='<div class="txt"></div><div class="vis"></div>';out.push(p)}
+  p.children[v?1:0].append(e)}
+ box.replaceChildren(...out)}
 function drawLesson(){
- $('steps').innerHTML=LESSONS.map((l,i)=>`<li><a href="#learn-${i+1}"${i===lsnI?' aria-current="step"':''}><span class="n">${i+1}</span><span class="t">${l.t}</span>${l.isNew?'<span class="new">new</span>':''}</a></li>`).join('');
+ drawSteps();
  const l=LESSONS[lsnI];
- $('lesson').innerHTML=`<div class="eyebrow">Lesson ${lsnI+1} of ${LESSONS.length}</div><h3>${l.t}</h3>${l.body()}
- <h4 class="k" style="font-size:15px;margin-top:22px">Check yourself</h4><div class="help" id="helpL">${helpHtml('hsL')}</div>${l.qs.map((_,i)=>`<div id="lq${i}"></div>`).join('')}
- <div class="lnav">${lsnI?`<a href="#learn-${lsnI}">← ${LESSONS[lsnI-1].t}</a>`:'<span></span>'}${lsnI<LESSONS.length-1?`<a class="pri" href="#learn-${lsnI+2}">Next: ${LESSONS[lsnI+1].t} →</a>`:'<a class="pri" href="#practice">Go to practice →</a>'}</div>`;
- l.qs.forEach((f,i)=>Q($(`lq${i}`),{n:`Question ${i+1} of ${l.qs.length}`,...f()}));syncHelp();
+ $('lesson').innerHTML=`<div class="eyebrow">Lesson ${lsnI+1} of ${LESSONS.length}</div><h3>${l.t}</h3><div id="text">${l.body()}</div>
+ <div class="check"><h4 data-part>Check yourself</h4><div class="help" id="helpL">${helpHtml('hsL')}</div></div>${l.qs.map((_,i)=>`<div id="lq${i}"></div>`).join('')}
+ <p class="fin" id="fin" role="status"></p><div class="lnav">${lsnI?`<a href="#learn-${lsnI}"><span><small>Previous lesson</small>${LESSONS[lsnI-1].t}</span></a>`:''}${lsnI<LESSONS.length-1?`<a class="pri" href="#learn-${lsnI+2}"><span><small>Next lesson</small>${LESSONS[lsnI+1].t}</span><span aria-hidden="true">→</span></a>`:'<a class="pri" href="#practice"><span><small>That was the last lesson</small>Go to practice</span><span aria-hidden="true">→</span></a>'}</div>`;
+ lay($('text'));
+ const n=lsnI+1;let left=l.qs.length;
+ l.qs.forEach((f,i)=>Q($(`lq${i}`),{n:`Question ${i+1} of ${l.qs.length}`,...f()},()=>{if(!--left&&!saved.done.includes(n))saved.done.push(n);saved.stop=n;if(!left)$('fin').textContent='✓ Lesson done';keep();drawSteps();tell()}));syncHelp();
+ tell();
+ /* on phones the lessons slide sideways: keep the open one in view */
+ const st=$('steps'),cur=st.querySelector('[aria-current]').parentNode;st.scrollLeft=cur.offsetLeft-(st.clientWidth-cur.offsetWidth)/2;
 }
 
 /* ===================== Practice ===================== */
@@ -801,11 +909,13 @@ drawTypes();
 const views=['learn','practice','circles','lab','tables'];
 let drilled=false;
 function route(){const h=location.hash.slice(1),m=h.match(/^learn-(\d+)$/),v=m?'learn':views.includes(h)?h:'learn';
- views.forEach(x=>{$(x).hidden=x!==v});document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='learn'){const n=m?Math.min(LESSONS.length,Math.max(1,+m[1]))-1:lsnI;if(n!==lsnI||!$('lesson').innerHTML){lsnI=n;drawLesson()}}
+ views.forEach(x=>{$('v-'+x).hidden=x!==v});document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='learn'){const n=m?Math.min(LESSONS.length,Math.max(1,+m[1]))-1:lsnI;if(m){saved.stop=n+1;keep()}if(n!==lsnI||!$('lesson').innerHTML){lsnI=n;drawLesson()}}
+ document.documentElement.classList.toggle('course',v==='learn');
  if(v==='practice'&&!drilled){drilled=true;nextDrill()}
  if(!['lab','circles'].includes(v))document.querySelectorAll('.back').forEach(b=>b.hidden=true);
  /* tell the studio page (the iframe's parent) which view is open */
+ if(parent===window)scrollTo(0,0);
  try{parent.postMessage({aruuzLab:'route',hash:location.hash||'#learn'},location.origin)}catch(e){}}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-circle]');if(a){ci=+a.dataset.circle;start=0;drawCircles();backTo()}});

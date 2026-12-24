@@ -1,0 +1,68 @@
+/* The hero's sky turned over: the page, gold along the horizon, lapis, then night.
+   --fall is the height of the lit band; text always stays below it. */
+.closing { --fall: clamp(210px, 34vh, 330px); position: relative; isolation: isolate; overflow: hidden; color: var(--brand-page); }
+.closing::before {
+  content: ""; position: absolute; inset: 0; z-index: -3;
+  background: linear-gradient(in oklab to bottom,
+    var(--brand-page) 0,
+    #e4e6f0 calc(var(--fall) * 0.14),
+    #c5c8e2 calc(var(--fall) * 0.3),
+    #93a5dc calc(var(--fall) * 0.52),
+    #5674c4 calc(var(--fall) * 0.76),
+    var(--brand-accent) var(--fall),
+    #14265a 78%,
+    var(--brand-night) 100%);
+}
+.cl-sky {
+  position: absolute; inset: 0 0 auto; height: calc(var(--fall) * 1.1); z-index: -2;
+  background: linear-gradient(in oklab to right, #a9a3c9 0%, #c9b3ae 28%, #dcc5a2 55%, #f0d9ae 80%, #e6cda4 100%);
+  -webkit-mask-image: linear-gradient(transparent 0, rgb(0 0 0 / 0.1) 8%, rgb(0 0 0 / 0.42) 20%, rgb(0 0 0 / 0.75) 34%, rgb(0 0 0 / 0.42) 54%, rgb(0 0 0 / 0.1) 78%, transparent 100%);
+  mask-image: linear-gradient(transparent 0, rgb(0 0 0 / 0.1) 8%, rgb(0 0 0 / 0.42) 20%, rgb(0 0 0 / 0.75) 34%, rgb(0 0 0 / 0.42) 54%, rgb(0 0 0 / 0.1) 78%, transparent 100%);
+}
+/* the cards' grain */
+.closing::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("../assets/panel-noise.svg") 0 0 / 256px; mix-blend-mode: overlay; -webkit-mask-image: linear-gradient(transparent, #000 var(--fall)); mask-image: linear-gradient(transparent, #000 var(--fall)); }
+
+.cl-in { max-width: 1680px; min-height: calc(var(--fall) + 26rem); margin: 0 auto; padding: calc(var(--fall) + 1rem) var(--gutter) clamp(3rem, 9vh, 6rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); align-items: center; }
+.closing :focus-visible, .site-footer :focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 4px; border-radius: 2px; }
+.closing ::selection, .site-footer ::selection { background: var(--brand-gold); color: var(--brand-night); }
+.cl-copy h2 { font-size: clamp(1.8rem, 2.8vw, 2.7rem); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+/* two lines are kept, so the buttons hold still while the shers change */
+.cl-copy p { margin: 1.1rem 0 0; min-height: 3.2em; max-width: 42ch; font-size: 1rem; line-height: 1.6; color: #dbe3fa; text-wrap: pretty; }
+.cl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.4rem; }
+.cl-actions button { font-family: var(--serif); font-size: 1.125rem; line-height: 1; padding: 0.95rem 1.5rem; border: 0; border-radius: 3px; background: var(--brand-gold); color: var(--brand-night); cursor: pointer; transition: background-color 0.18s ease; }
+.cl-actions button:hover { background: #e6d8c6; }
+.cl-actions button:active { background: #bda98f; }
+.cl-actions a { padding: 0.7rem 0; color: #fff; text-decoration: underline; text-decoration-color: rgb(209 191 168 / 0.7); text-underline-offset: 0.3em; }
+.cl-actions a:hover { color: var(--brand-gold); }
+
+.cl-verse { min-width: 0; }
+.cl-sher {
+  /* the arm of a kaf that opens a line leans out past it, so the drawing is a little wider than the column */
+  display: block; margin-right: -2%; color: #fff; animation: rm-write 0.7s var(--glide);
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+  mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+}
+.cl-sher svg { display: block; width: 100%; max-width: 900px; height: auto; margin-left: auto; }
+.cl-sher path { fill: currentColor; }
+.cl-sher:hover { color: var(--brand-gold); text-decoration: none; }
+
+/* the footer, in the header's own night, on every page */
+.site-footer { background: var(--brand-night); color: #b9c4e3; }
+.sf-in { max-width: 1680px; margin: 0 auto; padding: 2rem var(--gutter) 2.25rem; border-top: 1px solid var(--night-rule); display: grid; grid-template: "logo nav nav" "credit credit classic" / auto minmax(0, 1fr) auto; align-items: center; gap: 1.5rem 2rem; }
+.sf-logo img { display: block; width: 54px; height: 64px; }
+.site-footer nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(1.25rem, 2.6vw, 2.5rem); }
+.site-footer nav a { font-family: var(--serif); font-size: 1.125rem; line-height: 1; padding: 0.8rem 0; color: #c3cce6; }
+.site-footer a:hover { color: #fff; text-decoration: none; }
+.site-footer p { margin: 0; font-size: 0.93rem; line-height: 1.6; }
+.sf-classic { justify-self: end; font-size: 0.93rem; padding: 0.4rem 0; color: #c3cce6; text-decoration: underline; text-decoration-color: rgb(209 191 168 / 0.6); text-underline-offset: 0.3em; }
+.site-footer .sf-classic:hover { text-decoration: underline; }
+.sf-logo { grid-area: logo; justify-self: start; } .site-footer nav { grid-area: nav; } .site-footer p { grid-area: credit; } .sf-classic { grid-area: classic; }
+
+@media (max-width: 860px) {
+  .cl-in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cl-verse { order: -1; }
+  .sf-in { grid-template: "logo" "nav" "credit" "classic" / minmax(0, 1fr); gap: 1rem; }
+  .site-footer nav { justify-content: flex-start; gap: 0 1.75rem; }
+  .sf-classic { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .cl-sher { animation: none; } }

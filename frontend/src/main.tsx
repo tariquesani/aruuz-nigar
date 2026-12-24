@@ -1,14 +1,14 @@
-import { StrictMode, Suspense, lazy } from "react";
+import { StrictMode, Suspense, lazy, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import "./styles.css";
 import { Layout } from "./Layout";
-import { Loading } from "./components/ui";
 import Home from "./pages/Home";
 import Scan from "./pages/Scan";
 import Divan from "./pages/Divan";
 import Ghazal from "./pages/Ghazal";
 import Atlas from "./pages/Atlas";
+import "./pages/divan-page.css";
 import MeterPage from "./pages/Meter";
 
 // Flask serves the built app at /studio; the Vite dev server serves it at its base path.
@@ -18,6 +18,14 @@ const ROUTER_BASE = import.meta.env.DEV ? "/static/studio" : "/studio";
 const Analysis = lazy(() => import("./pages/Analysis"));
 const Learn = lazy(() => import("./pages/Learn"));
 import Poets from "./pages/Poets";
+
+const Band = ({ children }: { children: ReactNode }) => (
+  <section className="bk-top">
+    <div className="bk-in bk-wait">
+      <p>{children}</p>
+    </div>
+  </section>
+);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -36,7 +44,7 @@ createRoot(document.getElementById("root")!).render(
           <Route
             path="analysis"
             element={
-              <Suspense fallback={<Loading label="Loading the analysis tools" />}>
+              <Suspense fallback={<Band>Loading the analysis</Band>}>
                 <Analysis />
               </Suspense>
             }
@@ -44,12 +52,12 @@ createRoot(document.getElementById("root")!).render(
           <Route
             path="learn"
             element={
-              <Suspense fallback={<Loading label="Loading the lessons" />}>
+              <Suspense fallback={<Band>Loading the lessons</Band>}>
                 <Learn />
               </Suspense>
             }
           />
-          <Route path="*" element={<p>Page not found.</p>} />
+          <Route path="*" element={<Band>There is no page here. <Link to="/">Go to the home page</Link></Band>} />
         </Route>
       </Routes>
     </BrowserRouter>

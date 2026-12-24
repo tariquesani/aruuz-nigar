@@ -71,7 +71,7 @@ export function LineCard({
   const toggle = () => setLevel((l) => (l === 0 ? 1 : 0));
 
   return (
-    <div className={`line-card ${misfit ? "misfit" : ""}`}>
+    <div className={`line-card ${misfit ? "misfit" : ""} fits-${line.fit}`}>
       <div
         className="line-head"
         onClick={toggle}
@@ -96,7 +96,7 @@ export function LineCard({
       </div>
 
       {level > 0 && (
-        <div className="line-body fade-in">
+        <div className="line-body fade-in" data-level={level}>
           <div className="spread" style={{ marginBottom: "0.3rem" }}>
             <div>
               {line.meter_name ? (

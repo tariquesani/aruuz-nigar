@@ -1,0 +1,47 @@
+/* the sher over the poets, who stand side by side */
+.bk-top.po-top > .bk-in { min-height: clamp(520px, calc(100svh - 106px), 980px); }
+.po-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1rem 2rem; }
+.bk-verse.po-verse { --wide: 16.7; margin: 0; }
+.po-verse .bk-sher { --em: min(100cqw / var(--wide), max(8.4svh - 24px, 24px), 4.4rem); }
+.po-verse .bk-sher svg { width: calc(var(--em) * 16.62); }
+
+/* the whole picture shows at every size: the one with the floor stands taller, the rest keep their shape.
+   Its height is held from the start, so nothing above moves while it changes hands */
+.po-row-of { --gap: 10px; --rise: 1.6; list-style: none; margin: auto 0 0; padding: clamp(0.75rem, 2.5svh, 1.75rem) 0 0; display: flex; align-items: flex-end; gap: var(--gap); min-height: calc((min(100vw, 1680px) - 2 * var(--gutter) - 7 * var(--gap)) * var(--rise) / (7 + var(--rise)) * 1.25 + 5rem); }
+.po-row-of li { flex: 1 1 0; min-width: 0; transition: flex-grow 0.75s var(--glide); }
+.po-row-of li.on { flex-grow: var(--rise); }
+.po-row-of a { display: block; color: #c9d5f7; transition: color 0.25s ease; }
+.po-row-of a:hover { text-decoration: none; }
+.po-row-of img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 3px; }
+.po-row-of a > span { display: block; padding: 0.6rem 0 0; font: 400 1.25rem / 1.25 var(--serif); }
+.po-row-of small { display: block; font-size: 0.93rem; white-space: nowrap; }
+.po-row-of .on a { color: var(--brand-gold); }
+
+/* every poet in rows, with what the studio holds of them */
+.po-rows { border-bottom: 1px solid var(--brand-line); }
+.po-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 0 1.5rem; min-height: 5.25rem; border-top: 1px solid var(--brand-line); color: #3d4866; font-size: 0.93rem; line-height: 1.5; transition: color 0.18s ease; }
+.po-row:first-child { border-top: 0; }
+.po-row:hover { color: var(--brand-accent); text-decoration: none; }
+.po-name { font: 400 1.5rem / 1.25 var(--serif); letter-spacing: -0.012em; color: var(--brand-ink); }
+.po-row:hover .po-name { color: inherit; }
+.po-row small { display: inline-block; font: 400 0.93rem / 1.5 Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: 0; color: #5a6480; }
+.po-name small { margin-left: 0.5rem; }
+.po-row .urdu { font-size: 1.6rem; line-height: 2.1; color: var(--brand-accent); white-space: nowrap; }
+.bk-source + .bk-source { margin-top: 0.75rem; }
+
+@container (max-width: 860px) {
+  .po-row { grid-template-columns: minmax(0, 1fr) auto; padding: 0.7rem 0; }
+  .po-row .urdu { grid-column: 2; grid-row: 1; font-size: 1.35rem; }
+  .po-row > span:nth-child(2), .po-row > span:nth-child(3) { grid-column: 1 / -1; }
+  .po-name small { display: block; margin: 0; }
+}
+@media (max-width: 860px) {
+  .bk-top.po-top > .bk-in { min-height: 0; padding-bottom: 1.75rem; }
+  .po-head { grid-template-columns: minmax(0, 1fr); }
+  /* two rows of four; nobody grows, so the faces hold still under the thumb */
+  .po-row-of { min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem 8px; }
+  .po-row-of .on img { outline: 2px solid var(--brand-gold); outline-offset: 2px; }
+  .po-row-of a > span { font-size: 1.125rem; padding-top: 0.5rem; }
+  .po-row-of small { font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .po-row-of li { transition: none; } }

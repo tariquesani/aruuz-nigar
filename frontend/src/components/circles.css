@@ -1,0 +1,119 @@
+/* the same page as the sections above */
+.circles { background: var(--brand-page); color: var(--brand-ink); }
+.ci-in { max-width: 1680px; margin: 0 auto; padding: clamp(2rem, 7vh, 5rem) var(--gutter) clamp(3rem, 8vh, 5rem); }
+.circles h2 { font-size: clamp(1.8rem, 2.8vw, 2.7rem); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+.circles a { color: var(--brand-accent); text-decoration: underline; text-decoration-color: rgb(36 71 158 / 0.35); text-underline-offset: 0.3em; }
+.circles a:hover { text-decoration-color: currentColor; }
+.circles button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.circles :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; border-radius: 2px; }
+
+.ci-top { container-type: inline-size; }
+.ci-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.ci-head h2 { max-width: 17em; }
+.ci-head a { white-space: nowrap; }
+.ci-head p { margin: 0; line-height: 1.6; color: #4d5877; text-wrap: pretty; }
+
+/* the five circles */
+.ci-tabs { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 2rem; margin-top: clamp(1.25rem, 3.5vh, 2.5rem); border-bottom: 1px solid var(--brand-line); }
+.ci-tabs button { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.5rem 0 0.7rem; text-align: left; color: #4d5877; transition: color 0.25s ease; }
+.ci-tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--brand-accent); scale: 0 1; transform-origin: left; transition: scale 0.45s var(--glide); }
+.ci-tabs [aria-pressed="true"]::after { scale: 1 1; }
+.ci-tabs span { font: 400 1.35rem / 1.25 var(--serif); letter-spacing: -0.012em; }
+.circles small { display: block; font: 400 0.93rem / 1.5 Inter, "Segoe UI", system-ui, sans-serif; letter-spacing: 0; color: #5a6480; }
+.ci-tabs b { font: 400 1.35rem / 2 var(--urdu); }
+.ci-tabs button:hover, .ci-tabs [aria-pressed="true"] { color: var(--brand-accent); }
+
+/* the ring, and its bahrs in rows beside it */
+.ci-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6cqw, 6rem); align-items: center; margin-top: clamp(1.25rem, 3.5vh, 2.5rem); }
+.ci-wheel { position: relative; width: min(100%, 400px); aspect-ratio: 1; margin: 0 auto; }
+.ci-wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ci-wheel path { fill: none; stroke-width: 3; }
+.ci-ring path { stroke: #c3cdea; }
+.ci-ring { animation: ci-in 0.5s ease; }
+.ci-read path { stroke: var(--brand-accent); animation: ci-in 0.35s ease calc(var(--i) * 55ms + 150ms) backwards; }
+.ci-nuqta { transition: transform 0.75s var(--glide); }
+.ci-nuqta path { fill: var(--brand-gold); stroke: var(--brand-page); stroke-width: 2.4; paint-order: stroke; }
+@keyframes ci-in { from { opacity: 0; } }
+.ci-hub { position: absolute; inset: 12%; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; animation: ci-in 0.45s ease; }
+.ci-hub b { font: 400 clamp(3rem, 6cqw, 5rem) / 2 var(--urdu); }
+.ci-hub span { font: 400 1.5rem / 1.2 var(--serif); color: #4d5877; }
+
+/* six rows is the most any circle has; the space is kept so the page never jumps between circles */
+.ci-side { min-height: calc(6 * 4rem + 3.6rem); display: flex; flex-direction: column; justify-content: center; }
+.ci-rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--brand-line); }
+.ci-rows li { border-top: 1px solid var(--brand-line); }
+.ci-rows button { width: 100%; height: 4rem; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 5.5rem; align-items: center; gap: 1rem; text-align: left; color: #4d5877; transition: color 0.25s ease; }
+.ci-name { font: 400 1.35rem / 1.2 var(--serif); letter-spacing: -0.012em; }
+.ci-urdu { font: 400 1.6rem / 2 var(--urdu); text-align: right; }
+.ci-feet { display: flex; gap: clamp(0.9rem, 2cqw, 1.75rem); }
+.ci-feet > span { display: grid; justify-items: center; gap: 0.25rem; }
+.ci-feet b { font: 400 1.1rem / 1.9 var(--urdu); }
+.ci-marks { display: flex; gap: 4px; align-items: center; height: 5px; }
+.ci-marks i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.ci-marks .long { width: 14px; height: 2px; border-radius: 0; }
+.ci-rows button:hover, .ci-rows [aria-pressed="true"] { color: var(--brand-accent); }
+.ci-links { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.2rem 1.5rem; min-height: 2.6rem; margin: 1rem 0 0; font-size: 0.93rem; line-height: 1.6; color: #5a6480; }
+
+@container (max-width: 1040px) {
+  .ci-tabs b { display: none; }
+  .ci-tabs { column-gap: 1.25rem; }
+  .ci-body { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .ci-rows button { grid-template-columns: 7rem minmax(0, 1fr) 5.6rem; gap: 0.5rem; }
+}
+@container (max-width: 830px) {
+  .ci-head { grid-template-columns: minmax(0, 1fr); }
+  .ci-body { grid-template-columns: minmax(0, 1fr); }
+  .ci-wheel { width: min(82%, 360px); }
+  .ci-hub b { font-size: clamp(2.8rem, 14cqw, 4.2rem); }
+  .ci-side { min-height: 0; justify-content: flex-start; }
+}
+/* phones: the circles slide sideways, and each bahr's feet go under its name */
+@container (max-width: 600px) {
+  .ci-tabs { display: flex; gap: 1.75rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .ci-tabs button { flex: none; }
+  .ci-tabs button:focus-visible { outline-offset: -2px; }
+  .ci-tabs button::after { bottom: 0; }
+  .ci-rows button { height: auto; padding: 0.7rem 0 0.9rem; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; }
+  .ci-feet { grid-column: 1 / -1; grid-row: 2; justify-content: flex-end; }
+}
+
+/* the two charts, on the gradient card */
+.ci-shape { container-type: inline-size; margin-top: clamp(3.5rem, 11vh, 7rem); border-radius: 3px; color: var(--brand-page); background: url("../assets/panel-noise.svg") 0 0 / 256px, url("../assets/panel-gradient.svg") 0 0 / 100% 118% no-repeat, var(--brand-night); background-blend-mode: overlay, normal, normal; }
+.ci-shape-in { padding: clamp(1.25rem, 3.6cqw, 3.25rem); }
+.ci-shape :focus-visible { outline-color: var(--brand-gold); }
+.ci-shape a { color: #fff; text-decoration-color: rgb(209 191 168 / 0.7); }
+.ci-shape a:hover { color: var(--brand-gold); }
+.ci-shape-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 2rem; }
+.ci-shape-head a { white-space: nowrap; }
+.ci-shape-head p { margin: 0; color: #dbe3fa; }
+.ci-charts { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 5cqw, 5rem); margin-top: clamp(1.75rem, 3cqw, 2.75rem); }
+.ci-charts h3 { font: 400 1.2rem / 1.3 var(--serif); margin: 0 0 1rem; color: #dbe3fa; }
+.ci-bars { display: flex; gap: 4px; height: 230px; border-bottom: 1px solid rgb(242 243 248 / 0.35); margin-bottom: 1.9rem; }
+.ci-bars button { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; padding-top: 1.7rem; }
+.ci-bars .n { font-size: 0.93rem; line-height: 1.7; color: #dbe3fa; font-variant-numeric: tabular-nums; }
+.ci-bars .col { flex: none; width: min(100%, 46px); min-height: 2px; border-radius: 2px 2px 0 0; background: #8c9fdc; transition: background 0.25s ease; }
+.ci-bars .k { position: absolute; top: calc(100% + 0.35rem); font-size: 0.93rem; line-height: 1.4; color: #dbe3fa; white-space: nowrap; }
+.ci-bars button:hover .col, .ci-bars [aria-pressed="true"] .col { background: var(--brand-gold); }
+.ci-bars [aria-pressed="true"] :is(.n, .k) { color: #fff; }
+.ci-bars button:disabled { cursor: default; }
+.ci-example { display: flex; justify-content: space-between; align-items: center; gap: 2rem; margin-top: clamp(1.25rem, 3cqw, 2.25rem); }
+.ci-example p { margin: 0; line-height: 1.6; color: #fff; max-width: 30ch; }
+.ci-example p a { display: block; width: fit-content; }
+.ci-example .ci-sher {
+  /* room for the letters that lean past their line, which the mask would cut */
+  padding: 0 0.35em 0.35em 0; margin: 0 -0.35em -0.35em 0; flex: none;
+  color: #fff; text-decoration: none; font-family: var(--urdu); font-size: min(2.35cqw, 2.1rem); line-height: 2.25; animation: rm-write 0.55s var(--glide);
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+  mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+}
+.ci-sher span { display: block; white-space: nowrap; min-height: 2.25em; }
+
+@media (max-width: 900px) {
+  .ci-charts { grid-template-columns: minmax(0, 1fr); }
+  .ci-bars { height: 190px; gap: 2px; }
+  .ci-example { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .ci-example p { min-height: 4.8em; }
+  .ci-example .ci-sher { font-size: min(4.3cqw, 1.9rem); }
+}
+@media (max-width: 560px) { .ci-bars .n, .ci-bars .k { font-size: 0.85rem; } }
+@media (prefers-reduced-motion: reduce) { .circles *, .circles .ci-sher { animation: none !important; transition: none !important; } }
