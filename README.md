@@ -116,6 +116,7 @@ The app uses the same local ports as the Windows executable: Flask on **5000** a
   - Metadata: `build_word_metadata_json.py`, `build_word_vazn_json.py`
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
 - `docs/` — MkDocs site (`index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
+- `CONTRIBUTING.md` — setup, package boundary, tests, and pull-request notes
 - `docker-compose.yml`, `Dockerfile.main`, `Dockerfile.release` — Container deployment
 - `aruuznigar.spec` — PyInstaller spec for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
 - `.github/workflows/build-macos.yml` — Manual GitHub Action that builds the macOS app
@@ -147,6 +148,10 @@ Ported by Dr. Tarique Sani, 2026
 
 Aruuz Nigar is under active development, and bugs or incorrect scansion results are expected.
 If you encounter issues, please report them using [GitHub Issues](https://github.com/tariquesani/aruuz-nigar/issues).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, where changes go, the `aruuz/` package boundary, and how to run the engine tests.
 
 ## Documentation
 The core Python library (`aruuz/`) is extensively documented using module-level docstrings and inline explanations for all public classes and functions. These docstrings describe the intended behavior, inputs, outputs, and design rationale of the scansion engine, meter matching, tree traversal, scoring, rhyme (radeef/kafiya), kafiya dictionary lookup, and utility modules.
