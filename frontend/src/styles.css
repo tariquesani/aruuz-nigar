@@ -1,0 +1,233 @@
+@font-face {
+  font-family: "Nastaliq";
+  src: url("/static/fonts/noto-nastaliq-urdu-v23-arabic_latin_latin-ext-500.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nastaliq";
+  src: url("/static/fonts/noto-nastaliq-urdu-v23-arabic_latin_latin-ext-700.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f2e8;
+  --paper-2: #efe7d6;
+  --card: #fffdf8;
+  --ink: #2b2118;
+  --ink-2: #5c4f42;
+  --ink-3: #8f8273;
+  --line: #e2d7c3;
+  --accent: #8a3b12;
+  --accent-2: #b5651d;
+  --gold: #b88a2c;
+  --long: #3b2f25;
+  --short: #d9c7a6;
+  --flex: #b9a98d;
+  --ok: #2f7d4f;
+  --ok-bg: #e3f1e7;
+  --warn: #a8691a;
+  --warn-bg: #fbefd9;
+  --bad: #a33a2a;
+  --bad-bg: #f8e1dc;
+  --muted-bg: #efe9de;
+  /* sabab / watad: the same colours on every page */
+  --sk: #2f7d4f;
+  --ss: #3a9a8a;
+  --wm: #a8326e;
+  --wf: #c4661f;
+  --h: #8f8273;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 18px rgba(60, 40, 20, 0.06);
+  --shadow-lift: 0 2px 4px rgba(60, 40, 20, 0.08), 0 12px 28px rgba(60, 40, 20, 0.12);
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --urdu: "Nastaliq", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--brand-page);
+  color: var(--brand-ink);
+  font: 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.4em; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 0.8em; }
+code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em; }
+
+.urdu { font-family: var(--urdu); direction: rtl; unicode-bidi: isolate; line-height: 2.3; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--ink-3); }
+.small { font-size: 0.85rem; }
+.tiny { font-size: 0.75rem; }
+.row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.spread { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.stack > * + * { margin-top: 1rem; }
+
+/* ---------------------------------------------------------------- shell */
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; }
+
+/* ---------------------------------------------------------------- cards */
+
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: var(--ink-3); font-weight: 600; }
+
+/* ---------------------------------------------------------------- chips */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.6rem; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; background: var(--muted-bg); color: var(--ink-2); white-space: nowrap;
+  border: 1px solid transparent;
+}
+.chip.ok { background: var(--ok-bg); color: var(--ok); }
+.chip.warn { background: var(--warn-bg); color: var(--warn); }
+.chip.bad { background: var(--bad-bg); color: var(--bad); }
+.chip.ink { background: var(--ink); color: var(--paper); }
+.chip.outline { background: transparent; border-color: var(--line); }
+.chip .urdu { line-height: 1.2; font-weight: 500; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* ---------------------------------------------------------------- buttons, inputs */
+.btn {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px;
+  padding: 0.45rem 0.9rem; cursor: pointer; font-weight: 500; transition: background 0.12s;
+}
+.btn:hover { background: var(--paper-2); }
+
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+.seg button { border: 0; background: transparent; padding: 0.35rem 0.8rem; cursor: pointer; color: var(--ink-2); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--ink); color: var(--paper); }
+input[type="search"], input[type="text"], select, textarea {
+  font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 0.45rem 0.7rem; background: var(--card); color: var(--ink);
+}
+input:focus, select:focus, textarea:focus, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+/* ---------------------------------------------------------------- feedback */
+
+.note { border-left: 3px solid var(--gold); background: #fbf5e8; padding: 0.6rem 0.9rem; border-radius: 0 10px 10px 0; color: var(--ink-2); font-size: 0.9rem; }
+
+.fade-in { animation: fade 0.25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- rhythm bar */
+.rhythm { display: inline-flex; flex-direction: row-reverse; align-items: flex-end; gap: 3px; direction: ltr; }
+.rhythm .foot { display: inline-flex; flex-direction: row-reverse; gap: 2px; padding: 0 3px; }
+.rhythm .foot + .foot { border-right: 1px dashed var(--line); }
+.rhythm .caesura { width: 2px; align-self: stretch; background: var(--accent); margin: 0 4px; border-radius: 2px; }
+.rhythm i { display: block; border-radius: 3px; height: 14px; }
+.rhythm i.L { width: 22px; background: var(--long); }
+.rhythm i.S { width: 9px; background: var(--short); height: 9px; }
+.rhythm i.X { width: 16px; height: 12px; background: repeating-linear-gradient(135deg, var(--flex) 0 3px, transparent 3px 6px); border: 1px solid var(--flex); }
+.rhythm.small i.L { width: 14px; height: 10px; }
+.rhythm.small i.S { width: 6px; height: 6px; }
+.rhythm.small i.X { width: 10px; height: 8px; }
+.rhythm i.bad { outline: 2px solid var(--bad); outline-offset: 1px; }
+
+/* ---------------------------------------------------------------- units (sabab / watad) */
+.unit { display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: #fff; font-size: 0.72rem; font-weight: 600; padding: 0.05rem 0.4rem; white-space: nowrap; }
+.unit.Sk, .unit.sabab_khafif { background: var(--sk); }
+.unit.Ss, .unit.sabab_thaqil { background: var(--ss); }
+.unit.Wm, .unit.watad_majmu { background: var(--wm); }
+.unit.Wf, .unit.watad_mafruq { background: var(--wf); }
+.unit.H, .unit.harf { background: var(--h); }
+/* first unit on the right, as the foot is read, in any surrounding direction */
+.units { display: inline-flex; flex-direction: row; direction: rtl; gap: 3px; }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--ink-2); }
+.legend > span { display: inline-flex; align-items: center; gap: 0.35rem; }
+
+/* ---------------------------------------------------------------- taqti grid */
+.taqti { display: flex; flex-direction: row; direction: rtl; gap: 0.5rem; overflow-x: auto; padding: 0.4rem 0.1rem 0.6rem; }
+.t-foot { border: 1px solid var(--line); border-radius: 12px; background: #fffaf0; padding: 0.35rem 0.45rem 0.45rem; flex: none; }
+.t-foot.caesura { margin-left: 0.9rem; box-shadow: -6px 0 0 -4px var(--accent); }
+
+.t-foot-name { text-align: center; font-family: var(--urdu); font-size: 1.05rem; line-height: 1.9; color: var(--accent); }
+.t-foot-name .mono { display: block; font-size: 0.7rem; color: var(--ink-3); direction: ltr; line-height: 1.2; }
+.t-grid { display: grid; gap: 3px; direction: rtl; }
+.t-syl { text-align: center; border-radius: 8px; padding: 0 0.3rem; min-width: 30px; font-family: var(--urdu); font-size: 1.25rem; line-height: 2.2; }
+.t-syl.L { background: #ece2cf; }
+.t-syl.S { background: #f7f0e2; }
+.t-syl.extra { border: 1px dashed var(--ink-3); }
+.t-weight { text-align: center; font-size: 0.85rem; color: var(--ink-2); line-height: 1.2; }
+.t-part { border-radius: 5px; font-size: 0.62rem; color: #fff; text-align: center; padding: 1px 2px; line-height: 1.5; font-weight: 600; }
+.t-harakat { text-align: center; font-size: 0.7rem; color: var(--ink-3); letter-spacing: 0.1em; direction: rtl; line-height: 1.4; }
+.p-silent { color: #b5a993; text-decoration: line-through; text-decoration-thickness: 1px; }
+.p-dropped { color: #b5a993; }
+.p-ghunna { color: #2c6a3d; font-weight: 700; text-decoration: underline dotted; text-underline-offset: 4px; }
+.p-wasl, .p-ataf { color: #1d5fa8; font-weight: 700; }
+
+/* ---------------------------------------------------------------- line cards */
+.line-card { border: 1px solid var(--line); background: var(--card); border-radius: 12px; transition: box-shadow 0.15s; }
+.line-card:hover { box-shadow: var(--shadow); }
+.line-head { display: grid; grid-template-columns: auto 1fr auto; gap: 0.9rem; align-items: center; padding: 0.4rem 0.9rem; cursor: pointer; }
+.line-head .urdu { font-size: 1.35rem; text-align: right; }
+.line-head .idx { color: var(--ink-3); font-size: 0.75rem; width: 1.4rem; text-align: center; }
+.line-body { border-top: 1px dashed var(--line); padding: 0.6rem 0.9rem 0.9rem; }
+.line-card.misfit { border-color: #e8c3b7; }
+.fitbar { width: 4px; align-self: stretch; border-radius: 4px; }
+.fit-exact { background: var(--ok); }
+.fit-variant { background: #7bb38f; }
+.fit-other { background: var(--warn); }
+.fit-none { background: var(--bad); }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; font-size: 0.85rem; }
+.kv dt { color: var(--ink-3); }
+.kv dd { margin: 0; }
+.blame { margin-top: 0.6rem; }
+.blame .suspect { display: inline-flex; gap: 0.4rem; align-items: center; background: var(--bad-bg); border-radius: 8px; padding: 0.1rem 0.6rem; margin: 0.15rem; }
+.blame .suspect .urdu { line-height: 1.8; font-size: 1.1rem; }
+
+.word-codes { display: flex; flex-wrap: wrap; gap: 0.4rem; direction: rtl; }
+.word-codes span { background: var(--muted-bg); border-radius: 8px; padding: 0 0.5rem; display: inline-flex; gap: 0.4rem; align-items: center; }
+.word-codes .urdu { line-height: 1.9; font-size: 1.05rem; }
+
+/* ---------------------------------------------------------------- ghazal */
+mark.qafiya { background: #f6dfb3; color: inherit; border-radius: 4px; padding: 0 2px; }
+mark.radeef { background: #dbe7f3; color: inherit; border-radius: 4px; padding: 0 2px; }
+
+/* ---------------------------------------------------------------- bars */
+
+/* ---------------------------------------------------------------- atlas */
+
+/* ---------------------------------------------------------------- analysis */
+
+@media (max-width: 640px) {
+  .line-head { grid-template-columns: auto 1fr; }
+  .line-head > :last-child { grid-column: 1 / -1; justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- home */
+
+/* ---------- rule notes */
+.word-codes > span { flex-wrap: wrap; }
+.word-codes .rule-tag { background: #fff6e3 !important; border: 1px solid #e6cf9f; color: #7a5520; font-size: 0.7rem; padding: 0 0.35rem !important; direction: ltr; cursor: help; }
+.word-codes .rule-ghunna, .word-codes .rule-izafat-hamza, .word-codes .rule-izafat { background: #eef5ef !important; border-color: #a9cdb1; color: #2c6a3d; }
+.word-codes .rule-heuristic { background: var(--bad-bg) !important; border-color: #e3b3a8; color: #8a3a2a; }
+.rules-used { margin-top: 0.6rem; border-left: 3px solid var(--gold); padding: 0.2rem 0 0.2rem 0.8rem; }
+.rules-used dl { margin: 0.2rem 0 0; display: grid; gap: 0.35rem; }
+.rules-used dt { font-weight: 600; font-size: 0.85rem; }
+.rules-used dd { margin: 0; color: var(--ink-2); }
+.blame .suspects { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+.blame .suspect-card { background: rgba(255,255,255,0.55); border-radius: 8px; padding: 0.35rem 0.5rem; }
+.blame .hints { margin: 0.35rem 0 0; padding-left: 1.2rem; font-size: 0.85rem; }
+.blame .hints li { margin: 0.15rem 0; }
+
+/* ---------- learn */
+
+.rules-used .rule-taskeen, .rules-used .rule-takhniq { background: #f6e1ec; border-color: #d9a5c0; color: #a8326e; }
+
+/* ---------- poets */
+
+.fit-guess { background: #d7b46a; }
+.guess.note { border-left: 4px solid #d7b46a; background: #fbf4e4; margin-top: 0.6rem; }

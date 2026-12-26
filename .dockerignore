@@ -1,0 +1,11 @@
+.git
+.claude
+**/__pycache__
+**/*.pyc
+frontend/node_modules
+aruuz/data/ghalib/cache
+logs
+site
+build
+dist
+*.mcpb

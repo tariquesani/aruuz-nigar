@@ -1,0 +1,152 @@
+/* how much of a figure has been written, 0 to 1; registered so it can also be animated */
+@property --in { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+.rooms { background: var(--brand-page); color: var(--brand-ink); padding-bottom: 4rem; }
+/* pinned under the header for as long as the track is tall: one screen, plus five changes */
+.rm-track { height: calc(100svh - 106px + 5.5 * 62svh); }
+.rooms a:hover { text-decoration: none; }
+.rooms :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; border-radius: 2px; }
+.rm-in { position: sticky; top: 106px; height: calc(100svh - 106px); max-width: 1680px; margin: 0 auto; padding: clamp(1.25rem, 4.4vh, 4rem) var(--gutter) clamp(1.25rem, 4.4vh, 4rem); display: flex; flex-direction: column; }
+.rm-in h2 { font-size: clamp(1.8rem, 2.8vw, 2.7rem); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; margin: 0 0 clamp(1rem, 3vh, 2.25rem); text-wrap: balance; }
+.rm-body { flex: 1; min-height: 0; max-height: 760px; display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(2rem, 5vw, 6rem); }
+
+/* the six pages: a ruled index, with the nuqta resting beside the one being read */
+.rm-list { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-auto-rows: 1fr; }
+.rm-list li:not(.rm-mark) { border-top: 1px solid var(--brand-line); }
+.rm-list li:nth-last-child(2) { border-bottom: 1px solid var(--brand-line); }
+.rm-list a { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0.25rem 0; color: inherit; }
+.rm-name { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; letter-spacing: -0.012em; color: #4d5877; transition: color 0.25s ease, transform 0.5s var(--glide); }
+.rm-about { font-size: 0.93rem; line-height: 1.5; color: #5a6480; margin-top: 0.2rem; max-width: 46ch; text-wrap: pretty; transition: transform 0.5s var(--glide); }
+.rm-mark { position: absolute; inset: 0 auto auto 0; height: calc(100% / 6); display: flex; align-items: center; color: var(--brand-accent); will-change: transform; pointer-events: none; }
+.rm-mark svg { width: 9px; height: 9px; }
+
+/* the panel the line is read on: an SVG gradient under a 32% grain, both painted once */
+.rm-panel { background: url("../assets/panel-noise.svg") 0 0 / 256px, url("../assets/panel-gradient.svg") 0 0 / 100% 100% no-repeat, var(--brand-night); background-blend-mode: overlay, normal, normal; color: var(--brand-page); border-radius: 3px; min-width: 0; }
+.rm-panel p { margin: 0; color: #dbe3fa; font-size: 1rem; line-height: 1.55; max-width: 62ch; min-height: 3.1em; text-wrap: balance; }
+.rm-stage { display: flex; flex-direction: column; min-height: 0; padding: clamp(1.25rem, 2.6vw, 3rem); }
+.rm-own { display: none; }
+.rm-line { display: block; flex: none; width: 100%; height: auto; overflow: visible; }
+.rm-line path { fill: #7387c6; transition: fill 0.4s ease; }
+.rm-line .lit { fill: #fff; }
+.rm-slides { flex: 1; min-height: 0; position: relative; }
+.rm-slide:not(:first-child) { visibility: hidden; }
+.rm-slide { --stay: 1; position: absolute; inset: 0; display: flex; flex-direction: column; opacity: var(--stay); will-change: opacity; }
+.rm-slide p { opacity: var(--in); }
+.rm-figure { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); align-items: center; padding: 1rem 0; }
+.rm-figure > * { min-width: 0; }
+/* written from the right, as the line is read, behind a soft edge */
+.rm-slide .rm-figure, .rm-own .rm-figure {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+  mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+}
+
+.rm-marks { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 7px; }
+.rm-marks i, .rm-beats i { display: block; flex: none; }
+.rm-marks .L { width: 18px; border-top: 1.5px solid; }
+.rm-marks .S { width: 9px; height: 5px; border: solid; border-width: 0 1.5px 1.5px; border-radius: 0 0 5px 5px; }
+
+.rm-feet { position: relative; align-self: stretch; height: 100%; }
+.rm-beats i { position: absolute; top: 2px; transform: translateX(-50%); color: #c9d4f5; }
+.rm-beats .L { width: 15px; border-top: 1.5px solid; }
+.rm-beats .S { width: 8px; height: 4px; top: 0; border: solid; border-width: 0 1.5px 1.5px; border-radius: 0 0 5px 5px; }
+.rm-foot { position: absolute; top: 26px; margin: 0 5px; padding-top: 0.6rem; border: solid var(--brand-gold); border-width: 0 1px 1px; height: 12px; font-family: var(--urdu); text-align: center; white-space: nowrap; }
+.rm-foot b { display: block; font-weight: 400; font-size: clamp(1.3rem, 2.45vw, 2.7rem); line-height: 2.2; color: var(--brand-gold); margin-top: 1.4rem; }
+.rm-foot span { display: block; font-size: clamp(1.05rem, 1.85vw, 2rem); line-height: 2.4; color: #c9d4f5; }
+
+.rm-wait { min-height: 180px; }
+.rm-field { display: block; width: 100%; height: 100%; max-height: 380px; }
+.rm-field path { fill: rgb(157 180 240 / 0.38); }
+.rm-field .same { fill: var(--brand-gold); }
+.rm-field .first { fill: #fff; }
+
+.rm-shers { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); height: 100%; max-height: 400px; gap: 0.5rem; }
+.rm-shers figure { margin: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 9.25rem minmax(0, 1fr); align-items: center; gap: 1.5rem; }
+.rm-shers blockquote { grid-column: 2; grid-row: 1; margin: 0; height: 100%; }
+.rm-shers svg { display: block; width: 100%; height: 100%; overflow: visible; fill: #fff; }
+.rm-shers figcaption { grid-column: 1; grid-row: 1; font-family: var(--serif); font-size: 1.05rem; color: var(--brand-gold); }
+
+.rm-forms { display: grid; height: 100%; max-height: 380px; align-content: space-between; justify-items: end; color: #9fb0e6; }
+.rm-forms div { line-height: 0; height: 6px; }
+.rm-forms .rm-marks { gap: clamp(4px, 0.7vw, 11px); }
+.rm-forms .L { width: clamp(9px, 1.7vw, 28px); }
+.rm-forms .same { color: var(--brand-gold); }
+.rm-forms .same .L { border-top-width: 3px; }
+.rm-forms .same .S { border-width: 0 2.5px 2.5px; }
+
+.rm-ring { display: block; width: 100%; height: 100%; max-height: 380px; overflow: visible; }
+.rm-ring .turn { transform: rotate(calc((1 - var(--in)) * -103deg)); }
+.rm-ring .turn path { fill: none; stroke: #8fa1d6; stroke-width: 2.5; }
+.rm-ring .turn .S { stroke: #fff; stroke-width: 6; }
+.rm-ring g:not(.turn) path { fill: #c9d4f5; }
+.rm-ring text { fill: #c9d4f5; font: 15px var(--sans); }
+.rm-ring .ur { font: 25px var(--urdu); }
+.rm-ring g.same:not(.turn) path, .rm-ring .same text { fill: var(--brand-gold); }
+
+.rm-letters { display: flex; gap: clamp(0.6rem, 1.6vw, 1.75rem); }
+.rm-letters > div { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; color: var(--brand-gold); }
+.rm-letters .pair { display: flex; width: 100%; justify-content: space-around; border-bottom: 1px solid #4a5f9f; padding-bottom: 0.9rem; }
+.rm-letters .pair > span { display: flex; flex-direction: column; align-items: center; }
+.rm-letters b { font: 400 clamp(1.6rem, 2.6vw, 2.5rem) / 2.4 var(--urdu); color: #fff; }
+.rm-letters small { font: 0.8rem var(--sans); color: #c9d4f5; }
+
+.rm-name, .rm-about { will-change: transform; }
+@media (min-width: 901px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .rm-list .on .rm-name { color: var(--brand-accent); transform: translateX(1.5rem); }
+  .rm-list .on .rm-about { transform: translateX(1.5rem); }
+  .rm-list a:hover .rm-name { color: var(--brand-accent); }
+}
+/* laptop windows with little height left: the index closes up so the whole section still fits */
+@media (min-width: 901px) and (max-height: 799px) {
+  .rm-in h2 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); }
+  .rm-name { font-size: 1.35rem; }
+  .rm-about { font-size: 0.86rem; line-height: 1.4; margin-top: 0.1rem; }
+  .rm-list a { padding: 0.1rem 0; }
+  .rm-figure { padding: 0.6rem 0; }
+  .rm-panel p { font-size: 0.93rem; }
+}
+/* small or short screens, and reduced motion: nothing pinned, each page carries its own panel */
+@media (max-width: 900px), (max-height: 679px), (prefers-reduced-motion: reduce) {
+  .rooms { padding-bottom: 6rem; }
+  .rm-track { height: auto; }
+  .rm-in { position: static; height: auto; display: block; padding-block: clamp(2.75rem, 6vh, 5rem) 0; }
+  .rm-body { display: block; max-height: none; }
+  .rm-stage, .rm-mark { display: none; }
+  .rm-list { grid-auto-rows: auto; }
+  .rm-list li:not(.rm-mark) { padding: 1.5rem 0 2rem; }
+  .rm-list a { height: auto; padding: 0 0 1.1rem; }
+  .rm-name { color: var(--brand-accent); }
+  .rm-own { display: block; padding: 1.5rem 1.25rem; }
+  .rm-figure { display: block; padding: 0.5rem 0 1.25rem; }
+  .rm-panel p { min-height: 0; font-size: 0.95rem; }
+  .rm-feet { height: 165px; }
+  .rm-forms { height: auto; gap: 11px; }
+  .rm-field, .rm-ring { height: auto; }
+  .rm-shers { height: auto; max-height: none; grid-template-rows: none; gap: 1.5rem; }
+  .rm-shers figure { grid-template: none / minmax(0, 1fr); gap: 0.25rem; }
+  .rm-shers blockquote, .rm-shers svg { height: auto; }
+  .rm-shers blockquote, .rm-shers figcaption { grid-column: 1; grid-row: auto; }
+  .rm-shers figcaption { text-align: right; }
+}
+/* the same writing-in, tied to each panel's own way up the screen */
+@media ((max-width: 900px) or (max-height: 679px)) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rm-own .rm-figure { animation: rm-write linear both; animation-timeline: view(); animation-range: entry 45% cover 48%; }
+  }
+}
+@keyframes rm-write { from { --in: 0; } to { --in: 1; } }
+@media (min-width: 700px) and (max-width: 900px), (min-width: 700px) and (max-height: 679px), (min-width: 700px) and (prefers-reduced-motion: reduce) {
+  .rm-list li:not(.rm-mark) { display: grid; grid-template-columns: 1fr 1.7fr; gap: 2rem; }
+}
+@media (max-width: 560px) {
+  .rm-foot b { font-size: 0.95rem; }
+  .rm-foot span { font-size: 0.78rem; }
+  .rm-beats .L { width: 9px; }
+  .rm-beats .S { width: 6px; }
+  .rm-letters small { font-size: 0.68rem; }
+  .rm-letters { gap: 0.5rem; }
+}
+/* on the narrowest phones the word breaks into two rows of letters */
+@media (max-width: 374px) {
+  .rm-list { grid-template-columns: minmax(0, 1fr); }
+  .rm-letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+}

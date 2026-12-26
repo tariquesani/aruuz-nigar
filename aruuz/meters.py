@@ -166,7 +166,8 @@ _METERS_DATA = [
     Meter(pattern="=-==/--==/--==", name="رمل مسدس مخبون", roman="Ramal Musaddas Makhbūn"),
     Meter(pattern="-===/-===", name="ہزج مربع سالم", roman="Hazaj Murabbaʿ Sālim"),
     Meter(pattern="=-==/=-==", name="رمل مربع سالم", roman="Ramal Murabbaʿ Sālim"),
-    Meter(pattern="=-==/=-=", name="ہزج مربع محذوف", roman="Hazaj Murabbaʿ Maḥdhūf"),
+    # فاعلاتن فاعلن: Ramal (was mislabelled ہزج; Hazaj محذوف is -===/-== above)
+    Meter(pattern="=-==/=-=", name="رمل مربع محذوف", roman="Ramal Murabbaʿ Maḥdhūf"),
     Meter(pattern="-==/-==", name="متقارب مربع سالم", roman="Mutaqārib Murabbaʿ Sālim"),
     Meter(pattern="--=-=/--=-=", name="کامل مربع سالم", roman="Kāmil Murabbaʿ Sālim"),
     Meter(pattern="-==/-===", name="طویل مربع سالم", roman="Ṭawīl Murabbaʿ Sālim"),
@@ -181,6 +182,14 @@ METERS = [m.pattern for m in _METERS_DATA]
 METER_NAMES = [m.name for m in _METERS_DATA]
 METER_ROMAN = [m.roman for m in _METERS_DATA]
 NUM_METERS = len(_METERS_DATA)
+
+# Indices that repeat an earlier meter exactly (same pattern and name).
+# They stay in the table so meter ids do not shift, but matching skips them:
+# otherwise every such line is counted twice in dominance.
+DUPLICATE_METER_INDICES = frozenset(
+    i for i, m in enumerate(_METERS_DATA)
+    if any(o.pattern == m.pattern and o.name == m.name for o in _METERS_DATA[:i])
+)
 
 # Optional: alias for clarity (METERS already contains patterns)
 METER_PATTERNS = METERS

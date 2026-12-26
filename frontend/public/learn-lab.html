@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aruuz Lab</title>
+<!-- Embedded by the studio's Learn page (frontend/src/pages/Learn.tsx).
+     Lessons, practice, circles, rukn lab and tables; adapted from the
+     "Aruuz Lab" artifact to the studio's colours and local Nastaliq font.
+     Framed, the studio's page shows the sections; opened on its own, the header here does. -->
+<style>
+@font-face{font-family:"Nastaliq";src:url("/static/fonts/noto-nastaliq-urdu-v23-arabic_latin_latin-ext-500.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Nastaliq";src:url("/static/fonts/noto-nastaliq-urdu-v23-arabic_latin_latin-ext-700.woff2") format("woff2");font-weight:600 700;font-display:swap}
+/* the studio's colours: a peg (watad) is blue, a cord (sabab) grey; red is only for what was removed or is wrong */
+:root{color-scheme:light;
+--bg:#fff;--page:#f2f3f6;--ink:#141b2e;--mut:#4d5877;--line:#d8dce5;--edge:#b9c1d3;--card:#e6e9f1;
+--wat:#24479e;--sab:#5a6480;--cord:#aeb7cd;--ok:#1f6a4a;--okbg:#e2eee9;--cor:#9a2f22;--corbg:#f5e4e1;--gold:#d1bfa8;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--ur:"Nastaliq","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+--gutter:clamp(1rem,4vw,3.5rem);--glide:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+/* framed, the studio's page has the sections and the scrolling */
+.framed{overflow:hidden;--gutter:12px}.framed header,.framed .lsn>nav,.framed.course .notation{display:none}.framed .lsn{display:block}
+body{margin:0;display:flow-root;background:var(--page);color:var(--ink);font:16px/1.65 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.ur,[lang=ur]{font-family:var(--ur);font-weight:400;line-height:2.2}
+h2,h3,h4{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(1.6rem,2.2vw,2.1rem)}h3{font-size:1.35rem}
+h2 .ur{font-size:.85em;line-height:1.6;margin-left:.35em;color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--wat);text-decoration:underline;text-decoration-color:rgb(36 71 158/.35);text-underline-offset:.3em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--wat);outline-offset:3px;border-radius:2px}
+::selection{background:var(--wat);color:#fff}
+.wrap{max-width:1680px;margin:0 auto;padding-inline:var(--gutter)}
+code{overflow-wrap:anywhere}
+.eyebrow,.lsn-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* sections, for the file opened on its own */
+header{background:#0f1a38}
+header nav{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+header nav a{padding:1rem 0;color:#c9d5f7;font:400 1.15rem/1.2 var(--serif);text-decoration:none}
+header nav a[aria-current=page]{color:var(--gold)}
+
+/* the key to the signs: a quiet word at the right, on the heading's line */
+.notation{position:relative;z-index:1}
+.notation summary{display:flex;align-items:center;width:fit-content;min-height:44px;margin:1rem 0 -3.75rem auto;color:var(--wat);cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:rgb(36 71 158/.35);text-underline-offset:.3em}
+.notation summary::-webkit-details-marker{display:none}
+.notation details[open] summary{margin-bottom:0}
+.notation details:not([open])>div,details.tq:not([open])>div{display:none}
+.notation ul{margin:0;padding:1rem 0 1.5rem;list-style:none;display:grid;gap:.35rem 3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));border-block:1px solid var(--line);color:var(--mut)}
+.notation b{color:var(--ink)}
+.key{display:flex;gap:.25rem 1.25rem;flex-wrap:wrap}
+.sw{display:inline-block;width:26px;height:4px;vertical-align:.25em;margin-right:.3em}
+.sw.w{background:var(--wat)}.sw.s{background:var(--cord)}.sw.c{height:0;border-top:2px dashed var(--cor)}
+
+main section{padding:clamp(1.75rem,4vw,2.75rem) 0 clamp(3rem,7vw,5.5rem)}
+main section[hidden]{display:none}
+.lede{color:var(--mut);max-width:68ch;margin:.6rem 0 0;text-wrap:pretty}
+.pills{position:relative;display:flex;flex-wrap:wrap;gap:0 clamp(1.25rem,2.4vw,2.25rem);margin:1.25rem 0 0;border-bottom:1px solid var(--line)}
+.pills button{position:relative;min-height:48px;padding:.6rem 0 .7rem;border:0;background:none;color:var(--mut);font:400 1.25rem/1.25 var(--serif);text-align:left;transition:color .2s ease}
+.pills button::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--wat);scale:0 1;transform-origin:left;transition:scale .45s var(--glide)}
+.pills button[aria-pressed=true]::after{scale:1 1}
+.pills button:hover,.pills button[aria-pressed=true]{color:var(--wat)}
+.pills button small{display:block;font:400 .93rem/1.5 "Inter","Segoe UI",system-ui,sans-serif;color:var(--sab)}
+.pills .ur{font-size:1.45rem;line-height:2.1}
+.btn{min-height:44px;padding:.55rem 1.15rem;border-radius:3px;border:1px solid var(--edge);background:var(--bg);transition:background-color .18s ease,border-color .18s ease}
+.btn:hover:not(:disabled){border-color:var(--wat)}
+.btn.pri{border-color:var(--wat);background:var(--wat);color:#fff;font:400 1.0625rem/1.2 var(--serif)}
+.btn.pri:hover{background:#1b3880}
+.btn:disabled{color:var(--sab);background:none;border-color:var(--line);cursor:default}
+.k{margin:1.75rem 0 0;font:400 1.35rem/1.3 var(--serif);letter-spacing:-.012em}
+.note{color:var(--mut);margin:.5rem 0 0}
+.back[hidden]{display:none}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:-.75rem}
+
+/* a long syllable is a long bar, a short one a short bar */
+.bars{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;vertical-align:middle;direction:ltr}
+.bars i{flex:none;height:4px;font-size:0;background:currentColor}
+.bars i.L{width:24px}.bars i.S{width:11px}
+.bars i.X{width:11px;height:0;background:none;border-top:4px dotted var(--cor)}
+.bars i.B{width:10px;background:none}
+span.p{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .5em;max-width:100%;vertical-align:middle}.p .t{color:var(--mut)}
+a.bahr{color:inherit}a.bahr:hover{color:var(--wat)}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:1rem}
+.links a{display:inline-flex;align-items:center;min-height:36px}
+
+/* ---- lessons ---- */
+.lsn{display:grid;grid-template-columns:minmax(13rem,17rem) minmax(0,1fr);gap:clamp(2.5rem,7vw,7.5rem);align-items:start}
+.steps{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.steps a{display:grid;grid-template-columns:1.75rem 1fr;align-items:baseline;padding:.72rem 0;border-top:1px solid var(--line);color:var(--ink);font:400 1.0625rem/1.35 var(--serif);text-decoration:none;transition:color .18s ease}
+.steps li:first-child a{border-top:0;padding-top:.35rem}
+.steps .n{color:var(--sab);font-variant-numeric:tabular-nums}
+.steps a:hover,.steps a[aria-current=step],.steps a[aria-current=step] .n{color:var(--wat)}
+.steps a[aria-current=step] .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
+.steps .new{display:none}
+.lsn>nav{position:sticky;top:0;padding-top:.5rem}
+.tick{color:var(--wat)}.steps a[aria-current=step] .tick{text-decoration:none}
+/* one grid of two columns: the text, and beside it what it talks about */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(2rem,5vw,4.5rem);align-items:start;padding:clamp(1.25rem,2.6vw,2.1rem) 0;border-top:1px solid var(--line)}
+.pair.wide{grid-template-columns:minmax(0,1fr);border-top:0}
+.vis{container-type:inline-size;padding-top:.3rem}
+.pair .vis>:first-child{margin-top:0}.pair .vis>:last-child,.pair .txt>:last-child{margin-bottom:0}
+.vis .fig{padding:0;border:0}
+.vis .tile{width:clamp(36px,12.6cqw,84px)}
+.vis .tile .ch{font-size:clamp(1.6rem,8.4cqw,2.9rem)}
+.vis .sylrow{gap:1.5rem 7cqw}
+.vis .morph{grid-template-columns:minmax(0,1fr);justify-items:start;gap:.75rem}.vis .morph .side,.vis .morph .nm{justify-items:start;text-align:left}.vis .morph .sylrow{justify-content:flex-start}.vis .morph>.arrow{rotate:90deg;justify-self:start}
+.wide .mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lbody h3{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:1.5rem}
+.lbody p,.lbody ul{max-width:68ch;margin:0 0 1.1rem;font-size:1.0625rem;line-height:1.75;text-wrap:pretty}
+.lbody ul{padding:0;list-style:none}
+.lbody li{padding:.55rem 0;border-top:1px solid var(--line)}.lbody li:first-child{border-top:0;padding-top:0}
+.lbody p .ur,.lbody li .ur{font-size:1.2em;line-height:1.7}
+.fig{margin:2rem 0 2.25rem;padding:1.75rem 0;border-block:1px solid var(--line)}
+.fig svg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto}
+.fig svg text{font-family:"Inter","Segoe UI",system-ui,sans-serif}
+.fig figcaption{margin-top:1rem;color:var(--mut)}
+.sylrow{display:flex;flex-wrap:wrap;gap:1.5rem clamp(1.25rem,3.5vw,2.75rem);align-items:flex-start}
+.syl{display:grid;justify-items:center;gap:.6rem;text-align:center}
+.syl b{font:400 clamp(2rem,4vw,3rem)/1.1 var(--serif);letter-spacing:-.02em}
+.syl .faint{opacity:.75;text-decoration:line-through}
+.syl .bars i.L{width:clamp(56px,8vw,96px)}.syl .bars i.S{width:clamp(26px,3.8vw,46px)}
+.syl.add{color:var(--wat)}
+.syl small{font-size:.93rem;line-height:1.4;color:var(--mut)}
+.arrow{align-self:center;font-size:1.5rem;color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));gap:1.75rem 1.75rem;margin:1.75rem 0 2.25rem}
+.mini>div{padding-top:.6rem;border-top:1px solid var(--edge)}
+.mini .watad{border-top:4px solid var(--wat)}.mini .sabab{border-top:4px solid var(--cord)}
+.mini b{display:block;font-weight:400}.mini b .ur{font-size:2rem;line-height:2.15}
+.mini span{color:var(--mut)}.mini>div>.ur{font-size:1.25rem;color:var(--ink)}
+.mini .bars{color:var(--ink)}
+.wordrow{display:flex;flex-wrap:wrap;gap:1.25rem clamp(1.75rem,4vw,3.25rem);margin:1.5rem 0 2rem}
+.wordrow>div{display:grid;justify-items:center}
+.wordrow .ur{font-size:1.9rem;line-height:2.75}
+.gh{color:var(--sab);text-decoration:underline dotted;text-underline-offset:.3em}
+.morph{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.5rem clamp(1rem,3vw,2.5rem);align-items:center}
+.morph .side{display:grid;gap:.5rem;justify-items:center}
+.morph .nm{font-size:1.15rem;text-align:center}.morph .nm .ur{font-size:1.6rem}
+.morph .sylrow{justify-content:center;gap:1rem 1.25rem}.morph .syl b{font-size:1.6rem}
+.morph .syl .bars i.L{width:44px}.morph .syl .bars i.S{width:20px}
+.morph .tiles{justify-content:center;margin:0}
+.studio{padding:1rem 1.2rem;border-radius:3px;background:var(--card);font-size:1rem!important;color:#3d4866}
+.ts{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;margin:.75rem 0 1.5rem}
+.ts .f{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:0 .75rem;justify-items:center}
+.ts .sy{grid-row:1;display:grid;justify-items:center;gap:.35rem;font:400 1.2rem/1.2 var(--serif)}
+.ts .sy .bars{order:1}
+.ts .fn{grid-row:2;grid-column:1/-1;color:var(--mut)}.ts .fn .ur{font-size:1.15rem}
+
+/* letters of a foot, from the right: the letters of one block share a bar */
+.tiles{display:flex;flex-wrap:wrap;direction:rtl;width:fit-content;max-width:100%;row-gap:1.25rem;margin:1rem 0 1.75rem}
+.tile{position:relative;width:clamp(38px,6.6vw,84px);direction:ltr;text-align:center;border-bottom:4px solid var(--cord)}
+.tile.nb{margin-right:clamp(5px,1vw,12px)}.tile:first-child{margin-right:0}
+.tile.watad{border-bottom-color:var(--wat)}
+.tile.added{border-bottom:4px dotted var(--cor)}
+.tile .ch{display:block;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:2.3}
+.tile .pos,.tile .st{font-size:.93rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.tile .st{padding-bottom:.3rem;display:block;line-height:1.5}
+.tile .bk{position:absolute;top:100%;left:0;right:0;padding-top:.4rem;font-size:.86rem;line-height:1.3;color:var(--sab)}
+.tile:not(.nb) .bk{display:none}.tile.watad .bk{color:var(--wat)}
+.tiles{padding-bottom:1.6rem}
+.tile .st.star{color:var(--cor);font-weight:600}
+.tile.gone{border-bottom:2px dashed var(--cor);margin-bottom:2px}
+.tile.gone .ch{color:var(--mut);opacity:.8}
+.tile.gone::before{content:"";position:absolute;left:15%;right:15%;top:52%;height:2px;background:var(--cor);rotate:-18deg}
+
+/* ---- questions ---- */
+.lbody h4{font-size:clamp(1.6rem,2.2vw,2.1rem)}
+.check{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 2rem;margin-top:1rem;padding-top:2.5rem;border-top:1px solid var(--line)}
+.help{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;color:var(--mut);font-size:.93rem}
+.help select,.sortbar select,.filter{height:44px;border-radius:3px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;padding:0 .75rem}
+.help b{font-weight:400;color:var(--ink)}
+.q{margin:1.25rem 0 0;padding:1.5rem 0 2rem;border-top:1px solid var(--line)}
+.q fieldset{border:0;margin:0;padding:0}
+.q legend{padding:0;margin-bottom:.75rem;font:400 1.35rem/1.55 var(--serif)}
+.q legend .ur{font-size:1.25em;line-height:1.7}.q legend b{font-weight:400;color:var(--wat)}
+.q .qn{margin-left:auto;font-size:.93rem;color:var(--mut)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opt{display:flex;align-items:center;gap:.8rem;min-height:56px;padding:.3rem 1rem;border:1px solid var(--edge);border-radius:3px;background:var(--bg);cursor:pointer;transition:border-color .18s ease}
+.opt:hover:not(:has(:disabled)),.opt:has(input:checked){border-color:var(--wat)}
+.opt:has(input:checked){box-shadow:inset 0 0 0 1px var(--wat)}
+.opt:has(input:focus-visible){outline:2px solid var(--wat);outline-offset:3px}
+.opt:has(:disabled){cursor:default}
+.opt input{width:18px;height:18px;accent-color:var(--wat);flex:none;margin:0}
+.opt .ur{font-size:1.35em}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border:1px dashed var(--cor);box-shadow:none}
+.opt.right::after{content:"✓ answer";margin-left:auto;white-space:nowrap;font-size:.93rem;color:var(--ok)}
+.opt.wrong::after{content:"✗ not this";margin-left:auto;white-space:nowrap;font-size:.93rem;color:var(--cor)}
+.qbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.hints{margin:1rem 0 0;padding:0;list-style:none;color:#3d4866}
+.hints li{padding:.5rem 0;border-top:1px solid var(--line)}
+.hints b{font-weight:400;color:var(--wat)}
+.fb,.hints li{scroll-margin-block:170px 24px}
+.fb:empty{display:none}
+.fb{margin-top:1rem;padding:.75rem 1rem;border-radius:3px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--corbg)}
+.fb.ok b{color:var(--ok)}.fb.no b{color:var(--cor)}
+.hints .ur,.fb .ur{font-size:1.2em;line-height:1.8}
+.fin{display:flex;gap:.6rem;align-items:baseline;min-height:1.75em;margin:0!important;color:var(--wat)}
+.lnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:.75rem;margin-top:.75rem}
+.lnav a{display:inline-flex;align-items:center;min-height:44px;font:400 1.125rem/1.3 var(--serif)}
+.lnav a{align-content:center;padding:1.1rem 1.35rem;border:1px solid var(--edge);border-radius:3px;text-decoration:none}
+.lnav a:hover{border-color:var(--wat)}
+.lnav small{display:block;font:400 .93rem/1.5 "Inter","Segoe UI",system-ui,sans-serif;color:var(--mut)}
+.lnav a.pri{grid-column:2;justify-content:space-between;gap:1rem;border-color:var(--wat);background:var(--wat);color:#fff;font-size:1.5rem}
+.lnav a.pri small{color:#d5def7}
+.lnav a.pri:hover{background:#1b3880}
+
+/* ---- practice ---- */
+.prac{display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:0 clamp(2.5rem,7vw,7.5rem);align-items:start}
+.prac .q{margin-top:0}
+.side-p{padding-top:1.5rem;display:grid;gap:1.25rem}
+.score{display:grid;border-bottom:1px solid var(--line)}
+.score div{display:flex;flex-direction:row-reverse;justify-content:space-between;padding:.55rem 0;border-top:1px solid var(--line);color:var(--mut)}
+.score b{font:400 1.25rem/1.3 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---- circles, as on the home page ---- */
+.circ{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:1.75rem}
+.ring{display:block;width:min(100%,460px);margin:0 auto;overflow:visible;touch-action:manipulation}
+.ring .seg{cursor:pointer;outline:none}
+.ring .hit{fill:none;stroke:transparent;stroke-width:62;pointer-events:stroke}
+.ring .beat{fill:none;stroke-width:5;transition:stroke .2s ease}
+.ring .watad .beat{stroke:var(--wat)}.ring .sabab .beat{stroke:var(--cord)}
+.ring .seg:hover .beat{stroke-width:8}
+.ring .seg:focus-visible .hit{stroke:rgb(36 71 158/.14)}
+.ring text{font-family:"Inter","Segoe UI",system-ui,sans-serif;fill:var(--sab);text-anchor:middle}
+.ring .lab{font-size:15px}.ring .watad .lab{fill:var(--wat)}
+.ring .idx{font-size:15px;fill:var(--mut)}
+.ring .seg.on .idx{fill:var(--ink);font-weight:700}
+.ring .dot{fill:var(--gold);stroke:var(--page);stroke-width:2.4;paint-order:stroke}
+.ring text.ctr1{font:400 62px var(--ur);fill:var(--ink)}
+.ring .ctr2{font:400 23px var(--serif);fill:var(--mut)}
+.caption{margin:1.25rem 0 0;text-align:center;color:var(--mut)}
+.panel h3{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.1}
+.panel h3 .ur{font-size:.8em;line-height:1.7;margin-left:.4em}
+.panel h3 .bahr{text-decoration:none}
+.says{margin:.5rem 0 0;color:var(--mut)}
+.says .tag{color:var(--ink)}
+.feet{display:flex;flex-wrap:wrap;direction:rtl;gap:.75rem clamp(1rem,2vw,1.75rem);justify-content:flex-end;margin-top:1.25rem}
+.foot{flex:0 1 auto;display:grid;justify-items:center;gap:.4rem}
+.foot b{font-weight:400}.foot .ur{font-size:clamp(1.7rem,3vw,2.6rem);line-height:2.2;white-space:nowrap}
+.foot .bars{direction:rtl}.foot .bars i.L{width:clamp(20px,2.3vw,34px)}.foot .bars i.S{width:clamp(9px,1.1vw,16px)}
+.units{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:1.5rem 0 0;padding:.9rem 0;border-block:1px solid var(--line)}
+.u{display:inline-flex;align-items:center;gap:.5rem;color:var(--sab)}.u.watad{color:var(--wat)}
+.u.sabab .bars{color:var(--cord)}
+
+/* ---- rukn lab ---- */
+.labgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:start;margin-top:1.5rem}
+#v-lab .pills{gap:0 clamp(1.25rem,2.6vw,2.75rem)}
+.groups{display:grid;gap:1.5rem}
+.grp h3{margin-bottom:.6rem}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5rem),1fr));gap:.5rem}
+.chg button{min-height:56px;padding:.45rem .85rem;border-radius:3px;border:1px solid var(--edge);background:var(--bg);font:400 1.1rem/1.3 var(--serif);text-align:left;transition:border-color .18s ease,color .18s ease}
+.chg button small{display:block;font:400 .86rem/1.4 "Inter","Segoe UI",system-ui,sans-serif;color:var(--sab)}
+.chg button:hover{border-color:var(--wat);color:var(--wat)}
+.res .nm{font:400 clamp(2rem,3vw,2.75rem)/1.4 var(--serif);min-height:2.2em;display:flex;align-items:center}
+.res .nm .ur{font-size:1.25em;line-height:2}
+.res .pat .bars i{height:5px}.res .pat .bars i.L{width:clamp(38px,4vw,62px)}.res .pat .bars i.S{width:clamp(17px,1.9vw,29px)}
+.res .pat .bars i.X{height:0;border-top-width:5px;width:17px}
+.res .line{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--line)}.res .line .ur{font-size:1.25em}
+.applied{color:var(--mut)}
+.msg{margin-top:1rem;padding:.75rem 1rem;border-radius:3px;background:var(--card);color:#3d4866}
+.msg .ur{font-size:1.15em;line-height:1.8}
+.msg.bad{background:var(--corbg);color:var(--ink)}.msg.bad b{color:var(--cor)}
+.try{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:0 2.5rem;margin-top:.5rem}
+.try button{min-height:52px;padding:.2rem 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink);transition:color .18s ease}
+.try button:hover{color:var(--wat)}.try .ur{font-size:1.25em}
+.empty{color:var(--mut)}
+
+/* ---- tables ---- */
+.jump{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:1rem 0 0}
+.jump button{min-height:40px;padding:0;border:0;background:none;color:var(--wat);text-decoration:underline;text-decoration-color:rgb(36 71 158/.35);text-underline-offset:.3em}
+.tbl{margin-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem 2rem;align-items:end;scroll-margin-top:120px}
+.tbl>*{grid-column:1/-1}
+.tbl h3{grid-column:1;font-size:clamp(1.5rem,2vw,1.85rem)}
+.tbl .sub{grid-column:1;color:var(--mut);margin:0}
+.filter{grid-column:2;grid-row:1/span 2;width:16rem}
+.filter::placeholder{color:var(--sab)}
+table{border-collapse:collapse;width:100%;margin-top:.75rem}
+th,td{text-align:left;padding:.7rem 1.25rem .7rem 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+th{border-bottom-color:var(--edge);font-weight:400;font-size:.93rem;color:var(--mut);white-space:nowrap}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;min-height:32px}
+th button:hover{color:var(--wat)}th button:focus-visible{outline:2px solid var(--wat);outline-offset:2px}
+th[aria-sort=ascending] button::after{content:"▲";font-size:.7em}
+th[aria-sort=descending] button::after{content:"▼";font-size:.7em}
+th[aria-sort=none] button::after{content:"↕";font-size:.8em}
+td:first-child{font-family:var(--serif);font-size:1.1rem}
+td .ur{font-size:1.3rem;line-height:1.9}
+td.p{letter-spacing:.05em}
+.tent{color:#3d4866;margin:1rem 0 0;max-width:70ch}
+details.tq summary{cursor:pointer;color:var(--wat);min-height:32px}
+.sortbar{display:none;gap:.6rem;align-items:center;color:var(--mut)}
+
+@media(max-width:1000px){.prac{grid-template-columns:minmax(0,1fr)}.side-p{order:-1}.score{display:flex;flex-wrap:wrap;gap:0 1.25rem;border:0}.score div{gap:.35rem;border:0;padding:0;align-items:baseline}}
+@media(max-width:860px){
+.lsn{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+.steps{display:flex;gap:0 .4rem;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
+.steps li{flex:none}.steps a,.steps li:first-child a{display:flex;gap:.5rem;justify-content:center;min-width:40px;min-height:48px;align-items:center;padding:0;border:0}
+.steps a:focus-visible{outline-offset:-3px}
+.steps .t{display:none}.steps a[aria-current=step]{padding-inline:.5rem;box-shadow:inset 0 -2px var(--wat)}.steps a[aria-current=step] .t{display:inline;text-decoration:none}
+.lsn>nav{position:static}
+.pair,.wide .mini{grid-template-columns:minmax(0,1fr)}.pair{gap:1.5rem}
+.wide .mini{grid-template-columns:1fr 1fr}
+.circ,.labgrid{grid-template-columns:minmax(0,1fr)}
+/* the result right under the letters, before the changes */
+.labgrid>div:first-child{display:contents}.groups{order:1}
+.ring{width:min(92%,400px)}
+.notation summary{margin:.5rem 0 -1rem}
+.tbl{grid-template-columns:minmax(0,1fr)}.filter{grid-column:1;grid-row:auto;width:100%;margin-top:.5rem}
+.stack thead{display:none}.stack tr:not([hidden]){display:grid;padding-block:.8rem;border-bottom:1px solid var(--line)}
+.stack td{display:grid;grid-template-columns:7rem minmax(0,1fr);border:0;padding:.2rem 0;font-family:inherit;font-size:1rem}
+.stack td::before{content:attr(data-l);color:var(--mut);font-size:.93rem}
+.stack td:empty{display:none}td.p{white-space:normal}.sortbar{display:flex}
+}
+@media(max-width:640px){
+.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}
+.pills button{flex:none}.pills button::after{bottom:0}.pills button:focus-visible{outline-offset:-3px}
+#v-lab .pills{flex-wrap:wrap}
+.chg{grid-template-columns:1fr 1fr}
+.opts,.lnav{grid-template-columns:minmax(0,1fr)}.lnav a.pri{grid-column:1;grid-row:1}
+.morph{grid-template-columns:minmax(0,1fr)}.morph>.arrow{rotate:90deg;justify-self:center}
+.mini{grid-template-columns:1fr 1fr;gap:1.5rem 1.25rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* the key on the heading's own line while it is closed */
+@media(min-width:861px){.notation:not([open]) summary{position:relative;top:1.9rem}}
+@media(min-width:861px){.steps a{grid-template-columns:1.75rem 1fr auto}}
+</style>
+<script>if(parent!==window)document.documentElement.className='framed course'</script>
+</head>
+<body>
+
+<header><div class="wrap">
+<nav aria-label="Sections">
+<a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#circles">Circles</a><a href="#lab">Rukn lab</a><a href="#tables">Tables</a>
+</nav></div></header>
+<div class="notation"><details class="wrap"><summary>What the signs mean</summary><div>
+<ul>
+<li><b>m</b> = mutaharrik (letter followed by a vowel), <b>s</b> = sākin (letter with no vowel). Long vowels <span class="ur" lang="ur">ا و ی</span> count as sākin.</li>
+<li>Long syllable <b>—</b> = an m followed by an s. Short syllable <b>u</b> = an m not followed by an s. <b>x</b> (on the Scan page) = either.</li>
+<li>Sabab khafīf <b>SK</b> = m s = —. Sabab saqīl <b>SQ</b> = m m = u u. Watad majmūʿ <b>WM</b> = m m s = u —. Watad mafrūq <b>WF</b> = m s m = — u.</li>
+<li class="key"><span><span class="sw w"></span> watad (blue)</span> <span><span class="sw s"></span> sabab (grey)</span> <span><span class="sw c"></span> added or removed (red)</span></li>
+<li>Urdu letter rows read right to left.</li>
+</ul></div></details></div>
+
+<main class="wrap">
+<section id="v-learn" aria-labelledby="h-learn">
+<h2 id="h-learn" class="lsn-h">Lessons</h2>
+<div class="lsn"><nav aria-label="Lessons"><ol class="steps" id="steps"></ol></nav><div id="lesson" class="lbody"></div></div>
+</section>
+<section id="v-practice" aria-labelledby="h-prac" hidden>
+<h2 id="h-prac">Practice</h2>
+<p class="lede">Endless questions on what the lessons teach.</p>
+<div class="pills" id="dTypes" role="group" aria-label="Practice focus"></div>
+<div class="prac"><div class="drill" id="drill"></div>
+<div class="side-p"><div class="score" id="score" aria-live="polite"></div><div class="help" id="helpP"></div></div></div>
+</section>
+
+<section id="v-circles" aria-labelledby="h-circ" hidden>
+<a class="back" hidden href="#learn">← Back to the lesson</a>
+<h2 id="h-circ">Circles <span class="ur" lang="ur">دوائر</span></h2>
+<p class="lede">Each circle is a chain of building blocks. Click a block to start reading there (fakk). The units are read clockwise for one full turn. Khalīl ibn Aḥmad (8th c.) found the Arabic bahrs fall into these five rings; Urdu poetry mostly uses Mujtaliba, Muttafiqa and Mushtabiha.</p>
+<div class="pills" id="circBtns" role="group" aria-label="Choose a circle"></div>
+<div class="circ">
+<div><svg class="ring" id="ring" viewBox="24 24 392 392" role="group" aria-label="Circle diagram"></svg>
+<p class="caption">Same chain, different starting point = different bahr.</p></div>
+<div class="panel" id="reading" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="v-lab" aria-labelledby="h-lab" hidden>
+<a class="back" hidden href="#learn">← Back to the lesson</a>
+<h2 id="h-lab">Rukn lab <span class="ur" lang="ur">ارکان</span></h2>
+<p class="lede">Pick a rukn, then change it. The letters read from the right. Positions always refer to the original letter numbers, even after letters are removed.</p>
+<div class="pills" id="ruknBtns" role="group" aria-label="Choose a rukn"></div>
+<div class="labgrid">
+<div>
+<div class="tiles" id="tiles" aria-label="Letters of the rukn"></div>
+<div class="groups">
+<div class="grp"><h3>Zihāfāt, on a sabab only</h3><div class="chg" id="zBtns"></div></div>
+<div class="grp"><h3>ʿIlal</h3><div class="chg" id="iBtns"></div></div>
+<div><button class="btn" id="reset" type="button">Reset</button></div>
+</div>
+</div>
+<div class="panel res" id="result" aria-live="polite"></div>
+</div>
+<h3 class="k">Try these</h3>
+<div class="try" id="tryBtns"></div>
+</section>
+
+<section id="v-tables" aria-labelledby="h-tab" hidden>
+<h2 id="h-tab">Tables</h2>
+<p class="lede">Reference tables. Click a heading to sort. The filters understand transliteration: “tawil” finds طویل.</p>
+<div class="jump" id="jump" role="group" aria-label="Go to a table"></div>
+<div id="tblHost"></div>
+</section>
+</main>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent.replace(/[▲▼↕]/g,'')||''}}).observe(document,{childList:true,subtree:true});
+</script>
+<script>
+{
+/* ===================== DATA ===================== */
+const UNIT={SK:{n:'SK',full:'Sabab khafīf',w:['—'],k:'sabab'},SQ:{n:'SQ',full:'Sabab saqīl',w:['u','u'],k:'sabab'},WM:{n:'WM',full:'Watad majmūʿ',w:['u','—'],k:'watad'},WF:{n:'WF',full:'Watad mafrūq',w:['—','u'],k:'watad'}};
+const TAG={used:['Used by Arab poets','✓'],persian:['Added by Persian prosodists','◆'],muhmal:['Muhmal (unused)','○']};
+const CIRCLES=[
+ {n:'Mukhtalifa',units:['WM','SK','WM','SK','SK'],note:'One half-misra; the misra repeats it twice.',r:[
+  ['faʿūlun mafāʿīlun','Ṭawīl','used'],['fāʿilātun fāʿilun','Madīd','used'],['mafāʿīlun faʿūlun','Mustaṭīl','muhmal'],['mustafʿilun fāʿilun','Basīṭ','used'],['fāʿilun fāʿilātun','Mumtadd','muhmal']]},
+ {n:'Muʾtalifa',units:['WM','SQ','SK'],note:'= mufāʿalatun',r:[
+  ['mufāʿalatun','Wāfir','used'],['mutafāʿilun','Kāmil','used'],['(tun·mufā·ʿala)',null,'muhmal']]},
+ {n:'Mujtaliba',units:['WM','SK','SK'],note:'= mafāʿīlun',r:[
+  ['mafāʿīlun','Hazaj','used'],['mustafʿilun','Rajaz','used'],['fāʿilātun','Ramal','used']]},
+ {n:'Mushtabiha',units:['SK','SK','WM','SK','SK','WM','SK','SK','WF'],note:'A “·” marks a foot whose watad is mafrūq.',r:[
+  ['mustafʿilun mustafʿilun mafʿūlātu','Sarīʿ','used'],['fāʿilātun fāʿilātun mustafʿ·lun','Jadīd','persian'],['mafāʿīlun mafāʿīlun fāʿi·lātun','Qarīb','persian'],
+  ['mustafʿilun mafʿūlātu mustafʿilun','Munsariḥ','used'],['fāʿilātun mustafʿ·lun fāʿilātun','Khafīf','used'],['mafāʿīlun fāʿi·lātun mafāʿīlun','Muḍāriʿ','used'],
+  ['mafʿūlātu mustafʿilun mustafʿilun','Muqtaḍab','used'],['mustafʿ·lun fāʿilātun fāʿilātun','Mujtass','used'],['fāʿi·lātun mafāʿīlun mafāʿīlun','Mushākil','persian']]},
+ {n:'Muttafiqa',units:['WM','SK'],note:'= faʿūlun',r:[
+  ['faʿūlun','Mutaqārib','used'],['fāʿilun','Mutadārik','used','Added after Khalīl, by Akhfash.']]}
+];
+const UR={};
+const ARKAN=[
+ ['faʿūlun','فعولن',[['ف','m','WM'],['ع','m','WM'],['و','s','WM'],['ل','m','SK'],['ن','s','SK']]],
+ ['fāʿilun','فاعلن',[['ف','m','SK'],['ا','s','SK'],['ع','m','WM'],['ل','m','WM'],['ن','s','WM']]],
+ ['mafāʿīlun','مفاعیلن',[['م','m','WM'],['ف','m','WM'],['ا','s','WM'],['ع','m','SK'],['ی','s','SK'],['ل','m','SK2'],['ن','s','SK2']]],
+ ['fāʿilātun','فاعلاتن',[['ف','m','SK'],['ا','s','SK'],['ع','m','WM'],['ل','m','WM'],['ا','s','WM'],['ت','m','SK2'],['ن','s','SK2']]],
+ ['mustafʿilun','مستفعلن',[['م','m','SK'],['س','s','SK'],['ت','m','SK2'],['ف','s','SK2'],['ع','m','WM'],['ل','m','WM'],['ن','s','WM']]],
+ /* Kāmil in the Muʾtalifa circle = SQ SK WM. */
+ ['mutafāʿilun','متفاعلن',[['م','m','SQ'],['ت','m','SQ'],['ف','m','SK'],['ا','s','SK'],['ع','m','WM'],['ل','m','WM'],['ن','s','WM']]],
+ ['mufāʿalatun','مفاعلتن',[['م','m','WM'],['ف','m','WM'],['ا','s','WM'],['ع','m','SQ'],['ل','m','SQ'],['ت','m','SK'],['ن','s','SK']]],
+ ['mafʿūlātu','مفعولات',[['م','m','SK'],['ف','s','SK'],['ع','m','SK2'],['و','s','SK2'],['ل','m','WF'],['ا','s','WF'],['ت','m','WF']]]
+].map(([tr,ur,L])=>(UR[tr]=ur,{tr,ur,L}));
+const LOOKUP=Object.fromEntries('u — —|faʿūlun;— u —|fāʿilun;u — — —|mafāʿīlun;— u — —|fāʿilātun;— — u —|mustafʿilun;u u — u —|mutafāʿilun;u — u u —|mufāʿalatun;— — — u|mafʿūlātu;u — u —|mafāʿilun;— u u —|muftaʿilun;u — — u|mafāʿīlu;u u — —|faʿilātun;— u — u|fāʿilātu;u u — u|faʿilātu;— — u|mafʿūlu;— — —|mafʿūlun;u — u|faʿūlu;u —|faʿal;— —|faʿlun;u u —|faʿilun;— — u u|mustafʿilu'.split(';').map(x=>x.split('|')));
+const AR={'faʿūlun':'فعولن','fāʿilun':'فاعلن','mafāʿīlun':'مفاعیلن','fāʿilātun':'فاعلاتن','mustafʿilun':'مستفعلن','mutafāʿilun':'متفاعلن','mufāʿalatun':'مفاعلتن','mafʿūlātu':'مفعولات','mafāʿilun':'مفاعلن','muftaʿilun':'مفتعلن','mafāʿīlu':'مفاعیل','faʿilātun':'فَعِلاتن','fāʿilātu':'فاعلات','faʿilātu':'فَعِلات','mafʿūlu':'مفعول','mafʿūlun':'مفعولن','faʿūlu':'فعول','faʿal':'فَعَل','faʿlun':'فَعْلن','faʿilun':'فَعِلن','mustafʿilu':'مستفعل','mustafʿ·lun':'مستفع لن','fāʿi·lātun':'فاع لاتن','(tun·mufā·ʿala)':'(تن · مفا · عل)','fāʿilāt':'فاعلات',
+ 'Ṭawīl':'طویل','Madīd':'مدید','Mustaṭīl':'مستطیل','Basīṭ':'بسیط','Mumtadd':'ممتد','Wāfir':'وافر','Kāmil':'کامل','Hazaj':'ہزج','Rajaz':'رجز','Ramal':'رمل','Sarīʿ':'سریع','Jadīd':'جدید','Qarīb':'قریب','Munsariḥ':'منسرح','Khafīf':'خفیف','Muḍāriʿ':'مضارع','Muqtaḍab':'مقتضب','Mujtass':'مجتث','Mushākil':'مشاکل','Mutaqārib':'متقارب','Mutadārik':'متدارک',
+ 'Hazaj musamman sālim':'ہزج مثمن سالم','Khafīf musaddas makhbūn maḥżūf':'خفیف مسدس مخبون محذوف','Ramal musamman mashkūl':'رمل مثمن مشکول'};
+const arOf=t=>{if(AR[t])return AR[t];const b=AR[t.replace(/ān$/,'un')];return /ān$/.test(t)&&b?b.replace(/ن$/,'')+'ان':null};
+const A=t=>{const a=arOf(t);return a?`<span class="ur" lang="ur" dir="rtl" title="${esc(t)}">${a}</span>`:esc(t)};
+const AS=t=>t.startsWith('(')?A(t):`<span class="ur" lang="ur" dir="rtl" title="${esc(t)}">${t.split(' ').map(w=>arOf(w)||w).join(' ')}</span>`;
+const ZIH=[
+ {id:'khabn',n:'Khabn',a:'makhbūn',pos:2,need:'s',act:'drop'},
+ {id:'tayy',n:'Ṭayy',a:'maṭwī',pos:4,need:'s',act:'drop'},
+ {id:'qabz',n:'Qabż',a:'maqbūż',pos:5,need:'s',act:'drop'},
+ {id:'kaff',n:'Kaff',a:'makfūf',pos:7,need:'s',act:'drop'},
+ {id:'izmar',n:'Iżmār',a:'mużmar',pos:2,need:'m',act:'sakin'},
+ {id:'asb',n:'ʿAṣb',a:'maʿṣūb',pos:5,need:'m',act:'sakin'},
+ {id:'waqs',n:'Waqṣ',a:'mauqūṣ',pos:2,need:'m',act:'drop'},
+ {id:'aql',n:'ʿAql',a:'maʿqūl',pos:5,need:'m',act:'drop'}];
+const ILAL=[
+ {id:'hazf',n:'Ḥażf',a:'maḥżūf',d:'Remove the final sabab khafīf'},
+ {id:'qasr',n:'Qaṣr',a:'maqṣūr',d:'Final sabab khafīf: drop its s, make its m sākin'},
+ {id:'qat',n:'Qaṭʿ',a:'maqṭūʿ',d:'Final watad majmūʿ: drop its s, make the letter before it sākin'},
+ {id:'tasbigh',n:'Tasbīgh',a:'musabbagh',d:'Add a sākin “ا” after a final sabab khafīf'},
+ {id:'izala',n:'Izāla',a:'muzāl',d:'Add a sākin “ا” after a final watad majmūʿ'},
+ {id:'kharm',n:'Kharm',a:'akhram',d:'Drop letter 1 if the rukn begins with a watad majmūʿ'}];
+const ALL=Object.fromEntries([...ZIH,...ILAL].map(c=>[c.id,c]));
+const COMBOS=[
+ {p:['kharm','kaff'],n:'Kharb',a:'akhrab'},{p:['kharm','qabz'],n:'Shatr',a:'ashtar'},
+ {p:['khabn','kaff'],n:'Shakl',a:'mashkūl'},{p:['khabn','tayy'],n:'Khabl',a:'makhbūl'},
+ {p:['izmar','tayy'],n:'Khazl',a:'makhzūl'},{p:['asb','kaff'],n:'Naqṣ',a:'manqūṣ'}];
+const PRESETS=[
+ ['mafāʿīlun',['kharm','kaff'],'mafʿūlu (akhrab)'],['mafāʿīlun',['hazf'],'faʿūlun'],['mustafʿilun',['khabn'],'mafāʿilun'],
+ ['fāʿilātun',['hazf','khabn'],'faʿilun'],['mutafāʿilun',['izmar'],'mustafʿilun'],['mufāʿalatun',['asb'],'mafāʿīlun'],
+ ['faʿūlun',['khabn'],'refused (letter 2 is in the watad)']];
+
+/* Word-level readings used by lesson 9 and the "Words" practice: how real
+   Urdu words weigh once ghunna, izafat and flexible endings are applied.
+   These are the same rules the studio's Scan page labels under
+   "+ letters & words". */
+const WORDS=[
+ {w:'کھینچا',tr:'khē(n)-chā',p:'— —',rule:'ghunna',wrong:['u — —','— u —','— — u'],why:'The ن sits between the long vowel ی and the consonant چ, so it is a noon ghunna: nasal, no weight. Two long syllables.'},
+ {w:'پانچ',tr:'pā(n)ch',p:'— u',rule:'ghunna',wrong:['— — u','— —','u — u'],why:'pā(n) is long; the ن is nasal and adds nothing; the final چ is a lone consonant, counted short at word end.'},
+ {w:'باندھ',tr:'bā(n)dh',p:'— u',rule:'ghunna',wrong:['— — u','— —','u —'],why:'Like پانچ: a nasal ن after ا, then a final consonant.'},
+ {w:'جہاں',tr:'ja-hā(n)',p:'u —',rule:'ghunna-final',wrong:['u — u','— —','u u —'],why:'A final ں is always ghunna and has no weight: ja-hā = u —.'},
+ {w:'تریاکئِ',tr:'tir-yā-ki-ye',p:'— — u —',rule:'izafat-hamza',wrong:['— — —','— — u','— u — —'],why:'تریاکی is tir-yā-kī (— — —). With the izafat written as ئِ the long ī shortens to ki and the izafat adds its own syllable ye, which the meter may lengthen: — — u —.'},
+ {w:'دلِ',tr:'di-le',p:'u —',rule:'izafat',wrong:['—','— u','u u'],why:'دل alone is one long syllable. The izafat zer moves the ل into a new syllable: di-le, and the meter may lengthen that syllable.'},
+ {w:'ساقیِ',tr:'sā-qi-ye',p:'— u —',rule:'izafat',wrong:['— —','— — —','— u u'],why:'After a word ending in ی the izafat works like ئِ: the ی shortens and the izafat adds a syllable.'},
+ {w:'کہ',tr:'ki',p:'u',rule:'heh',wrong:['—','u u','— u'],why:'A final ہ after a short vowel is silent: کہ is a single short syllable.'},
+ {w:'جانب',tr:'jā-nib',p:'— —',rule:'not-ghunna',wrong:['— u','u — u','— u u'],why:'Here the ن starts a new syllable (nib): it has its own vowel, so it is a real consonant, not a ghunna. Before ب and ش the ن is usually a real consonant.'}
+];
+const RULE_NAME={ghunna:'Noon ghunna','ghunna-final':'Final ں','izafat-hamza':'Izafat on ئِ',izafat:'Izafat',heh:'Silent final ہ','not-ghunna':'Real ن, not ghunna'};
+
+/* ===================== helpers ===================== */
+/* rhythm bars: a long syllable is a long bar, a short one a short bar */
+const bars=k=>`<span class="bars" aria-hidden="true">${String(k).split(/\s+/).map(t=>t==='—'?'<i class="L">—</i>':t==='u'?'<i class="S">u</i>':t==='+'?'<i class="X">+</i>':t==='|'?'<i class="B">|</i>':'').join('')}</span>`;
+/* links to the studio's own pages (the bahr atlas, Ghalib's ghazals) */
+const STUDIO='/studio';
+const BAHRS=new Set(['Ṭawīl','Madīd','Basīṭ','Wāfir','Kāmil','Hazaj','Rajaz','Ramal','Sarīʿ','Jadīd','Qarīb','Munsariḥ','Khafīf','Muḍāriʿ','Muqtaḍab','Mujtass','Mushākil','Mutaqārib','Mutadārik']);
+const bahrOf=t=>BAHRS.has(t)?t:BAHRS.has(String(t).split(' ')[0])?String(t).split(' ')[0]:null;
+const BL=t=>{const b=bahrOf(t);return b&&AR[b]?`<a class="bahr" target="_top" href="${STUDIO}/bahr?q=${encodeURIComponent(AR[b])}" data-studio="/bahr?q=${encodeURIComponent(AR[b])}" title="Open ${esc(b)} in the bahr atlas">${A(t)}</a>`:A(t)};
+const bahrLinks=t=>{const b=bahrOf(t);if(!b||!AR[b])return '';const u=encodeURIComponent(AR[b]);
+ return `<div class="links"><a target="_top" href="${STUDIO}/bahr?q=${u}" data-studio="/bahr?q=${u}">${esc(b)} in the bahr atlas →</a><a target="_top" href="${STUDIO}/ghalib?bahr=${u}" data-studio="/ghalib?bahr=${u}">Ghalib's ghazals in ${esc(b)} →</a></div>`};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kind=b=>b==='ADD'?'added':/^W/.test(b)?'watad':'sabab';
+const blk=b=>b.replace(/2$/,'');
+const urs=s=>`<span class="ur" lang="ur" dir="rtl">${s}</span>`;
+const ORD=['','1st','2nd','3rd','4th','5th','6th','7th'];
+const FOOTLEN=f=>/^(faʿūlun|fāʿilun)$/.test(f)?2:3;
+
+/* ===================== Circles ===================== */
+let ci=0,start=0,turned=0;
+/* how often Ghalib used each reading, from the studio's atlas (circles share Khalil's order) */
+let GHALIB=null;
+fetch('/api/atlas').then(r=>r.ok?r.json():null).then(a=>{if(!a)return;GHALIB=a.circles.map(c=>c.rotations.map(r=>r.ghalib_ghazals||0));if(!$('v-circles').hidden)drawCircles()}).catch(()=>{});
+function readOf(c,s){const n=c.units.length,seq=[];for(let k=0;k<n;k++)seq.push(c.units[(s+k)%n]);return seq}
+function drawCircles(){
+ $('circBtns').innerHTML=CIRCLES.map((c,i)=>`<button type="button" aria-pressed="${i===ci}" data-c="${i}">${c.n} <small>${c.units.length} units</small></button>`).join('');
+ const c=CIRCLES[ci],C=220,R=150,wt=w=>w==='—'?2:1,sum=c.units.flatMap(u=>UNIT[u].w).reduce((a,w)=>a+wt(w),0);
+ const pt=(r,a)=>[C+r*Math.sin(a*Math.PI/180),C-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
+ const arc=(a0,a1)=>`M${pt(R,a0).join(' ')}A${R} ${R} 0 ${a1-a0>180?1:0} 1 ${pt(R,a1).join(' ')}`;
+ /* one arc to a syllable, twice as long for a long one; a block is its arcs, its number inside and its name outside */
+ let s='',deg=0;const from=[];
+ c.units.forEach((u,i)=>{
+  const U=UNIT[u],a0=deg;from.push(a0);
+  const beats=U.w.map(w=>{const b=deg;deg+=wt(w)/sum*360;return `<path class="beat" d="${arc(b+1.8,deg-1.8)}"/>`}).join('');
+  const am=(a0+deg)/2,[lx,ly]=pt(R+29,am),[ix,iy]=pt(R-27,am);
+  s+=`<g class="seg ${U.k}${i===start?' on':''}" tabindex="0" role="button" data-i="${i}" aria-pressed="${i===start}" aria-label="Unit ${i}: ${U.full}, ${U.w.join(' ')}. Start reading here.">
+   <path class="hit" d="${arc(a0+1,deg-1)}"/>${beats}<text class="lab" x="${lx}" y="${+ly+5}">${u}</text><text class="idx" x="${ix}" y="${+iy+5}">${i}</text></g>`;
+ });
+ const rd=c.r[start];
+ s+=`<g class="turn" transform="rotate(${from[start]} ${C} ${C})"><path class="dot" transform="translate(${C} ${C-R}) scale(2)" d="M0-5C1.7-3.2 3.3-1.5 5.2 0C3.2 1.6 1.6 3.2 0 5C-1.5 3-3.2 1.4-5.2 0C-3.2-1.6-1.6-3.2 0-5Z"/></g>
+  <text class="ctr1 ur" x="${C}" y="${C+8}">${rd[1]?AR[rd[1]]:'—'}</text><text class="ctr2" x="${C}" y="${C+66}">${rd[1]?esc(rd[1]):'no name'}</text>`;
+ $('ring').innerHTML=s;
+ /* the nuqta travels the shorter way round to its new start */
+ const go=((from[start]-turned)%360+540)%360-180;turned=from[start];
+ if(go&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const g=$('ring').querySelector('.turn');g.style.transformOrigin=`${C}px ${C}px`;g.animate([{transform:`rotate(${turned-go}deg)`},{transform:`rotate(${turned}deg)`}],{duration:750,easing:'cubic-bezier(.22,1,.36,1)'})}
+ const seq=readOf(c,start),names=rd[0].startsWith('(')?[rd[0]]:rd[0].split(' ');
+ let k=0;const feet=names.map(f=>{const len=names.length===1?seq.length:FOOTLEN(f),us=seq.slice(k,k+len);k+=len;return{f,us,w:us.flatMap(u=>UNIT[u].w).join(' ')}});
+ const T=TAG[rd[2]];
+ const gh=GHALIB&&GHALIB[ci]?GHALIB[ci][start]:null;
+ $('reading').innerHTML=`<h3>${rd[1]?esc(rd[1])+' '+BL(rd[1]):'No name'}</h3>
+  <p class="says"><span class="tag ${rd[2]}">${T[0]}</span>${gh!=null&&rd[1]?`. Ghalib: ${gh} ghazal${gh===1?'':'s'}`:''}</p>
+  <div class="feet">${feet.map(x=>`<div class="foot"><b>${A(x.f)}</b>${bars(x.w)}</div>`).join('')}</div>
+  <p class="note">${esc(rd[0])} = ${feet.map(x=>x.w).join(' | ')}</p>
+  <div class="units" aria-label="Starting at unit ${start}: units read clockwise for one full turn">${seq.map(u=>`<span class="u ${UNIT[u].k}">${u} ${bars(UNIT[u].w.join(' '))}</span>`).join('')}</div>
+  <p class="note">${c.note.startsWith('=')?'The chain itself = '+A(c.note.slice(2))+'.':esc(c.note)}${rd[3]?' '+esc(rd[3]):''}</p>${rd[1]?bahrLinks(rd[1]):''}`;
+}
+$('circBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.c;start=0;drawCircles()});
+$('ring').addEventListener('click',e=>{const g=e.target.closest('.seg');if(!g)return;start=+g.dataset.i;drawCircles();$('ring').querySelector(`.seg[data-i="${start}"]`)?.focus()});
+$('ring').addEventListener('keydown',e=>{const g=e.target.closest('.seg');if(!g)return;const n=CIRCLES[ci].units.length;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();start=+g.dataset.i}
+ else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();start=(+g.dataset.i+1)%n}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();start=(+g.dataset.i-1+n)%n}else return;
+ drawCircles();$('ring').querySelector(`.seg[data-i="${start}"]`)?.focus()});
+
+/* ===================== Rukn engine ===================== */
+function fresh(r){return{r,L:r.L.map(([ch,st,b],i)=>({ch,st,b,pos:i+1,gone:false,star:false,added:false})),applied:[],last:null}}
+const live=S=>S.L.filter(l=>!l.gone);
+function scan(S){const L=live(S),o=[];let i=0;while(i<L.length){if(L[i].st==='m'){if(L[i+1]&&L[i+1].st==='s'){o.push('—');i+=2}else{o.push('u');i++}}else{o.push('+');i++}}return o.join(' ')}
+function nameOf(p){if(LOOKUP[p])return LOOKUP[p];if(/ \+$/.test(p)){const b=LOOKUP[p.slice(0,-2)];if(b)return b.endsWith('un')?b.slice(0,-2)+'ān':b+'ān'}return null}
+function finalSK(S){const L=live(S),a=L[L.length-2],b=L[L.length-1];return a&&b&&!a.added&&a.b===b.b&&blk(a.b)==='SK'&&a.st==='m'&&b.st==='s'?[a,b]:null}
+function finalWM(S){const L=live(S),x=L.slice(-3);return x.length===3&&x.every(l=>l.b==='WM')&&x[0].st==='m'&&x[1].st==='m'&&x[2].st==='s'?x:null}
+function apply(S,id){
+ const c=ALL[id],ok=m=>{S.applied.push(id);S.last={ok:true,id,m};return true},no=m=>{S.last={ok:false,id,m};return false};
+ if(ZIH.includes(c)){
+  const l=S.L.find(x=>x.pos===c.pos&&!x.added);
+  if(!l)return no(`${c.n} works on letter ${c.pos}, but ${A(S.r.tr)} has only ${S.r.L.length} letters.`);
+  if(l.gone)return no(`letter ${c.pos} is already gone.`);
+  if(kind(l.b)==='watad')return no(`letter ${c.pos} is part of the watad, and the peg is protected.`);
+  if(l.st!==c.need)return no(`${c.n} needs letter ${c.pos} to be ${c.need==='s'?'sākin':'mutaharrik'}, but it is ${l.st==='s'?'sākin':'mutaharrik'}.`);
+  if(c.act==='drop'){l.gone=true;return ok(`${c.n} dropped letter ${c.pos} (${urs(l.ch)}), the ${c.need==='s'?'sākin':'mutaharrik'} ${ORD[c.pos]} letter, from a sabab.`)}
+  l.st='s';l.star=true;return ok(`${c.n} made letter ${c.pos} (${urs(l.ch)}) sākin, so it now closes the syllable before it.`);
+ }
+ if(id==='hazf'){const f=finalSK(S);if(!f)return no('the rukn does not end in a sabab khafīf (m s).');f.forEach(l=>l.gone=true);return ok(`Ḥażf removed the final sabab khafīf (${urs(f[0].ch+' '+f[1].ch)}), letters ${f[0].pos}–${f[1].pos}.`)}
+ if(id==='qasr'){const f=finalSK(S);if(!f)return no('the rukn does not end in a sabab khafīf (m s).');f[1].gone=true;f[0].st='s';f[0].star=true;return ok(`Qaṣr dropped the sākin ${urs(f[1].ch)} of the final sabab and made ${urs(f[0].ch)} sākin (e.g. ${A('fāʿilātun')} → ${A('fāʿilāt')}).`)}
+ if(id==='qat'){const w=finalWM(S);if(!w)return no('the rukn does not end in a complete watad majmūʿ (m m s).');w[2].gone=true;w[1].st='s';w[1].star=true;return ok(`Qaṭʿ dropped the final ${urs(w[2].ch)} of the watad and made ${urs(w[1].ch)} sākin.`)}
+ if(id==='tasbigh'){if(!finalSK(S))return no('the rukn does not end in a sabab khafīf (m s).');S.L.push({ch:'ا',st:'s',b:'ADD',pos:null,gone:false,star:false,added:true});return ok('Tasbīgh added an extra sākin “ا” after the final sabab khafīf.')}
+ if(id==='izala'){if(!finalWM(S))return no('the rukn does not end in a complete watad majmūʿ (m m s).');S.L.push({ch:'ا',st:'s',b:'ADD',pos:null,gone:false,star:false,added:true});return ok('Izāla added an extra sākin “ا” after the final watad majmūʿ.')}
+ if(id==='kharm'){const l=S.L[0];if(l.gone)return no('letter 1 is already gone.');if(l.b!=='WM')return no(`${A(S.r.tr)} does not begin with a watad majmūʿ.`);l.gone=true;return ok(`Kharm dropped letter 1 (${urs(l.ch)}) from the opening watad — the one ʿillat that touches the peg.`)}
+}
+function labels(applied){const used=new Set(),out=[];applied.forEach((id,i)=>{if(used.has(i))return;
+ const cb=COMBOS.find(c=>c.p.includes(id)&&c.p.every(p=>applied.some((x,j)=>x===p&&!used.has(j))));
+ if(cb){cb.p.forEach(p=>used.add(applied.findIndex((x,j)=>x===p&&!used.has(j))));out.push({n:cb.n,a:cb.a})}else{used.add(i);out.push({n:ALL[id].n,a:ALL[id].a})}});return out}
+
+/* ===================== Lab UI ===================== */
+let S=fresh(ARKAN[2]);
+function drawLab(){
+ $('ruknBtns').innerHTML=ARKAN.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${r===S.r}">${A(r.tr)}</button>`).join('');
+ const anyGone=S.L.some(l=>l.gone);
+ $('tiles').className='tiles'+(anyGone?' has-gone':'');
+ $('tiles').innerHTML=S.L.map((l,i)=>{const k=kind(l.b);
+  return `<div class="tile ${k}${l.b!==S.L[i-1]?.b?' nb':''}${l.gone?' gone':''}" role="img" aria-label="${l.added?'added letter':'letter '+l.pos}: ${l.ch}, ${l.st==='m'?'mutaharrik':'sākin'}${l.star?' (made sākin)':''}, ${k==='added'?'added':blk(l.b)}${l.gone?', removed':''}">
+  <span class="pos">${l.added?'+':l.pos}</span><span class="ch ur" lang="ur">${l.ch}</span><span class="st${l.star?' star':''}">${l.st}${l.star?'*':''}</span><span class="bk">${k==='added'?'added':blk(l.b)}</span></div>`}).join('');
+ const p=scan(S),nm=nameOf(p),lb=labels(S.applied);
+ const line=lb.length?`${A(S.r.tr)} → ${lb.map(x=>x.a).join(' ')} = ${nm?A(nm):'no standard name'}`:`${A(S.r.tr)} (sālim — no change applied yet)`;
+ const L=S.last;
+ $('result').innerHTML=`<div class="nm">${nm?A(nm):'<span class="empty">no standard name</span>'}</div>
+  <div class="pat">${p?bars(p):''}</div><div class="note">${p||'(empty)'}</div>
+  <div class="line">${line}</div>
+  ${lb.length?`<div class="applied">Applied: ${lb.map(x=>`${x.n} (${x.a})`).join(' + ')}</div>`:''}
+  ${L?(L.ok?`<div class="msg">${L.m}</div>`:`<div class="msg bad"><b>✗ Can't apply here.</b> ${ALL[L.id].n}: ${L.m}</div>`):'<div class="msg">No change yet. Pick one of the zihāfāt or ʿilal.</div>'}`;
+}
+$('zBtns').innerHTML=ZIH.map(c=>`<button type="button" data-x="${c.id}">${c.n} <small>${c.a} · ${c.act==='drop'?'drop':'make sākin'} ${c.pos} if ${c.need}</small></button>`).join('');
+$('iBtns').innerHTML=ILAL.map(c=>`<button type="button" data-x="${c.id}">${c.n} <small>${c.a}</small></button>`).join('');
+$('tryBtns').innerHTML=PRESETS.map(([r,seq,ex],i)=>`<button type="button" data-p="${i}">${A(r)} + ${seq.map(s=>ALL[s].n).join(' + ')} → ${ex.replace(/^\S+/,w=>arOf(w)?A(w):w)}</button>`).join('');
+$('ruknBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S=fresh(ARKAN[+b.dataset.r]);drawLab()});
+document.querySelector('#v-lab .groups').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;apply(S,b.dataset.x);drawLab()});
+$('reset').addEventListener('click',()=>{S=fresh(S.r);drawLab()});
+$('tryBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[r,seq]=PRESETS[+b.dataset.p];S=fresh(ARKAN.find(a=>a.tr===r));seq.forEach(id=>apply(S,id));drawLab();$('result').scrollIntoView({block:'nearest',behavior:'smooth'})});
+function runSeq(r,seq){const T=fresh(ARKAN.find(a=>a.tr===r));seq.forEach(id=>apply(T,id));const p=scan(T);return{p,nm:nameOf(p)||'no standard name',ok:T.last.ok}}
+
+/* ===================== Tables ===================== */
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f\u02be\u02bf\u02bc\u2019ʿʾ'·]/g,'').toLowerCase();
+const TABLES=[];
+function table(id,title,sub,cols,rows,extra=''){TABLES.push({id,title,sub,cols,rows,extra})}
+const blocksOf=r=>{const o=[];r.L.forEach(([, ,b])=>{if(o[o.length-1]!==b)o.push(b)});return o.map(blk)};
+const tr=t=>`<i>${t}</i>`;
+
+table('A','A. Letters and syllables','The four basic terms.',['Term','Symbol','Definition','Example'],[
+ ['Mutaharrik','m','A letter followed by a vowel','the <i>d</i> in <i>dil</i>'],
+ ['Sākin','s','A letter with no vowel (long vowels ا و ی count as sākin)','the <i>l</i> in <i>dil</i>'],
+ ['Long syllable','—','An m followed by an s','<i>dil</i>, <i>lun</i>, <i>nā</i>'],
+ ['Short syllable','u','An m not followed by an s','the <i>ka</i> in <i>kamal</i>']]);
+table('B','B. Building blocks','Mnemonic: <i>lam arā ʿalā ẓahri jabalin samakatan</i>.',['Word','Urdu','Block','Letters','Weight'],[
+ ['lam',urs('لَمْ'),'Sabab khafīf','m s','—'],['arā',urs('اَرَ'),'Sabab saqīl','m m','u u'],['ʿalā',urs('عَلیٰ'),'Watad majmūʿ','m m s','u —'],
+ ['ẓahri',urs('ظَہْرِ'),'Watad mafrūq','m s m','— u'],['jabalin',urs('جَبَلُن'),'Fāṣila ṣughrā','m m m s','u u —'],['samakatin',urs('سَمَکَتُن'),'Fāṣila kubrā','m m m m s','u u u —']],
+ '<p class="tent"><b>Tent picture:</b> bayt = tent, watad = peg (fixed), sabab = rope (can be loosened). That is why zihāfāt touch only sababs.</p>');
+table('C','C. The eight arkān','Letter count, blocks and weight worked out from the lab data.',['Name','Letters','Blocks in order','Weight'],
+ ARKAN.map(r=>[A(r.tr),r.L.length,blocksOf(r).join(' · '),scan(fresh(r))]));
+const zEx={khabn:'mustafʿilun',tayy:'mustafʿilun',qabz:'mafāʿīlun',kaff:'mafāʿīlun',izmar:'mutafāʿilun',asb:'mufāʿalatun',waqs:'mutafāʿilun',aql:'mufāʿalatun',hazf:'mafāʿīlun',qasr:'fāʿilātun',qat:'fāʿilun',tasbigh:'fāʿilātun',izala:'fāʿilun',kharm:'mafāʿīlun'};
+const ex=(r,seq)=>{const o=runSeq(r,seq);return `${A(r)} → ${A(o.nm)} <span class="p">(${o.p})</span>`};
+table('D','D. Zihāfāt','Act only on letters inside a sabab. Examples computed with the lab rules.',['Name','Adjective','What it does','Position','Example'],
+ ZIH.map(c=>[c.n,tr(c.a),`${c.act==='drop'?'Drops':'Makes sākin'} the letter if it is ${c.need==='s'?'sākin':'mutaharrik'}`,c.pos,ex(zEx[c.id],[c.id])]));
+table('E','E. ʿIlal','Examples computed with the lab rules.',['Name','Adjective','What it does','Position','Example'],
+ ILAL.map(c=>[c.n,tr(c.a),c.d,c.id==='kharm'?'1':(/tasbigh|izala/.test(c.id)?'after the end':'end'),ex(zEx[c.id],[c.id])]));
+const cEx={Kharb:'mafāʿīlun',Shatr:'mafāʿīlun',Shakl:'fāʿilātun',Khabl:'mustafʿilun',Khazl:'mutafāʿilun',Naqṣ:'mufāʿalatun'};
+table('F','F. Combined changes','Shown in the lab in place of the separate names once all parts are applied.',['Name','Adjective','Made of','Example'],
+ COMBOS.map(c=>[c.n,tr(c.a),c.p.map(p=>ALL[p].n).join(' + '),ex(cEx[c.n],c.p)]));
+table('G','G. Circles','Every reading of every circle.',['Circle','Base units','Start','Feet','Bahr','Tag'],
+ CIRCLES.flatMap(c=>c.r.map((r,i)=>[c.n,c.units.join(' '),i,AS(r[0]),r[1]?BL(r[1]):'no name',TAG[r[2]][0]+(r[3]?' — '+r[3]:'')])));
+table('H','H. Meter size','',['Name','Feet per sher'],[['murabbaʿ',4],['musaddas',6],['musamman',8]]);
+const TQ=[[['di','u'],['le','u'],['nā','—'],['dāñ','—']],[['tu','u'],['jhe','—'],['hu','u'],['ā','—']],[['kyā','—'],['hai','—']]];
+const TQ2=[[['ā','—'],['khi','u'],['ris','—'],['dar','—']],[['d','u'],['kī','—'],['da','u'],['vā','—']],[['kyā','—'],['hai','—']]];
+const tqHtml=m=>`<div class="ts">${m.map(f=>{const p=f.map(x=>x[1]).join(' ');return `<div class="f">${f.map(([s,w])=>`<span class="sy">${bars(w)}${s}</span>`).join('')}<span class="fn">${LOOKUP[p]?A(LOOKUP[p]):''}</span></div>`}).join('')}</div>`;
+table('I','I. Worked examples from Ghalib','',['Bahr','Feet','Line'],[
+ [BL('Hazaj musamman sālim'),AS('mafāʿīlun mafāʿīlun mafāʿīlun mafāʿīlun'),'<i>hazāroñ khwāhisheñ aisī ki har khwāhish pe dam nikle</i>'],
+ [BL('Khafīf musaddas makhbūn maḥżūf'),AS('fāʿilātun mafāʿilun faʿilun')+`<br><small>(first foot may be ${A('faʿilātun')}; last may be ${A('faʿlun')})</small>`,'<i>dil-e-nādāñ tujhe huā kyā hai</i><details class="tq"><summary>Taqṭīʿ of the matlaʿ</summary>'+tqHtml(TQ)+tqHtml(TQ2)+'</details>'],
+ [BL('Ramal musamman mashkūl'),AS('faʿilātu fāʿilātun faʿilātu fāʿilātun'),'<i>ye na thī hamārī qismat ki visāl-e-yār hotā</i>']]);
+table('J','J. Reading real words','How whole Urdu words weigh once the word-level rules apply (lesson 9).',['Word','Read as','Weight','Rule','Why'],
+ WORDS.map(x=>[urs(x.w),`<i>${x.tr}</i>`,x.p,RULE_NAME[x.rule],x.why]));
+
+const patK=k=>`<span class="p">${bars(k)}<span class="t">${k}</span></span>`;
+table('K','K. Urdu rules: taskīn and takhnīq','Three moving letters in a row: the middle one may be made sākin (lesson 10).',['Rule','Where','Before','After'],[
+ ['Taskīn-e-ausat','inside one foot',`${A('faʿilun')} ${patK('u u —')}`,`${A('faʿlun')} ${patK('— —')}`],
+ ['Taskīn-e-ausat','inside one foot',`${A('faʿilātun')} ${patK('u u — —')}`,`${A('mafʿūlun')} ${patK('— — —')}`],
+ ['Taskīn-e-ausat','inside one foot',`${A('muftaʿilun')} ${patK('— u u —')}`,`${A('mafʿūlun')} ${patK('— — —')}`],
+ ['Takhnīq','across two feet',`${A('mafʿūlu')} ${A('mafāʿīlun')} ${patK('— — u | u — — —')}`,`${A('mafʿūlun')} ${A('mafʿūlun')} ${patK('— — — | — — —')}`]]);
+$('tblHost').innerHTML=TABLES.map(t=>`<div class="tbl" id="t${t.id}"><h3>${t.title.slice(3)}</h3>${t.sub?`<p class="sub">${t.sub}</p>`:''}
+ <input class="filter" id="f${t.id}" type="search" placeholder="Filter ${t.title.slice(3)}…" aria-label="Filter table ${t.id}">
+ <div class="sortbar"><label for="s${t.id}">Sort by</label><select id="s${t.id}"><option value="">original order</option>${t.cols.map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select></div>
+ <div><table class="stack"><thead><tr>${t.cols.map((c,i)=>`<th aria-sort="none"><button type="button" data-i="${i}">${c}</button></th>`).join('')}</tr></thead>
+ <tbody>${t.rows.map((r,ri)=>`<tr data-o="${ri}">${r.map(v=>`<td${/^[u—+ |]+$/.test(String(v))?' class="p"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.extra}</div>`).join('');
+$('jump').innerHTML=TABLES.map(t=>`<button type="button" data-t="${t.id}">${t.title.slice(3)}</button>`).join('');
+$('jump').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('t'+b.dataset.t).scrollIntoView()});
+const sortTbl=(tb,i,dir)=>{const body=tb.tBodies[0],rows=[...body.rows];
+ rows.sort((a,b)=>i===''?a.dataset.o-b.dataset.o:dir*norm(a.cells[i].textContent).localeCompare(norm(b.cells[i].textContent),undefined,{numeric:true}));
+ rows.forEach(r=>body.appendChild(r));
+ [...tb.tHead.rows[0].cells].forEach((th,j)=>th.setAttribute('aria-sort',i!==''&&j===+i?(dir>0?'ascending':'descending'):'none'))};
+document.querySelectorAll('.tbl').forEach(box=>{const tb=box.querySelector('table');
+ tb.tHead.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const th=b.parentNode,d=th.getAttribute('aria-sort')==='ascending'?-1:1;sortTbl(tb,+b.dataset.i,d);box.querySelector('select').value=b.dataset.i});
+ box.querySelector('select').addEventListener('change',e=>sortTbl(tb,e.target.value,1));
+ box.querySelector('.filter').addEventListener('input',e=>{const q=norm(e.target.value.trim());[...tb.tBodies[0].rows].forEach(r=>r.hidden=q&&!norm(r.textContent+' '+[...r.querySelectorAll('[title]')].map(e=>e.title).join(' ')).includes(q))})});
+
+/* ===================== Scaffolded questions ===================== */
+let helpMode='auto',streak=0;const stats={n:0,right:0,clean:0};
+const level=()=>helpMode==='auto'?(streak>=4?0:streak>=2?1:2):+helpMode;
+const LVN=['Minimal — one hint on request','Light — hints on request','Full — first hint shown'];
+const helpHtml=id=>`<label for="${id}">Hints:</label><select id="${id}" class="helpSel"><option value="auto">Fade as I improve</option><option value="2">Always full</option><option value="1">Light</option><option value="0">Minimal</option></select><span>Now: <b>${LVN[level()]}</b></span>`;
+function syncHelp(){document.querySelectorAll('.help').forEach(h=>{const sel=h.querySelector('select');h.querySelector('span b').textContent=LVN[level()];if(sel)sel.value=helpMode})}
+document.addEventListener('change',e=>{if(e.target.classList.contains('helpSel')){helpMode=e.target.value;syncHelp()}});
+const pat=k=>`<span class="p" aria-label="${k.replace(/—/g,'long').replace(/\bu\b/g,'short').replace(/\+/g,'extra sākin')}">${bars(k)}<span class="t">${k}</span></span>`;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mkOpts=(ans,pool,render,n=4,keep=[])=>{const d=shuffle([...new Set(pool)].filter(x=>x!==ans&&!keep.includes(x))).slice(0,n-1-keep.length);return shuffle([ans,...keep,...d]).map(k=>({k,html:render(k)}))};
+let qid=0;
+function Q(box,q,onDone){
+ const id='q'+(++qid),L=level(),maxH=L===0?Math.min(1,q.hints.length):q.hints.length;
+ const st={tries:0,shown:L===2&&q.hints.length?1:0,done:false,wrong:[],fb:''};
+ const auto=st.shown;
+ const draw=focus=>{
+  const sel=box.querySelector(`input[name="${id}"]:checked`)?.value;
+  box.innerHTML=`<div class="q"><fieldset><legend>${q.prompt}</legend>${q.pre||''}
+  <div class="opts">${q.opts.map(o=>`<label class="opt${st.done&&o.k===q.ans?' right':''}${st.wrong.includes(o.k)?' wrong':''}"><input type="radio" name="${id}" value="${esc(o.k)}"${sel===o.k?' checked':''}${st.done?' disabled':''}><span>${o.html}</span></label>`).join('')}</div></fieldset>
+  ${st.shown?`<ol class="hints">${q.hints.slice(0,st.shown).map((h,i)=>`<li tabindex="-1"><b>Hint ${i+1}:</b> ${h}</li>`).join('')}</ol>`:''}
+  <div class="fb ${st.fbc||''}" tabindex="-1">${st.fb}</div>
+  <div class="qbar">${st.done?'':`<button type="button" class="btn pri" data-a="check">Check</button><button type="button" class="btn" data-a="hint"${st.shown>=maxH?' disabled':''}>${st.shown>=maxH?'No more hints':`Show a hint (${maxH-st.shown} left)`}</button>`}
+  ${q.demo?`<button type="button" class="btn" data-a="demo">${q.demo[0]==='lab'?'Try it in the lab':'Open the circle'}</button>`:''}${st.done&&q.next?`<button type="button" class="btn pri" data-a="next">Next question</button>`:''}${q.n?`<span class="qn">${q.n}</span>`:''}</div></div>`;
+  if(focus)box.querySelector(focus)?.focus();
+ };
+ box.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='hint'){st.shown=Math.min(maxH,st.shown+1);draw('.hints li:last-child');return}
+  if(a==='demo'){const[t,x,y]=q.demo;t==='lab'?openLab(x,y):openCircle(x,y);return}
+  if(a==='next'){q.next();return}
+  const v=box.querySelector(`input[name="${id}"]:checked`)?.value;
+  if(v==null){st.fb='Pick an answer first.';st.fbc='no';draw('.fb');return}
+  if(v===q.ans){st.done=true;const clean=st.tries===0&&st.shown<=auto;stats.n++;stats.right++;if(clean){stats.clean++;streak++}
+   st.fb=`<b>✓ Correct.</b> ${q.why}`;st.fbc='ok';draw('.fb');syncHelp();onDone&&onDone();return}
+  st.tries++;st.wrong.push(v);
+  if(st.tries>=2){st.done=true;stats.n++;streak=0;st.fb=`<b>✗ Not quite.</b> The answer is ${q.opts.find(o=>o.k===q.ans).html}. ${q.why}`;st.fbc='no';draw('.fb');syncHelp();onDone&&onDone();return}
+  streak=0;if(st.shown<q.hints.length)st.shown++;
+  st.fb=`<b>✗ Not yet.</b> ${st.shown?'Here is a hint — try once more.':'Try once more.'}`;st.fbc='no';syncHelp();draw('.fb')};
+ draw();
+}
+function openLab(r,seq){S=fresh(ARKAN.find(a=>a.tr===r));seq.forEach(id=>apply(S,id));drawLab();backTo();location.hash='lab'}
+function openCircle(c,s){ci=c;start=s;drawCircles();backTo();location.hash='circles'}
+function backTo(){const h=location.hash||'#learn';document.querySelectorAll('.back').forEach(b=>{b.hidden=!/^#(learn|practice)/.test(h);b.href=h;b.textContent=/^#practice/.test(h)?'← Back to practice':'← Back to the lesson'})}
+const ruknCards=list=>`<div class="mini">${list.map(r=>`<div><b>${A(r.tr)}</b><span>${blocksOf(r).join(' + ')}</span><br>${pat(scan(fresh(r)))}</div>`).join('')}</div>`;
+const tileStatic=r=>`<div class="tiles" aria-label="Letters of ${r.tr}">${r.L.map(([ch,st,b],i)=>`<div class="tile ${kind(b)}${b!==r.L[i-1]?.[2]?' nb':''}" role="img" aria-label="letter ${i+1}: ${ch}, ${st==='m'?'mutaharrik':'sākin'}, ${blk(b)}"><span class="pos">${i+1}</span><span class="ch ur" lang="ur">${ch}</span><span class="st">${st}</span><span class="bk">${blk(b)}</span></div>`).join('')}</div>`;
+const R_=tr=>ARKAN.find(a=>a.tr===tr);
+const nameOpt=k=>k==='CANT'?"Can't apply here":LOOKUP[k]?pat(k):A(k);
+function changeQ(r,seq,extra={}){const o=runSeq(r,seq),T=fresh(R_(r));seq.forEach(id=>apply(T,id));
+ const ans=o.ok?(nameOf(o.p)||o.p):'CANT';
+ return {ans,opts:mkOpts(ans,Object.values(LOOKUP),nameOpt,4,ans==='CANT'?[]:['CANT']),why:o.ok?`${T.last.m} Result: ${pat(o.p)} = ${A(ans)}.`:`${ALL[T.last.id].n}: ${T.last.m}`,demo:['lab',r,seq],...extra}}
+const fullBlock={SK:'sabab khafīf',SQ:'sabab saqīl',WM:'watad majmūʿ',WF:'watad mafrūq'};
+const W_=w=>WORDS.find(x=>x.w===w);
+const wordQ=x=>({prompt:`How does ${urs(x.w)} weigh?`,ans:x.p,opts:shuffle([x.p,...x.wrong.slice(0,3)]).map(k=>({k,html:pat(k)})),
+ hints:[`Say it aloud: <i>${x.tr}</i>.`,`Rule to think about: <b>${RULE_NAME[x.rule]}</b>.`],why:x.why});
+const wordCards=list=>`<div class="wordrow">${list.map(x=>`<div>${urs(x.w)}<i>${x.tr}</i><span class="p">${x.p}</span></div>`).join('')}</div>`;
+
+/* ===================== Lessons ===================== */
+const LESSONS=[
+{t:'Letters and syllables',body:()=>`<p>Every letter in a line is either <b>mutaharrik</b> (m), followed by a vowel, or <b>sākin</b> (s), with no vowel. The long vowels ${urs('ا و ی')} count as sākin letters.</p>
+<p>Letters pair up into syllables. An <b>m followed by an s</b> makes a <b>long</b> syllable, written —. An <b>m not followed by an s</b> makes a <b>short</b> syllable, written u.</p>
+<p>In <i>dil</i>, the <i>d</i> is m and the <i>l</i> is s, so <i>dil</i> is one long syllable. <i>lun</i> and <i>nā</i> are long too. The <i>ka</i> in <i>kamal</i> is short.</p>
+<figure class="fig"><div class="sylrow">
+<div class="syl"><b>dil</b>${bars('—')}<small>d = m · l = s</small></div>
+<div class="syl"><b>nā</b>${bars('—')}<small>n = m · ā = s</small></div>
+<div class="syl"><b>ka</b>${bars('u')}<small>k = m · no s</small></div>
+<div class="syl"><b>mal</b>${bars('—')}<small>m = m · l = s</small></div></div>
+<figcaption>A long bar is a long syllable (—), a short bar a short one (u). <i>ka-mal</i> = ${bars('u —')}</figcaption></figure>
+<p>Here is ${A('faʿūlun')} letter by letter. Read the row right to left; position 1 is on the right.</p>${tileStatic(R_('faʿūlun'))}`,
+ qs:[()=>({prompt:'Is the <i>ka</i> in <i>kamal</i> long or short?',opts:[{k:'u',html:'Short (u)'},{k:'—',html:'Long (—)'}],ans:'u',
+   hints:['Ask: is the <i>k</i> followed by a sākin letter?','After <i>ka</i> comes <i>m</i>, which has its own vowel — so it is not sākin.'],why:'The <i>k</i> is an m with no s after it, so <i>ka</i> is short.'}),
+  ()=>({prompt:`What is the weight of ${A('faʿūlun')}?`,pre:'<p class="note">Letters (in spelling order): '+R_('faʿūlun').L.map(l=>urs(l[0])+' '+l[1]).join(', ')+'</p>',
+   ...(a=>({ans:a,opts:mkOpts(a,['— u —','u u —','— — u','u — u'],pat)}))(scan(fresh(R_('faʿūlun')))),
+   hints:['Go through the letters in order and pair each m with an s right after it.',`${urs('ف')} is m, but the next letter ${urs('ع')} is also m — so ${urs('ف')} is short.`,`${urs('ع و')} = m s = —, and ${urs('ل ن')} = m s = —.`],
+   why:`${urs('ف')} = u, ${urs('ع و')} = —, ${urs('ل ن')} = —, so ${A('faʿūlun')} = ${pat('u — —')}.`})]},
+{t:'Four building blocks',body:()=>`<p>Syllables group into four blocks. Learn them with the phrase <i>lam arā ʿalā ẓahri</i>:</p>
+<div class="mini"><div class="sabab"><b>${urs('لَمْ')}</b><span>Sabab khafīf · SK</span><br>${pat('—')} m s</div><div class="sabab"><b>${urs('اَرَ')}</b><span>Sabab saqīl · SQ</span><br>${pat('u u')} m m</div><div class="watad"><b>${urs('عَلیٰ')}</b><span>Watad majmūʿ · WM</span><br>${pat('u —')} m m s</div><div class="watad"><b>${urs('ظَہْرِ')}</b><span>Watad mafrūq · WF</span><br>${pat('— u')} m s m</div></div>
+<p>The whole mnemonic goes on: <i>jabalin</i> is a fāṣila ṣughrā (u u —) and <i>samakatin</i> a fāṣila kubrā (u u u —).</p>
+<p><b>Picture a tent.</b> The bayt is the tent, the <b>watad is the peg</b> (fixed) and the <b>sabab is the rope</b> (it can be loosened). Every change in lesson 4 works on that idea.</p>
+<figure class="fig"><svg viewBox="0 0 520 230" role="img" aria-label="A tent held by ropes tied to pegs: the ropes are sababs, the pegs are watads">
+<defs><pattern id="pegh" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--wat);stroke-width:2"/></pattern></defs>
+<line x1="20" y1="192" x2="500" y2="192" style="stroke:var(--line);stroke-width:2"/>
+<polygon points="180,192 260,58 340,192" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+<line x1="260" y1="58" x2="260" y2="192" style="stroke:var(--ink);stroke-width:2"/>
+<text x="260" y="182" text-anchor="middle" style="fill:var(--mut);font-size:13px">bayt</text>
+<path d="M260 60 Q170 110 86 182" style="fill:none;stroke:var(--sab);stroke-width:3.5"/>
+<path d="M260 60 Q350 110 434 182" style="fill:none;stroke:var(--sab);stroke-width:3.5;stroke-dasharray:9 6"/>
+<rect x="78" y="178" width="16" height="34" rx="3" style="fill:url(#pegh);stroke:var(--wat);stroke-width:2"/>
+<rect x="426" y="178" width="16" height="34" rx="3" style="fill:url(#pegh);stroke:var(--wat);stroke-width:2"/>
+<text x="150" y="96" text-anchor="end" style="fill:var(--sab);font-weight:700;font-size:15px">sabab = rope</text>
+<text x="150" y="114" text-anchor="end" style="fill:var(--sab);font-size:13px">can be loosened (zihāf)</text>
+<text x="372" y="96" style="fill:var(--sab);font-size:13px">a loosened rope</text>
+<text x="86" y="226" text-anchor="middle" style="fill:var(--wat);font-weight:700;font-size:15px">watad = peg</text>
+<text x="434" y="226" text-anchor="middle" style="fill:var(--wat);font-size:13px">stays fixed</text>
+</svg><figcaption>Zihāfāt loosen ropes (sababs) and never move a peg (watad).</figcaption></figure>`,
+ qs:[()=>({prompt:'Which block is m m s?',opts:shuffle(['SK','SQ','WM','WF']).map(k=>({k,html:`${k} — ${fullBlock[k]}`})),ans:'WM',hints:['m m s has three letters, so it is a watad, not a sabab.','A watad majmūʿ keeps its two m letters together (“joined”).'],why:`Watad majmūʿ = m m s = ${pat('u —')}, like ${urs('عَلیٰ')}.`}),
+  ()=>({prompt:'In the tent picture, which part can be loosened?',opts:[{k:'sabab',html:'The sabab (rope)'},{k:'watad',html:'The watad (peg)'}],ans:'sabab',hints:['Pegs are hammered in and stay fixed.'],why:'The sabab is the rope. That is why zihāfāt only ever touch a sabab.'})]},
+{t:'The eight arkān',body:()=>`<p>A <b>rukn</b> (foot) is a short chain of blocks. These are the eight base arkān:</p>${ruknCards(ARKAN)}
+<p>Every letter keeps a position number (1–7) in spelling order. Those numbers matter in the next lesson.</p>${tileStatic(R_('mafāʿīlun'))}`,
+ qs:[()=>({prompt:`${A('mafāʿīlun')} is WM + SK + SK. What is its weight?`,...(a=>({ans:a,opts:mkOpts(a,['— u — —','— — u —','u u — —','— — — u'],pat)}))(scan(fresh(R_('mafāʿīlun')))),
+   hints:[`WM = ${pat('u —')} and SK = ${pat('—')}.`,'Write them one after another: WM, then SK, then SK.'],why:`WM (${pat('u —')}), then SK (${pat('—')}), then SK (${pat('—')}) gives ${pat('u — — —')}.`}),
+  ()=>({prompt:'Which of these arkān contains a watad mafrūq?',...(()=>{const a='mafʿūlātu';return{ans:a,opts:mkOpts(a,['mafāʿīlun','fāʿilātun','mustafʿilun','faʿūlun'],A)}})(),
+   hints:['A watad mafrūq is m s m — it ends in an m.','Look for the rukn whose last letter is mutaharrik.'],why:`${A('mafʿūlātu')} ends ${urs('ل ا ت')} = m s m: a watad mafrūq. Its weight is ${pat('— — — u')}.`})]},
+{t:'Zihāfāt: loosening the rope',body:()=>`<p>A <b>zihāf</b> changes one letter, and only a letter inside a <b>sabab</b>. If the target letter is in a watad, the change is refused: the peg is protected.</p>
+<p>Positions always refer to the <b>original</b> letter numbers, even after earlier letters are gone.</p>
+<ul>${ZIH.map(c=>`<li><b>${c.n}</b> (${c.a}): ${c.act==='drop'?'drop':'make sākin'} letter ${c.pos} if it is ${c.need==='s'?'sākin':'mutaharrik'}</li>`).join('')}</ul>`,
+ qs:[()=>changeQ('mustafʿilun',['khabn'],{prompt:`Apply <b>Khabn</b> to ${A('mustafʿilun')}. What do you get?`,pre:tileStatic(R_('mustafʿilun')),
+   hints:['Khabn drops letter 2 if it is sākin — and only inside a sabab.',`Letter 2 is ${urs('س')}: sākin, in a sabab khafīf. So it goes.`,`What is left: ${urs('م ت ف ع ل ن')} = m m s m m s.`]}),
+  ()=>changeQ('faʿūlun',['khabn'],{prompt:`Apply <b>Khabn</b> to ${A('faʿūlun')}. What happens?`,pre:tileStatic(R_('faʿūlun')),
+   hints:['Before dropping anything, check which block letter 2 belongs to.',`${A('faʿūlun')} starts with a watad majmūʿ: ${urs('ف ع و')}.`]})]},
+{t:'ʿIlal: changes at the edges',body:()=>`<p>An <b>ʿillat</b> works at the end of a rukn (or, for Kharm, the very start).</p>
+<ul>${ILAL.map(c=>`<li><b>${c.n}</b> (${c.a}): ${c.d}</li>`).join('')}</ul>
+<p>Kharm is the one ʿillat that touches the peg. When an extra sākin is left over at the end after a long syllable, the pattern shows it as <b>+</b>, and the name gains <i>-ān</i>.</p>`,
+ qs:[()=>changeQ('mafāʿīlun',['hazf'],{prompt:`Apply <b>Ḥażf</b> to ${A('mafāʿīlun')}.`,pre:tileStatic(R_('mafāʿīlun')),
+   hints:['Ḥażf removes the final sabab khafīf: the last two letters, if they are m s.',`The last two letters are ${urs('ل ن')}: m s, a sabab khafīf.`,`Left: ${urs('م ف ا ع ی')} = ${pat('u — —')}.`]}),
+  ()=>({prompt:`Apply <b>Izāla</b> to ${A('fāʿilun')}. What is the new weight?`,...(a=>({ans:a,opts:mkOpts(a,['— u —','— u — —','— — +','u — — +'],pat)}))(runSeq('fāʿilun',['izala']).p),
+   hints:[`${A('fāʿilun')} ends in a watad majmūʿ (${urs('ع ل ن')}).`,'Izāla adds a sākin ا after it. A sākin left over after a long syllable is shown as +.'],why:`${pat('— u —')} plus an extra sākin = ${pat('— u — +')}, named ${A('fāʿilān')}.`,demo:['lab','fāʿilun',['izala']]})]},
+{t:'Combined names',body:()=>`<p>Some changes come in pairs so often that the pair has its own name. When both parts are applied, the lab shows the combined name instead.</p>
+<ul>${COMBOS.map(c=>`<li><b>${c.n}</b> (${c.a}) = ${c.p.map(p=>ALL[p].n).join(' + ')}</li>`).join('')}</ul>`,
+ qs:[()=>({prompt:'Kharm + Kaff together are called…',...(()=>{const a='Kharb';return{ans:a,opts:mkOpts(a,COMBOS.map(c=>c.n),k=>{const c=COMBOS.find(x=>x.n===k);return `${k} (${c.a})`})}})(),
+   hints:['Kharm makes a rukn <i>akhram</i>. The pair keeps the “akh-” sound.'],why:'Kharm + Kaff = Kharb, adjective <i>akhrab</i>.'}),
+  ()=>changeQ('mafāʿīlun',['kharm','kaff'],{prompt:`What is ${A('mafāʿīlun')} after Kharm and then Kaff (akhrab)?`,
+   hints:['Kharm drops letter 1, Kaff drops letter 7.',`That removes ${urs('م')} and ${urs('ن')}.`,`Left: ${urs('ف ا ع ی ل')} = ${pat('— — u')}.`]})]},
+{t:'Circles: one chain, many meters',body:()=>`<p>A <b>circle</b> (dāʾira) is a chain of blocks written round a ring. Start reading at a different block (<b>fakk</b>) and the same chain gives a different bahr.</p>
+<p>Each reading is tagged: used by Arab poets, added by Persian prosodists, or <b>muhmal</b> (unused).</p>
+<p>The Mujtaliba chain WM SK SK, read from its three starting points, gives three bahrs. <a href="#circles" data-circle="2">Turn the circles yourself →</a></p><div class="mini">${CIRCLES[2].r.map((r,i)=>`<div><b>${BL(r[1])}</b><span>start ${i}: ${readOf(CIRCLES[2],i).join(' ')}</span><br>${AS(r[0])}</div>`).join('')}</div>`,
+ qs:[()=>({prompt:'Mujtaliba is WM SK SK. Start at unit 1 (the first SK). Which bahr?',...(()=>{const a='Rajaz';return{ans:a,opts:mkOpts(a,['Hazaj','Ramal','Kāmil','Wāfir'],A)}})(),
+   hints:['From unit 1, read clockwise for one turn: SK, SK, WM.',`That is ${pat('— — u —')}.`,`${pat('— — u —')} is ${A('mustafʿilun')}.`],why:`SK SK WM = ${A('mustafʿilun')} = ${A('Rajaz')}.`,demo:['circle',2,1]}),
+  ()=>({prompt:'Muʾtalifa is WM SQ SK. What is the reading that starts at unit 2?',opts:Object.entries(TAG).map(([k,v])=>({k,html:v[0]})),ans:'muhmal',
+   hints:['Starting at unit 2 gives SK WM SQ.','That pattern has no rukn name at all.'],why:'SK WM SQ (— u — u u) has no name: it is muhmal, unused.',demo:['circle',1,2]})]},
+{t:'Meter and scansion',body:()=>`<p>A meter repeats its feet across the sher: <b>murabbaʿ</b> has 4 feet per sher, <b>musaddas</b> 6, <b>musamman</b> 8. The full name gives bahr, size and changes, e.g. ${A('Khafīf musaddas makhbūn maḥżūf')}.</p>
+<p>Ghalib’s <i>dil-e-nādāñ tujhe huā kyā hai</i> is in that meter: ${AS('fāʿilātun mafāʿilun faʿilun')}. The first foot may be ${A('faʿilātun')}; the last may be ${A('faʿlun')}.</p>
+<p><b>Taqṭīʿ</b> (scansion) marks every syllable:</p>${tqHtml(TQ)}${tqHtml(TQ2)}`,
+ qs:[()=>({prompt:'<i>di le nā dāñ</i> scans as u u — —. Which foot is that?',...(()=>{const a=LOOKUP['u u — —'];return{ans:a,opts:mkOpts(a,['fāʿilātun','mafāʿilun','mustafʿilun'],A)}})(),
+   hints:[`${A('fāʿilātun')} is ${pat('— u — —')}. Compare the first syllable.`,'The first long syllable has become short.'],why:`${pat('u u — —')} = ${A('faʿilātun')}, the allowed first foot.`}),
+  ()=>({prompt:'How many feet per sher does a <b>musaddas</b> meter have?',opts:shuffle(['4','6','8']).map(k=>({k,html:k})),ans:'6',hints:['Murabbaʿ is the smallest, musamman the largest.'],why:'Musaddas = 6 feet per sher (3 per misra).'})]},
+{t:'Reading real words',isNew:true,body:()=>`<p>Scanning a line means weighing whole words, and Urdu spelling does not always show how a word is said. A few rules decide most cases. The studio's Scan page applies them and names each one under <b>+ letters &amp; words</b>.</p>
+<p><b>Noon ghunna (${urs('نونِ غنّہ')}).</b> A ${urs('ن')} between a long vowel and a consonant is usually nasal: it colours the vowel and has <b>no weight</b>. ${urs('کھینچا')} is <i>khē<span class="gh">(n)</span>-chā</i>, two longs, not <i>khē-n-chā</i>. A final ${urs('ں')} is always ghunna (${urs('جہاں')} = <i>ja-hā(n)</i>). But where the ${urs('ن')} starts a syllable of its own, as in ${urs('جانب')} <i>jā-nib</i>, it is a real consonant.</p>
+<figure class="fig"><div class="sylrow">
+<div class="syl"><b>khē<span class="faint">n</span></b>${bars('—')}<small>ن nasal: no weight</small></div>
+<div class="syl"><b>chā</b>${bars('—')}<small>long</small></div>
+<span class="arrow">·</span>
+<div class="syl"><b>jā</b>${bars('—')}<small>long</small></div>
+<div class="syl"><b>nib</b>${bars('—')}<small>ن opens a syllable</small></div></div>
+<figcaption>${urs('کھینچا')} = ${bars('— —')} with a ghunna; ${urs('جانب')} = ${bars('— —')} with a real ن.</figcaption></figure>
+${wordCards([W_('کھینچا'),W_('پانچ'),W_('جہاں'),W_('جانب')])}
+<p><b>Izafat (${urs('اضافت')}).</b> The izafat zer adds a syllable: ${urs('دلِ')} is <i>di-le</i>, and the meter may lengthen that last syllable. After a word ending in ${urs('ی')} the izafat is often written on a hamza, ${urs('ئِ')}: the long ī shortens to i and the izafat adds <i>ye</i>. So ${urs('تریاکی')} <i>tir-yā-kī</i> (— — —) becomes ${urs('تریاکئِ')} <i>tir-yā-ki-ye</i> (— — u —).</p>
+<figure class="fig"><div class="morph">
+<div class="side"><span class="nm">${urs('تریاکی')} tir-yā-kī</span><div class="sylrow"><div class="syl"><b>tir</b>${bars('—')}</div><div class="syl"><b>yā</b>${bars('—')}</div><div class="syl"><b>kī</b>${bars('—')}</div></div></div>
+<span class="arrow">→</span>
+<div class="side"><span class="nm">${urs('تریاکئِ')} tir-yā-ki-ye</span><div class="sylrow"><div class="syl"><b>tir</b>${bars('—')}</div><div class="syl"><b>yā</b>${bars('—')}</div><div class="syl"><b>ki</b>${bars('u')}<small>shortened</small></div><div class="syl add"><b>ye</b>${bars('—')}<small>izafat</small></div></div></div>
+</div><figcaption>The izafat shortens the final ī and adds its own syllable.</figcaption></figure>
+${wordCards([W_('دلِ'),W_('ساقیِ'),W_('تریاکئِ')])}
+<p><b>Flexible endings.</b> A long vowel at the end of a word (${urs('ا ے ی و')}) may be shortened to fit the meter, so the engine marks it <b>x</b> (either). A final ${urs('ہ')} after a short vowel is silent: ${urs('کہ')} is one short syllable.</p>
+<p class="studio">When a line misses its bahr, the Scan page's <b>Where it breaks</b> box names the word at fault and suggests which of these rules could fix it, for example “Is the ن a noon ghunna?” or “Read the izafat as a syllable”.</p>`,
+ qs:[()=>({...wordQ(W_('کھینچا')),hints:['Say it aloud: <i>khē(n)-chā</i>. How many syllables do you hear?','The ن comes after the long ی and before the consonant چ: a noon ghunna, no weight.']}),
+  ()=>({...wordQ(W_('تریاکئِ')),hints:['Start from تریاکی: <i>tir-yā-kī</i> = — — —.','The ئِ is an izafat: the long kī shortens to ki, and the izafat adds one more syllable, ye.']}),
+  ()=>({prompt:`In which word is the ${urs('ن')} a real consonant, not a noon ghunna?`,ans:'جانب',opts:shuffle(['جانب','پانچ','کھینچا','باندھ']).map(k=>({k,html:urs(k)})),
+   hints:['A ghunna ن closes a long vowel and has no vowel of its own.','Listen for a ن that starts a new syllable with its own vowel.'],why:`${urs('جانب')} is <i>jā-nib</i>: the ن carries a zer and opens the syllable <i>nib</i>. In the others it is nasal.`})]},
+{t:'Taskīn and takhnīq',isNew:true,body:()=>`<p>These two rules are not classical Arabic, but Urdu scansion leans on them all the time. Both start from the same thing: <b>three mutaharrik letters in a row</b>. The middle one may be made sākin, so <b>two shorts become one long</b>.</p>
+<p><b>Taskīn-e-ausat</b> (${urs('تسکینِ اوسط')}, “quietening the middle”) does this inside one foot:</p>
+<figure class="fig"><div class="morph">
+<div class="side"><span class="nm">${A('faʿilun')}</span>${tileStatic({tr:'faʿilun',L:[['ف','m','SQ'],['ع','m','SQ'],['ل','m','SK'],['ن','s','SK']]})}${pat('u u —')}</div>
+<span class="arrow">→</span>
+<div class="side"><span class="nm">${A('faʿlun')}</span>${tileStatic({tr:'faʿlun',L:[['ف','m','SK'],['ع','s','SK'],['ل','m','SK2'],['ن','s','SK2']]})}${pat('— —')}</div>
+</div><figcaption>ف ع ل are three moving letters; the middle ع is made sākin.</figcaption></figure>
+<p>That is why ${A('faʿilun')} and ${A('faʿlun')} take turns at the end of <i>dil-e-nādāñ</i>, and why ${A('faʿilātun')} (${pat('u u — —')}) may become ${A('mafʿūlun')} (${pat('— — —')}).</p>
+<p><b>Takhnīq</b> (${urs('تخنیق')}) is the same rule across two feet. When one foot ends on a short and the next begins with a short, the middle of the three moving letters becomes sākin and both feet are renamed:</p>
+<figure class="fig"><div class="morph">
+<div class="side"><span class="nm">${A('mafʿūlu')} ${A('mafāʿīlun')}</span>${pat('— — u | u — — —')}</div>
+<span class="arrow">→</span>
+<div class="side"><span class="nm">${A('mafʿūlun')} ${A('mafʿūlun')}</span>${pat('— — — | — — —')}</div>
+</div><figcaption>lu + ma + fā: the m of ma is made sākin, closing <i>lum</i>.</figcaption></figure>
+<p>This is how ${BL('Hazaj')} akhrab produces lines full of long syllables.</p>
+<p class="studio">The Scan page applies both rules when it matches a line. When a line only fits after one of them, its card lists “Taskīn-e-ausat” or “Takhnīq” under <b>Rules applied in this line</b> and shows the renamed feet.</p>${bahrLinks('Hazaj')}`,
+ qs:[()=>({prompt:`Apply taskīn-e-ausat to ${A('faʿilātun')} (${pat('u u — —')}). What do you get?`,ans:'— — —',opts:shuffle(['— — —','u — —','— u —','— — — —']).map(k=>({k,html:pat(k)})),
+   hints:['Find the three moving letters in a row: the two shorts and the first letter of the long after them.','The two shorts become one long.'],why:`${pat('u u — —')} → ${pat('— — —')}: ${A('faʿilātun')} becomes ${A('mafʿūlun')}.`}),
+  ()=>({prompt:`After takhnīq, what does ${A('mafʿūlu')} ${A('mafāʿīlun')} become?`,ans:'— — — | — — —',opts:shuffle(['— — — | — — —','— — u | u — — —','— — | — — —','— — — | — — — —']).map(k=>({k,html:pat(k)})),
+   hints:['The first foot ends on a short (lu), the second starts on a short (ma).','lu and ma merge into one long; count the syllables again.'],why:`${pat('— — u | u — — —')} → ${pat('— — — | — — —')}: ${A('mafʿūlun')} ${A('mafʿūlun')}.`}),
+  ()=>({prompt:`Can taskīn-e-ausat change ${A('mafāʿilun')} (${pat('u — u —')})?`,ans:'no',opts:[{k:'no',html:'No: it has no two shorts in a row'},{k:'yes',html:'Yes: it becomes — — —'}],
+   hints:['The rule needs two shorts next to each other.'],why:`${pat('u — u —')} never has two shorts together, so there are no three moving letters in a row.`})]}
+];
+let lsnI=0;
+/* progress, kept in this browser: the lessons whose questions have all been answered, and the last one worked on */
+const SAVE='aruuz-learn';let saved={done:[],stop:null};
+try{const o=JSON.parse(localStorage.getItem(SAVE)),ok=n=>Number.isInteger(n)&&n>0&&n<=LESSONS.length;if(o)saved={done:(o.done||[]).filter(ok),stop:ok(o.stop)?o.stop:null}}catch(e){}
+const keep=()=>{try{localStorage.setItem(SAVE,JSON.stringify(saved))}catch(e){}};
+/* where to go on: the last lesson worked on or, once that is done, the next one that is not */
+const goOn=()=>{const s=saved.stop;if(!s||!saved.done.includes(s))return s;for(let n=s+1;n<=LESSONS.length;n++)if(!saved.done.includes(n))return n;return null};
+/* the studio page draws the list of lessons beside the frame, from this */
+const tell=()=>{try{parent.postMessage({aruuzLab:'lessons',titles:LESSONS.map(l=>l.t),at:lsnI+1,done:[...saved.done],stop:goOn(),parts:[...document.querySelectorAll('[data-part]')].map(e=>e.dataset.part||e.textContent)},location.origin)}catch(e){}};
+function drawSteps(){$('steps').innerHTML=LESSONS.map((l,i)=>`<li><a href="#learn-${i+1}"${i===lsnI?' aria-current="step"':''}><span class="n">${i+1}</span><span class="t">${l.t}</span>${saved.done.includes(i+1)?'<span class="tick" role="img" aria-label="done">✓</span>':''}</a></li>`).join('')}
+/* sets each stretch of text beside the figure, letters or list that follows it, and marks the paragraphs that open with a heading in bold */
+function lay(box){
+ const vis=e=>e.matches('.fig,.mini,.tiles,.wordrow,.ts,.studio,ul'),out=[];let p=null;
+ for(const e of [...box.children]){const v=vis(e),big=e.matches('.mini')&&e.children.length>4;
+  if(!v&&e.matches('p')&&e.firstChild?.nodeName==='B')e.dataset.part=e.firstChild.textContent.replace(/\s*\(.*\)|\.\s*$/g,'');
+  if(big){const w=document.createElement('div');w.className='pair wide';w.append(e);out.push(w);p=null;continue}
+  if(!p||(!v&&p.children[1].children.length)){p=document.createElement('div');p.className='pair';p.innerHTML='<div class="txt"></div><div class="vis"></div>';out.push(p)}
+  p.children[v?1:0].append(e)}
+ box.replaceChildren(...out)}
+function drawLesson(){
+ drawSteps();
+ const l=LESSONS[lsnI];
+ $('lesson').innerHTML=`<div class="eyebrow">Lesson ${lsnI+1} of ${LESSONS.length}</div><h3>${l.t}</h3><div id="text">${l.body()}</div>
+ <div class="check"><h4 data-part>Check yourself</h4><div class="help" id="helpL">${helpHtml('hsL')}</div></div>${l.qs.map((_,i)=>`<div id="lq${i}"></div>`).join('')}
+ <p class="fin" id="fin" role="status"></p><div class="lnav">${lsnI?`<a href="#learn-${lsnI}"><span><small>Previous lesson</small>${LESSONS[lsnI-1].t}</span></a>`:''}${lsnI<LESSONS.length-1?`<a class="pri" href="#learn-${lsnI+2}"><span><small>Next lesson</small>${LESSONS[lsnI+1].t}</span><span aria-hidden="true">→</span></a>`:'<a class="pri" href="#practice"><span><small>That was the last lesson</small>Go to practice</span><span aria-hidden="true">→</span></a>'}</div>`;
+ lay($('text'));
+ const n=lsnI+1;let left=l.qs.length;
+ l.qs.forEach((f,i)=>Q($(`lq${i}`),{n:`Question ${i+1} of ${l.qs.length}`,...f()},()=>{if(!--left&&!saved.done.includes(n))saved.done.push(n);saved.stop=n;if(!left)$('fin').textContent='✓ Lesson done';keep();drawSteps();tell()}));syncHelp();
+ tell();
+ /* on phones the lessons slide sideways: keep the open one in view */
+ const st=$('steps'),cur=st.querySelector('[aria-current]').parentNode;st.scrollLeft=cur.offsetLeft-(st.clientWidth-cur.offsetWidth)/2;
+}
+
+/* ===================== Practice ===================== */
+const PAIRS=ARKAN.flatMap(r=>[...ZIH,...ILAL].map(c=>({r:r.tr,c:c.id,ok:runSeq(r.tr,[c.id]).ok})));
+const DRILLS={
+ scan(){const r=rnd(ARKAN),a=scan(fresh(r)),f=a.split(' ')[0];return{prompt:`What is the weight of ${A(r.tr)}?`,pre:tileStatic(r),ans:a,opts:mkOpts(a,ARKAN.map(x=>scan(fresh(x))),pat),
+  hints:['Read in spelling order (position 1 first). Pair each m with an s right after it: —. An m on its own: u.',`It opens with ${pat(f)}.`],why:`${A(r.tr)} = ${pat(a)}.`,demo:['lab',r.tr,[]]}},
+ block(){const k=rnd(['SK','SQ','WM','WF']),a=UNIT[k].w.join(' ');return{prompt:`What is the weight of a <b>${fullBlock[k]}</b> (${k})?`,ans:a,opts:mkOpts(a,['—','u u','u —','— u'],pat),
+  hints:[`${k} is ${({SK:'m s',SQ:'m m',WM:'m m s',WF:'m s m'})[k]}.`],why:`A ${fullBlock[k]} weighs ${pat(a)}.`}},
+ change(){const ok=Math.random()<.65,pp=rnd(PAIRS.filter(x=>x.ok===ok)),c=ALL[pp.c],r=R_(pp.r);
+  const tgt=c.pos?(r.L[c.pos-1]?`Letter ${c.pos} is ${urs(r.L[c.pos-1][0])}: ${r.L[c.pos-1][1]==='m'?'mutaharrik':'sākin'}, in a ${fullBlock[blk(r.L[c.pos-1][2])]}.`:`${A(r.tr)} has only ${r.L.length} letters.`):`${A(r.tr)} starts with a ${fullBlock[blk(r.L[0][2])]} and ends with a ${fullBlock[blk(r.L.at(-1)[2])]}.`;
+  return changeQ(pp.r,[pp.c],{prompt:`Apply <b>${c.n}</b> to ${A(pp.r)}. What do you get?`,pre:tileStatic(r),hints:[c.pos?`${c.n} ${c.act==='drop'?'drops':'makes sākin'} letter ${c.pos} if it is ${c.need==='s'?'sākin':'mutaharrik'} — inside a sabab only.`:`${c.n}: ${c.d}.`,tgt]})},
+ circle(){const c0=Math.floor(Math.random()*CIRCLES.length),c=CIRCLES[c0],s=Math.floor(Math.random()*c.units.length),rd=c.r[s],a=rd[1]||'—';
+  const same=c.r.map(x=>x[1]||'—'),all=CIRCLES.flatMap(x=>x.r.map(y=>y[1]||'—'));
+  const pool=shuffle(same).filter(x=>x!==a).slice(0,3);while(pool.length<3){const x=rnd(all);if(x!==a&&!pool.includes(x))pool.push(x)}
+  const seq=readOf(c,s),w=seq.flatMap(u=>UNIT[u].w).join(' ');
+  return{prompt:`${c.n} circle: ${c.units.join(' ')}. Start at unit ${s}. Which bahr?`,ans:a,opts:shuffle([a,...pool]).map(k=>({k,html:k==='—'?'No name (muhmal)':A(k)})),
+   hints:[`Read clockwise from unit ${s}: ${seq.join(' ')}.`,`That gives ${pat(w)}.`,`The feet: ${AS(rd[0])}.`],why:`${AS(rd[0])} → ${rd[1]?A(rd[1]):'no name'} (${TAG[rd[2]][0]}).`,demo:['circle',c0,s]}},
+ tag(){const all=CIRCLES.flatMap(c=>c.r.filter(r=>r[1]).map(r=>({c,r}))),x=rnd(all);
+  const pers=all.filter(y=>y.r[2]==='persian').map(y=>A(y.r[1])).join(', '),muh=all.filter(y=>y.r[2]==='muhmal').map(y=>A(y.r[1])).join(', ');
+  return{prompt:`How is ${A(x.r[1])} tagged?`,ans:x.r[2],opts:Object.entries(TAG).map(([k,v])=>({k,html:v[0]})),hints:[`It comes from the ${x.c.n} circle.`,`The Persian additions are ${pers}. The named muhmal readings are ${muh}.`],why:`${A(x.r[1])}: ${TAG[x.r[2]][0]}.`}},
+ word(){return wordQ(rnd(WORDS))}
+};
+const DT=[['mix','Mix',Object.keys(DRILLS)],['basics','Scanning',['scan','block']],['changes','Changes',['change']],['circles','Circles',['circle','tag']],['words','Words',['word']]];
+let dt=0;
+function drawTypes(){$('dTypes').innerHTML=DT.map((d,i)=>`<button type="button" aria-pressed="${i===dt}" data-t="${i}">${d[1]}</button>`).join('')}
+function drawScore(){$('score').innerHTML=`<div><b>${stats.n}</b>answered</div><div><b>${stats.right}</b>right</div><div><b>${stats.clean}</b>right with no extra help</div><div><b>${streak}</b>streak</div>`}
+function nextDrill(){const q=DRILLS[rnd(DT[dt][2])]();q.next=nextDrill;Q($('drill'),q,drawScore);drawScore();syncHelp()}
+$('dTypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dt=+b.dataset.t;drawTypes();nextDrill()});
+$('helpP').innerHTML=helpHtml('hsP');
+drawTypes();
+
+/* ===================== Routing ===================== */
+const views=['learn','practice','circles','lab','tables'];
+let drilled=false;
+function route(){const h=location.hash.slice(1),m=h.match(/^learn-(\d+)$/),v=m?'learn':views.includes(h)?h:'learn';
+ views.forEach(x=>{$('v-'+x).hidden=x!==v});document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='learn'){const n=m?Math.min(LESSONS.length,Math.max(1,+m[1]))-1:lsnI;if(m){saved.stop=n+1;keep()}if(n!==lsnI||!$('lesson').innerHTML){lsnI=n;drawLesson()}}
+ document.documentElement.classList.toggle('course',v==='learn');
+ if(v==='practice'&&!drilled){drilled=true;nextDrill()}
+ if(!['lab','circles'].includes(v))document.querySelectorAll('.back').forEach(b=>b.hidden=true);
+ /* tell the studio page (the iframe's parent) which view is open */
+ if(parent===window)scrollTo(0,0);
+ try{parent.postMessage({aruuzLab:'route',hash:location.hash||'#learn'},location.origin)}catch(e){}}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-circle]');if(a){ci=+a.dataset.circle;start=0;drawCircles();backTo()}});
+/* links to studio pages: let the studio's router open them; on its own the page just follows the link */
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-studio]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+ if(parent!==window){e.preventDefault();try{parent.postMessage({aruuzLab:'navigate',to:a.dataset.studio},location.origin)}catch(err){top.location.href=a.href}}});
+drawCircles();drawLab();route();
+window.__aruuz={LESSONS,DRILLS,stats,CIRCLES,WORDS,readOf,runSeq,scan,fresh,apply,labels,nameOf,ARKAN};
+}
+</script>
+</body>
+</html>

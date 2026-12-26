@@ -474,6 +474,12 @@ class ProsodicRules:
         for word in words:
             split_done = False
 
+            # A word the dictionary knows keeps its own scansion (خونچکاں,
+            # not خونچ + کاں). The split is for unknown inflected forms.
+            if _is_dictionary_word(word):
+                result.append(word)
+                continue
+
             for i in range(len(word) - 1):
                 # Only consider nasal characters
                 if word[i] not in ("ن", "ں"):
@@ -521,9 +527,17 @@ class ProsodicRules:
                     continue
 
                 # --- nasal is coda; enforce syllable closure ---
-                result.append(word[:i + 2])
-                if i + 2 < len(word):
-                    result.append(word[i + 2:])
+                # The aspiration mark ھ belongs to the stop before it
+                # (آنکھ must not become آنک + ھ).
+                cut = i + 2
+                while cut < len(word) and word[cut] in ("ھ", "\u0651") or (
+                    cut < len(word) and "\u064B" <= word[cut] <= "\u065F"
+                ):
+                    cut += 1
+                if cut >= len(word):
+                    continue  # nothing left to split off
+                result.append(word[:cut])
+                result.append(word[cut:])
 
                 split_done = True
                 break
@@ -532,3 +546,12 @@ class ProsodicRules:
                 result.append(word)
 
         return result
+
+
+def _is_dictionary_word(word: str) -> bool:
+    """True if the word (without diacritics) is in the scansion dictionary."""
+    try:
+        from aruuz.database.word_lookup import is_known_word
+        return is_known_word(word)
+    except Exception:
+        return False

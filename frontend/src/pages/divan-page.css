@@ -1,0 +1,106 @@
+/* ---- the open leaf, on the home page's gradient ---- */
+.bk-in { max-width: 1680px; margin: 0 auto; padding-inline: var(--gutter); }
+.bk-top { color: var(--brand-page); background: url("../assets/panel-noise.svg") 0 0 / 256px, url("../assets/panel-gradient.svg") 0 0 / 100% 150% no-repeat, var(--brand-night); background-blend-mode: overlay, normal, normal; }
+/* fills the first screen: the name at the head, the bahrs at the foot, the sher with the room between */
+.bk-top > .bk-in { min-height: clamp(520px, calc(100svh - 106px), 940px); padding-block: clamp(1.75rem, 5svh, 3.25rem) clamp(0.75rem, 2.5svh, 1.75rem); display: flex; flex-direction: column; }
+.bk-top :focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 4px; border-radius: 2px; }
+.bk-top ::selection { background: var(--brand-gold); color: var(--brand-night); }
+.bk-top p a, .bk-wait button { color: #fff; text-decoration: underline; text-decoration-color: rgb(209 191 168 / 0.7); text-underline-offset: 0.3em; }
+.bk-top p a:hover { color: var(--brand-gold); }
+.bk-top > .bk-wait { justify-content: center; }
+.bk-wait button { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+
+.bk-top h1 { margin: 0; font-size: clamp(2.1rem, 3.4vw, 3.3rem); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
+.bk-top h1 small { margin-left: 1rem; font-size: 1.125rem; letter-spacing: 0; color: #c9d5f7; white-space: nowrap; }
+
+/* one size for every sher, drawn or typed: --wide ems is the longest line in the book */
+.bk-verse { --wide: 21.2; container-type: inline-size; margin-block: auto; }
+.bk-sher {
+  --em: min(100cqw / var(--wide), max(11svh - 32px, 26px), 4.25rem);
+  /* the arm of a kaf that opens a line leans out past it */
+  display: block; margin-right: calc(var(--em) * -0.42); height: calc(var(--em) * 5.45); color: #fff; animation: rm-write 0.55s var(--glide);
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+  mask-image: linear-gradient(to left, #000 calc(var(--in) * 130% - 30%), transparent calc(var(--in) * 130%));
+}
+.bk-sher:hover { color: var(--brand-gold); text-decoration: none; }
+.bk-sher svg { display: block; width: calc(var(--em) * 18.57); max-width: none; height: 100%; margin-left: auto; }
+.bk-sher path { fill: currentColor; }
+.bk-plain { display: block; padding: 0.62em 0.42em 0 0; font: 400 var(--em) / 2.35 var(--urdu); }
+.bk-plain span { display: block; height: 2.35em; white-space: nowrap; }
+.bk-verse p { margin: 0.5rem 0 0; text-align: right; font-size: 1rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+
+/* the whole divan as one line, read from the right */
+.bk-line { --tall: clamp(84px, 30svh - 96px, 170px); position: relative; height: calc(var(--tall) + 34px); margin-top: 1rem; }
+.bk-line svg { position: absolute; inset: 0 calc(var(--thumb) / 2) auto; width: calc(100% - var(--thumb)); height: var(--tall); overflow: visible; }
+.bk-line path { fill: none; stroke: #c9d5f7; stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.bk-line .off { stroke: rgb(201 213 247 / 0.2); }
+.bk-line .now { stroke: var(--brand-gold); stroke-width: 5px; }
+.bk-line input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.bk-line input::-webkit-slider-runnable-track { height: 100%; }
+.bk-line input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc(var(--tall) + 10px); background: var(--brand-gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.bk-line input::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 0; background: var(--brand-gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transform: translateY(calc(var(--tall) / 2)); }
+
+/* the bahrs: pointing at one lights its ghazals above, picking it keeps only them. The sher's own is gold */
+.bk-bahrs { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.25rem; margin-top: clamp(0.25rem, 1.5svh, 1rem); }
+.bk-bahrs button { position: relative; flex: none; padding: 0.8rem 0; border: 0; background: none; color: #c9d5f7; font: 400 1.125rem / 1.2 var(--serif); cursor: pointer; transition: color 0.2s ease; }
+.bk-bahrs button::after { content: ""; position: absolute; inset: auto 0 0.35rem; height: 2px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale 0.45s var(--glide); }
+.bk-bahrs button:hover, .bk-bahrs [aria-pressed="true"] { color: #fff; }
+.bk-bahrs .of-sher, .bk-bahrs .of-sher:hover { color: var(--brand-gold); }
+.bk-bahrs [aria-pressed="true"]::after { scale: 1 1; }
+
+/* ---- the ghazals ---- */
+.bk-list { background: var(--brand-page); color: var(--brand-ink); }
+.bk-list > .bk-in { padding-block: clamp(1.75rem, 5vh, 3rem) clamp(3rem, 9vh, 6rem); container-type: inline-size; }
+.bk-list :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; border-radius: 2px; }
+.bk-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.bk-bar h2 { margin: 0; font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.2; font-weight: 400; letter-spacing: -0.02em; }
+.bk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.bk-tools input, .bk-tools select { height: 44px; padding: 0 0.9rem; border: 1px solid #b9c1d3; border-radius: 3px; background-color: #fff; color: var(--brand-ink); font: 400 1rem / 1.2 Inter, "Segoe UI", system-ui, sans-serif; }
+.bk-tools input { width: 16rem; }
+.bk-tools input::placeholder { color: #5a6480; }
+.bk-tools select { -webkit-appearance: none; appearance: none; padding-right: 2.2rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2324479e' stroke-width='1.6'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") right 0.85rem center no-repeat; cursor: pointer; }
+.bk-tools input:focus, .bk-tools select:focus { outline: 2px solid var(--brand-accent); outline-offset: 1px; }
+.bk-clear { height: 44px; padding: 0 0.6rem; border: 0; background: none; color: var(--brand-accent); font: inherit; font-size: 1rem; text-decoration: underline; text-decoration-color: rgb(36 71 158 / 0.35); text-underline-offset: 0.3em; cursor: pointer; }
+.bk-clear:hover { text-decoration-color: currentColor; }
+.bk-none { margin: 2.5rem 0; font-size: 1rem; color: #4d5877; }
+
+.bk-rows { margin-top: 1.5rem; border-bottom: 1px solid var(--brand-line); }
+.bk-rows h3 { display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 1.75rem 0 0.4rem; font-weight: 400; letter-spacing: 0; color: var(--brand-accent); }
+.bk-rows h3:first-child { padding-top: 0; }
+.bk-rows h3 > span:first-child { font-size: 1.125rem; }
+.bk-rows h3 .urdu { font-size: 1.6rem; line-height: 2; }
+.bk-row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) minmax(0, 3fr); align-items: center; gap: 0 1rem; min-height: 5.25rem; border-top: 1px solid var(--brand-line); color: var(--brand-ink); transition: color 0.18s ease; }
+.bk-row:hover { color: var(--brand-accent); text-decoration: none; }
+.bk-row b { font: 400 1.5rem / 1 var(--serif); font-variant-numeric: tabular-nums; color: var(--brand-accent); }
+.bk-meta { font-size: 0.93rem; line-height: 1.45; color: #3d4866; text-wrap: pretty; }
+.bk-meta small { display: block; font-size: 0.86rem; color: #5a6480; }
+.bk-misras { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; font: 400 min(1.65cqw, 1.5rem) / 2.4 var(--urdu); }
+.bk-misras span { white-space: nowrap; }
+.bk-more { display: block; margin: 2rem auto 0; padding: 0.95rem 1.5rem; border: 0; border-radius: 3px; background: var(--brand-accent); color: #fff; font: 400 1.125rem / 1 var(--serif); cursor: pointer; transition: background-color 0.18s ease; }
+.bk-more:hover { background: #1b3880; }
+
+.bk-source { margin: 2.5rem 0 0; max-width: 70ch; font-size: 0.93rem; line-height: 1.6; color: #4d5877; text-wrap: pretty; }
+.bk-source a { color: var(--brand-accent); text-decoration: underline; text-decoration-color: rgb(36 71 158 / 0.35); text-underline-offset: 0.3em; }
+
+/* the lines go one under the other once they no longer fit side by side */
+@container (max-width: 1099px) {
+  .bk-row { grid-template-columns: 3.2rem minmax(0, 1fr) auto; padding: 0.6rem 0; }
+  .bk-misras { grid-template-columns: auto; font-size: 1.3rem; line-height: 2.2; }
+}
+@container (max-width: 640px) {
+  .bk-row { grid-template-columns: auto minmax(0, 1fr); padding: 0.9rem 0 0.8rem; }
+  .bk-misras { grid-column: 1 / -1; font-size: min(4.9cqw, 1.4rem); }
+  .bk-tools { width: 100%; }
+  .bk-tools input { flex: 1 0 100%; width: 0; }
+  .bk-tools select { flex: 1; min-width: 0; }
+}
+@media (max-width: 860px) {
+  .bk-top > .bk-in { min-height: clamp(480px, calc(100svh - 82px), 700px); }
+  .bk-top h1 small { display: block; margin: 0.5rem 0 0; }
+  .bk-line path { stroke-width: 0.7px; }
+  .bk-line .now { stroke-width: 3px; }
+  /* one row that slides sideways */
+  .bk-bahrs { flex-wrap: nowrap; justify-content: flex-start; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .bk-bahrs button:focus-visible { outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: reduce) { .bk-sher { animation: none; } .bk-bahrs button::after { transition: none; } }

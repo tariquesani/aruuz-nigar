@@ -115,8 +115,10 @@ def compute_scansion(word: 'Words') -> str:
                 if stripped and stripped[0] == 'آ':
                     code += "=-"
                     trace_steps.append("L2S| DETECTED_ALIF_MADD_START: return_code=-=")
-                # Case 2: inherent long vowel
-                elif any(ch in stripped for ch in ['ے', 'و', 'ی']):
+                # Case 2: inherent long vowel. A و or ی that opens the
+                # syllable is a consonant (وَہ in جَل + وَہ), so only the
+                # second letter (or a ے anywhere) makes it long.
+                elif 'ے' in stripped or (len(stripped) > 1 and stripped[1] in 'اویے'):
                     code += "="
                     trace_steps.append(f"L2S| DETECTED_INHERENT_LONG_VOWEL: return_code==")
                 # Case 3: closed short-vowel syllable
@@ -142,7 +144,18 @@ def compute_scansion(word: 'Words') -> str:
             if len(word1) > 0 and is_vowel_plus_h(word1[-1]):
                 # Check language for Arabic/Persian rules
                 if word.language and len(word.language) > 0:
-                    is_arabic = any(lang == "عربی" for lang in word.language) and not word.modified
+                    # A final ہائے مختفی (ہ after a consonant: دفینہ) stays
+                    # flexible even in Arabic words; the Arabic rule is for
+                    # final long vowels.
+                    last_seg = remove_araab(sub_strings[-1]) if sub_strings else ""
+                    silent_heh = _ends_in_silent_heh(word1) or (
+                        len(last_seg) == 2 and last_seg[-1] in ("\u06C1", "\u0647")
+                    )
+                    is_arabic = (
+                        any(lang == "عربی" for lang in word.language)
+                        and not word.modified
+                        and not silent_heh
+                    )
                     is_persian = any(lang == "فارسی" for lang in word.language) and word1[-1] == 'ا' and not word.modified
                     
                     if is_arabic or is_persian:
@@ -189,6 +202,22 @@ def compute_scansion(word: 'Words') -> str:
         else:
             code = "-"  # Default fallback
     
+    # Heuristic codes for words not in the dictionary: a final ہائے مختفی
+    # (کشودہ, گزیدہ) is flexible, as it is for dictionary words above.
+    if (not word.taqti and len(word1) >= 3 and code and code[-1] == "="
+            and _ends_in_silent_heh(word1)):
+        code = code[:-1] + "x"
+        word.scansion_generation_steps.append("APPLIED_WORD_FINAL_SILENT_HEH_RULE")
+
     # Copy trace to word before returning
     word.scan_trace_steps = trace_steps.copy()
     return code
+
+
+def _ends_in_silent_heh(bare_word: str) -> bool:
+    """ہائے مختفی: word-final ہ after a consonant (not after ا و ی ے)."""
+    return (
+        len(bare_word) >= 2
+        and bare_word[-1] in ("\u06C1", "\u0647")
+        and bare_word[-2] not in "اآویےۓئ"
+    )

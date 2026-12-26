@@ -160,6 +160,13 @@ class MeterMatcher:
                     meter_pattern = METERS[meter_idx]
                     so.meter_name = METER_NAMES[meter_idx]
                     so.meter_roman = METER_ROMAN[meter_idx]
+                    # The line may fit only after تسکینِ اوسط / تخنیق: then
+                    # its feet are the changed ones (فَعِلن -> فعْلن).
+                    from aruuz.meter_families import taskeen_match
+                    tk = taskeen_match(meter_pattern, full_code)
+                    if tk:
+                        so.taskeen_pattern, so.taskeen_applied = tk
+                        meter_pattern = tk[0]
                     so.feet = afail(meter_pattern)
                     so.feet_list = afail_list(meter_pattern)
                     so.id = meter_idx
@@ -204,6 +211,10 @@ class MeterMatcher:
                 
                 results.append(so)
         
+        # A reading that fits a meter as written comes before one that needs
+        # تسکینِ اوسط / تخنیق (stable: the order is otherwise unchanged).
+        results.sort(key=lambda so: bool(getattr(so, "taskeen_applied", None)))
+
         # Log meter matching results grouped by code sequence
         # Group results by code sequence
         code_to_meters = {}

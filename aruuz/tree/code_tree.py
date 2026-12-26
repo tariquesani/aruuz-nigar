@@ -4,13 +4,28 @@ Code tree for pattern matching.
 This module implements tree structures for matching word codes to meter patterns.
 """
 
-from typing import List, Optional
+from functools import lru_cache
+from typing import List, Optional, Tuple
 from aruuz.models import codeLocation, Lines, Words, scanPath
 from aruuz.meters import (
     METERS, METERS_VARIED, RUBAI_METERS,
-    NUM_METERS, NUM_VARIED_METERS, NUM_RUBAI_METERS, USAGE
+    NUM_METERS, NUM_VARIED_METERS, NUM_RUBAI_METERS, USAGE,
+    DUPLICATE_METER_INDICES,
 )
 from aruuz.tree.pattern_tree import PatternTree
+
+
+@lru_cache(maxsize=None)
+def _regular_forms(meter_idx: int) -> Tuple[str, ...]:
+    """A regular meter's pattern followed by its تسکینِ اوسط / تخنیق forms."""
+    from aruuz.meter_families import taskeen_patterns
+    pattern = METERS[meter_idx]
+    return (pattern,) + tuple(f for f, _ in taskeen_patterns(pattern))
+
+
+def _fits(pattern: str, code: str) -> bool:
+    from aruuz.meter_families import _fits as fits
+    return fits(pattern, code)
 
 
 class CodeTree:
@@ -362,7 +377,10 @@ class CodeTree:
         for meter_idx in indices:
             # Get meter pattern based on index
             if meter_idx < NUM_METERS:
-                meter = METERS[meter_idx].replace("/", "")
+                # the meter or one of its تسکینِ اوسط / تخنیق forms
+                if not any(_fits(p, code) for p in _regular_forms(meter_idx)):
+                    result.remove(meter_idx)
+                continue
             elif meter_idx < NUM_METERS + NUM_VARIED_METERS:
                 meter = METERS_VARIED[meter_idx - NUM_METERS].replace("/", "")
             elif meter_idx < NUM_METERS + NUM_VARIED_METERS + NUM_RUBAI_METERS:
@@ -509,8 +527,9 @@ class CodeTree:
                     meter_idx = scn.meters[i]
                     
                     if meter_idx < NUM_METERS:
-                        # Regular meter
-                        if not self._is_match(METERS[meter_idx], tentative_code, word_code):
+                        # Regular meter, or one of its تسکینِ اوسط / تخنیق forms
+                        if not any(self._is_match(p, tentative_code, word_code)
+                                   for p in _regular_forms(meter_idx)):
                             # Remove meter index that doesn't match
                             if meter_idx in indices:
                                 indices.remove(meter_idx)
@@ -923,11 +942,11 @@ class CodeTree:
             # No meters specified - add all meters
             # First add meters with usage == 1
             for i in range(NUM_METERS):
-                if USAGE[i] == 1:
+                if USAGE[i] == 1 and i not in DUPLICATE_METER_INDICES:
                     indices.append(i)
             # Then add meters with usage == 0
             for i in range(NUM_METERS):
-                if USAGE[i] == 0:
+                if USAGE[i] == 0 and i not in DUPLICATE_METER_INDICES:
                     indices.append(i)
             # Finally add rubai meters
             for i in range(NUM_METERS, NUM_METERS + NUM_RUBAI_METERS):

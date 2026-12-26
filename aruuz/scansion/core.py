@@ -585,9 +585,18 @@ class Scansion:
                         unique_candidates.append(so)
                 
                 # Determine default result: prefer one matching dominant bahr, else first candidate
+                # Then a تسکینِ اوسط variant of a dominant bahr (فَعِلن ↔ فعلن),
+                # which classical prosody counts as the same bahr.
+                from aruuz.meter_families import sibling_names
+                dominant_variants = {
+                    v for d in poem_dominant_bahrs for v in sibling_names(d)
+                }
                 default_so = next(
                     (so for so in unique_candidates if so.meter_name in poem_dominant_bahrs),
-                    unique_candidates[0] if unique_candidates else None
+                    next(
+                        (so for so in unique_candidates if so.meter_name in dominant_variants),
+                        unique_candidates[0] if unique_candidates else None,
+                    ),
                 )
                 
                 # Build result dictionaries for each unique meter candidate

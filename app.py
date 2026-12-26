@@ -11,7 +11,7 @@ import logging
 import os
 from pathlib import Path
 import sys
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from web.api import get_api_handlers, is_valid_keyword
 from aruuz.models import Lines
@@ -208,6 +208,12 @@ def islah():
     return render_template('islah.html')
 
 
+@app.route('/taqti-view', methods=['GET'])
+def taqti_view():
+    """Classical taqti view: syllables under feet, sabab/watad, harakat, poem grid."""
+    return render_template('taqti_view.html')
+
+
 @app.route('/qafiya', methods=['GET', 'POST'])
 def kafiya():
     """
@@ -273,6 +279,26 @@ def kafiya():
 
 
 
+STUDIO_DIR = WEB_DIR / "static" / "studio"
+
+
+@app.route('/studio', methods=['GET'])
+@app.route('/studio/', methods=['GET'])
+@app.route('/studio/<path:_route>', methods=['GET'])
+def studio(_route: str = ""):
+    """Aruuz Studio (React app in frontend/, built into web/static/studio). Client-side routes all serve index.html."""
+    index_file = STUDIO_DIR / "index.html"
+    if not index_file.exists():
+        return (
+            "<h3>Aruuz Studio has not been built yet.</h3>"
+            "<p>Run <code>npm install</code> and <code>npm run build</code> in the <code>frontend</code> folder.</p>",
+            503,
+        )
+    response = send_from_directory(str(STUDIO_DIR), "index.html")
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 @app.route('/heartbeat', methods=['GET'])
 def heartbeat():
     """Health check: returns 200 OK when the server is up."""
@@ -302,5 +328,5 @@ def api_dispatch(path_suffix: str):
 
 
 if __name__ == '__main__':
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    app.run(debug=True, host='127.0.0.1', port=int(os.environ.get('PORT', '5000')))
 

@@ -1,0 +1,85 @@
+/* ---- Learn: a slim band with the five sections; the lab below draws itself (public/learn-lab.html) ---- */
+.bk-top > .le-top { min-height: 0; padding-block: clamp(1.75rem, 5svh, 3.25rem) 0; }
+.le-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem 3rem; }
+.le-head p { margin: 0; line-height: 1.6; color: #c9d5f7; text-wrap: pretty; }
+.le-head h1 + p { margin-top: 0.6rem; }
+.le-head > p { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+
+.le-nav { position: relative; display: flex; gap: clamp(1.5rem, 3vw, 2.75rem); margin-top: clamp(1.25rem, 4svh, 2.25rem); }
+.le-nav a { position: relative; flex: none; padding: 1rem 0; color: #c9d5f7; font: 400 1.25rem / 1.2 var(--serif); transition: color 0.2s ease; }
+.le-nav a::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--brand-gold); scale: 0 1; transform-origin: left; transition: scale 0.45s var(--glide); }
+.le-nav a:hover { color: #fff; text-decoration: none; }
+.le-nav [aria-current] { color: var(--brand-gold); }
+.le-nav [aria-current]::after { scale: 1 1; }
+
+.le-head .le-go { padding: 0.75rem 1.25rem; border-radius: 3px; background: var(--brand-gold); color: var(--brand-night); font: 400 1.0625rem / 1.25 var(--serif); text-decoration: none; }
+.le-head .le-go:hover { background: #fff; color: var(--brand-night); }
+.le-head > p { align-items: center; }
+
+/* the lab keeps 12px inside the frame, so that focus rings and leaning letters are not cut; the rest of the gutter is here */
+.le-body { max-width: 1680px; margin: 0 auto; padding-inline: calc(var(--gutter) - 12px); color: var(--brand-ink); }
+.le-frame { display: block; width: 100%; min-height: max(420px, calc(100svh - 340px)); border: 0; }
+main:has(.le-body) { background: var(--brand-page); }
+.le-side, .le-bar { display: none; }
+.le-body :focus-visible, .le-signs :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; border-radius: 2px; }
+
+/* the lessons, in place beside the one being read; tighter in a short window, so that the whole list fits */
+@media (min-width: 1000px) {
+  .le-course { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: calc(clamp(2.25rem, 5vw, 6rem) - 12px); padding-left: var(--gutter); }
+  .le-course > .le-side { display: block; position: sticky; top: 106px; align-self: start; max-height: calc(100svh - 106px); overflow-y: auto; scrollbar-width: none; padding-block: clamp(0.9rem, 5.2svh - 18px, 2.9rem) 0.75rem; }
+  .le-side a:focus-visible, .le-side button:focus-visible { outline-offset: -2px; }
+}
+.le-list, .le-list ol { list-style: none; margin: 0; padding: 0; }
+.le-list a { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; align-items: baseline; padding: clamp(0.22rem, 1.9svh - 9px, 0.62rem) 0; color: var(--brand-ink); font: 400 1.0625rem / 1.3 var(--serif); transition: color 0.18s ease; }
+.le-body .n { color: #5a6480; font-variant-numeric: tabular-nums; }
+.le-list a:hover, .le-list [aria-current="step"], .le-list [aria-current="step"] .n { color: var(--brand-accent); text-decoration: none; }
+.le-list [aria-current="step"] { font-size: 1.1875rem; }
+.tick svg { display: block; width: 12px; height: 10px; }
+.le-list .tick { align-self: center; padding-right: 2px; color: var(--brand-accent); }
+.tick path, .le-bar svg path { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.le-list ol { margin: 0 0 0.4rem 1.9rem; }
+.le-list ol button { position: relative; display: block; width: 100%; padding: clamp(0.15rem, 1svh - 4px, 0.35rem) 0 clamp(0.15rem, 1svh - 4px, 0.35rem) 1rem; border: 0; background: none; color: #4d5877; font: inherit; font-size: 0.93rem; line-height: 1.4; text-align: left; cursor: pointer; transition: color 0.18s ease; }
+.le-list ol button::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--brand-line); }
+.le-list ol button:hover { color: var(--brand-accent); }
+.le-list ol [aria-current] { color: var(--brand-ink); }
+.le-list ol [aria-current]::before { width: 3px; background: var(--brand-accent); }
+.le-under { display: flex; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; margin: clamp(0.4rem, 1.4svh, 1rem) 0 0; padding-top: clamp(0.4rem, 1.4svh, 1rem); border-top: 1px solid var(--brand-line); font-size: 0.93rem; color: #4d5877; font-variant-numeric: tabular-nums; }
+.le-under button { padding: 0.3rem 0; border: 0; background: none; color: var(--brand-accent); font: inherit; text-decoration: underline; text-decoration-color: rgb(36 71 158 / 0.35); text-underline-offset: 0.3em; cursor: pointer; }
+.le-under button:hover { text-decoration-color: currentColor; }
+
+/* with no room beside the lesson: one slim row that stays under the header and opens the list */
+@media (max-width: 999px) {
+  .le-course > .le-bar { display: block; position: sticky; top: 106px; z-index: 10; margin-inline: calc(12px - var(--gutter)); background: var(--brand-page); border-bottom: 1px solid var(--brand-line); }
+  .le-bar > button { display: flex; align-items: baseline; gap: 0.7rem; width: 100%; min-height: 52px; padding: 0.85rem var(--gutter); border: 0; background: none; color: var(--brand-ink); font: 400 1.0625rem / 1.3 var(--serif); text-align: left; cursor: pointer; }
+  .le-bar > button:focus-visible, .le-bar a:focus-visible, .le-bar li button:focus-visible { outline-offset: -3px; }
+  .le-bar .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .le-bar small { font: 400 0.93rem / 1.3 Inter, "Segoe UI", system-ui, sans-serif; color: #4d5877; white-space: nowrap; }
+  .le-bar > button > svg { flex: none; align-self: center; width: 12px; height: 8px; color: var(--brand-accent); transition: rotate 0.25s var(--glide); }
+  .le-bar [aria-expanded="true"] > svg { rotate: 180deg; }
+  .le-bar nav { position: absolute; inset: 100% 0 auto; max-height: calc(100svh - 160px); overflow-y: auto; padding: 0.5rem var(--gutter) 1.25rem; background: var(--brand-page); border-bottom: 1px solid var(--brand-line); box-shadow: 0 18px 30px rgb(15 26 56 / 0.14); }
+  .le-bar .le-list a { min-height: 44px; align-items: center; }
+  .le-bar .le-list ol button { min-height: 40px; }
+  .le-bar .le-under > span { display: none; }
+  .le-bar .le-under button { min-height: 44px; }
+}
+@media (max-width: 860px) {
+  .le-course > .le-bar { top: 82px; }
+  .le-nav { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .le-nav a:focus-visible { outline-offset: -3px; }
+}
+
+/* the key to the signs */
+.le-signs { width: min(44rem, calc(100vw - 2rem)); max-height: calc(100svh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 3px; background: #fff; color: var(--brand-ink); }
+.le-signs::backdrop { background: rgb(15 26 56 / 0.55); }
+.le-signs > div { padding: clamp(1.25rem, 4vw, 2.25rem); }
+.le-signs h2 { margin: 0 0 0.75rem; font-size: 1.6rem; font-weight: 400; letter-spacing: -0.02em; }
+.le-signs ul { list-style: none; margin: 0 0 1.5rem; padding: 0; line-height: 1.65; color: #3d4866; }
+.le-signs li { padding: 0.65rem 0; border-top: 1px solid var(--brand-line); }
+.le-signs .ur { font-family: var(--urdu); font-size: 1.15em; line-height: 1.8; }
+.le-signs .key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.le-signs .sw { display: inline-block; width: 26px; height: 4px; margin-right: 0.3em; vertical-align: 0.25em; background: var(--brand-accent); }
+.le-signs .sw.s { background: #aeb7cd; }
+.le-signs .sw.c { height: 0; background: none; border-top: 2px dashed #9a2f22; }
+.le-signs button { min-height: 44px; padding: 0 1.3rem; border: 0; border-radius: 3px; background: var(--brand-accent); color: #fff; font: 400 1.0625rem / 1 var(--serif); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { .le-nav a, .le-nav a::after, .le-list a, .le-list button, .le-bar svg { transition: none; } }

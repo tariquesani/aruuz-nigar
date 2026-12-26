@@ -1,0 +1,3534 @@
+{
+"engine": "75ed3b6ed9ec",
+"ghazals": [
+{
+"poet": "zafar",
+"number": 1,
+"radeef_section": "",
+"title": "baat karnii mujhe mushkil kabhii aisii to na thii",
+"matla": [
+"بات کرنی مجھے مشکل کبھی ایسی تو نہ تھی",
+"جیسی اب ہے تری محفل کبھی ایسی تو نہ تھی"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فَعِلاتن",
+"فَعِلاتن",
+"فَعِلن"
+],
+"lines_fit": 16,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "کبہی ایسی تو نہ تہی",
+"radeef_pass": true,
+"qafiya_suffix": "ل",
+"qafiya_words": {
+"0": {
+"word": "مشکل",
+"status": "reference"
+},
+"1": {
+"word": "محفل",
+"status": "reference"
+},
+"3": {
+"word": "دل",
+"status": "match"
+},
+"5": {
+"word": "مائل",
+"status": "match"
+},
+"7": {
+"word": "کامل",
+"status": "match"
+},
+"9": {
+"word": "منزل",
+"status": "match"
+},
+"11": {
+"word": "سلاسل",
+"status": "match"
+},
+"13": {
+"word": "غافل",
+"status": "match"
+},
+"15": {
+"word": "قاتل",
+"status": "match"
+},
+"17": {
+"word": "شمائل",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 2,
+"radeef_section": "",
+"title": "bharii hai dil men jo hasrat kahuun to kis se kahuun",
+"matla": [
+"بھری ہے دل میں جو حسرت کہوں تو کس سے کہوں",
+"سنے ہے کون مصیبت کہوں تو کس سے کہوں"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
+"bahr": "مجتث",
+"size": "مثمن",
+"feet": [
+"مفاعلن",
+"فَعِلاتن",
+"مفاعلن",
+"فَعِلن"
+],
+"lines_fit": 18,
+"lines_scanned": 18,
+"rhyme": {
+"radeef": "کہوں تو کس سے کہوں",
+"radeef_pass": true,
+"qafiya_suffix": "ت",
+"qafiya_words": {
+"0": {
+"word": "حسرت",
+"status": "reference"
+},
+"1": {
+"word": "مصیبت",
+"status": "reference"
+},
+"3": {
+"word": "کدورت",
+"status": "match"
+},
+"5": {
+"word": "محبت",
+"status": "match"
+},
+"7": {
+"word": "ندامت",
+"status": "match"
+},
+"9": {
+"word": "وحشت",
+"status": "match"
+},
+"11": {
+"word": "فرقت",
+"status": "match"
+},
+"13": {
+"word": "عداوت",
+"status": "flagged"
+},
+"15": {
+"word": "فرصت",
+"status": "match"
+},
+"17": {
+"word": "حقیقت",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 3,
+"radeef_section": "",
+"title": "dekh dil ko mire o kaafir e be piir na tod",
+"matla": [
+"دیکھ دل کو مرے او کافر بے پیر نہ توڑ",
+"گھر ہے اللہ کا یہ اس کی تو تعمیر نہ توڑ"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فَعِلاتن",
+"فَعِلاتن",
+"فَعِلن"
+],
+"lines_fit": 13,
+"lines_scanned": 14,
+"rhyme": {
+"radeef": "نہ توڑ",
+"radeef_pass": true,
+"qafiya_suffix": "یر",
+"qafiya_words": {
+"0": {
+"word": "پیر",
+"status": "reference"
+},
+"1": {
+"word": "تعمیر",
+"status": "reference"
+},
+"3": {
+"word": "زنجیر",
+"status": "match"
+},
+"5": {
+"word": "تصویر",
+"status": "match"
+},
+"7": {
+"word": "گیر",
+"status": "match"
+},
+"9": {
+"word": "دلگیر",
+"status": "match"
+},
+"11": {
+"word": "شمشیر",
+"status": "match"
+},
+"13": {
+"word": "تیر",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 4,
+"radeef_section": "",
+"title": "dekho insaan khaak kaa putlaa banaa kyaa chiiz hai",
+"matla": [
+"دیکھو انساں خاک کا پتلا بنا کیا چیز ہے",
+"بولتا ہے اس میں کیا وہ بولتا کیا چیز ہے"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 15,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "کیا چیز ہے",
+"radeef_pass": true,
+"qafiya_suffix": "ا",
+"qafiya_words": {
+"0": {
+"word": "بنا",
+"status": "reference"
+},
+"1": {
+"word": "بولتا",
+"status": "reference"
+},
+"3": {
+"word": "قضا",
+"status": "match"
+},
+"5": {
+"word": "خدا",
+"status": "match"
+},
+"7": {
+"word": "ناصحا",
+"status": "match"
+},
+"9": {
+"word": "بقا",
+"status": "match"
+},
+"11": {
+"word": "دوا",
+"status": "flagged"
+},
+"13": {
+"word": "بتا",
+"status": "match"
+},
+"15": {
+"word": "کیا",
+"status": "flagged"
+},
+"17": {
+"word": "بجا",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 5,
+"radeef_section": "",
+"title": "gaaliyaan tankhvaah thahrii hai agar bat jaaegii",
+"matla": [
+"گالیاں تنخواہ ٹھہری ہے اگر بٹ جائے گی",
+"عاشقوں کے گھر مٹھائی لب شکر بٹ جائے گی"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 12,
+"lines_scanned": 13,
+"rhyme": {
+"radeef": "بٹ جائے گی",
+"radeef_pass": true,
+"qafiya_suffix": "ر",
+"qafiya_words": {
+"0": {
+"word": "اگر",
+"status": "reference"
+},
+"1": {
+"word": "شکر",
+"status": "reference"
+},
+"3": {
+"word": "نظر",
+"status": "match"
+},
+"5": {
+"word": "دگر",
+"status": "match"
+},
+"7": {
+"word": "گر",
+"status": "match"
+},
+"9": {
+"word": "خبر",
+"status": "match"
+},
+"11": {
+"word": "مگر",
+"status": "match"
+},
+"13": {
+"word": "ظفرؔ",
+"status": "flagged"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 6,
+"radeef_section": "",
+"title": "gaii yak ba yak jo havaa palat nahiin dil ko mere qaraar hai",
+"matla": [
+"گئی یک بہ یک جو ہوا پلٹ نہیں دل کو میرے قرار ہے",
+"کروں اس ستم کو میں کیا بیاں مرا غم سے سینہ فگار ہے"
+],
+"num_shers": 10,
+"num_lines": 20,
+"meter_name": "کامل مثمن سالم",
+"meter_roman": "Kāmil Musamman Sālim",
+"bahr": "کامل",
+"size": "مثمن",
+"feet": [
+"متَفاعلن",
+"متَفاعلن",
+"متَفاعلن",
+"متَفاعلن"
+],
+"lines_fit": 13,
+"lines_scanned": 14,
+"rhyme": {
+"radeef": "ہے",
+"radeef_pass": true,
+"qafiya_suffix": "ار",
+"qafiya_words": {
+"0": {
+"word": "قرار",
+"status": "reference"
+},
+"1": {
+"word": "فگار",
+"status": "reference"
+},
+"3": {
+"word": "دار",
+"status": "match"
+},
+"5": {
+"word": "بخار",
+"status": "match"
+},
+"7": {
+"word": "دیار",
+"status": "match"
+},
+"9": {
+"word": "بہار",
+"status": "match"
+},
+"11": {
+"word": "ہار",
+"status": "match"
+},
+"13": {
+"word": "دیار",
+"status": "match"
+},
+"15": {
+"word": "تار",
+"status": "match"
+},
+"17": {
+"word": "بار",
+"status": "match"
+},
+"19": {
+"word": "کار",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 7,
+"radeef_section": "",
+"title": "hai dil ko jo yaad aaii falak e piir kisii kii",
+"matla": [
+"ہے دل کو جو یاد آئی فلک پیر کسی کی",
+"آنکھوں کے تلے پھرتی ہے تصویر کسی کی"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "ہزج مثمن اخرب مکفوف محذوف",
+"meter_roman": "Hazaj Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"مفاعیل",
+"مفاعیل",
+"فعولن"
+],
+"lines_fit": 17,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "کسی کی",
+"radeef_pass": true,
+"qafiya_suffix": "یر",
+"qafiya_words": {
+"0": {
+"word": "پیر",
+"status": "reference"
+},
+"1": {
+"word": "تصویر",
+"status": "reference"
+},
+"3": {
+"word": "تاثیر",
+"status": "match"
+},
+"5": {
+"word": "اکسیر",
+"status": "match"
+},
+"7": {
+"word": "تقریر",
+"status": "match"
+},
+"9": {
+"word": "تعمیر",
+"status": "match"
+},
+"11": {
+"word": "گیر",
+"status": "match"
+},
+"13": {
+"word": "تقدیر",
+"status": "match"
+},
+"15": {
+"word": "شمشیر",
+"status": "match"
+},
+"17": {
+"word": "تقصیر",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 8,
+"radeef_section": "",
+"title": "ham ne tirii khaatir se dil e zaar bhii chhodaa",
+"matla": [
+"ہم نے تری خاطر سے دل زار بھی چھوڑا",
+"تو بھی نہ ہوا یار اور اک یار بھی چھوڑا"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "ہزج مثمن اخرب مکفوف محذوف",
+"meter_roman": "Hazaj Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"مفاعیلن",
+"مفعول",
+"فعولن"
+],
+"lines_fit": 14,
+"lines_scanned": 16,
+"rhyme": {
+"radeef": "بہی چہوڑا",
+"radeef_pass": true,
+"qafiya_suffix": "ار",
+"qafiya_words": {
+"0": {
+"word": "زار",
+"status": "reference"
+},
+"1": {
+"word": "یار",
+"status": "reference"
+},
+"3": {
+"word": "تار",
+"status": "match"
+},
+"5": {
+"word": "زنار",
+"status": "match"
+},
+"7": {
+"word": "خمار",
+"status": "match"
+},
+"9": {
+"word": "زردار",
+"status": "match"
+},
+"11": {
+"word": "پیار",
+"status": "match"
+},
+"13": {
+"word": "گرفتار",
+"status": "match"
+},
+"15": {
+"word": "اخبار",
+"status": "match"
+},
+"17": {
+"word": "اقرار",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 9,
+"radeef_section": "",
+"title": "ham ye to nahiin kahte ki gam kah nahiin sakte",
+"matla": [
+"ہم یہ تو نہیں کہتے کہ غم کہہ نہیں سکتے",
+"پر جو سبب غم ہے وہ ہم کہہ نہیں سکتے"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "ہزج مثمن اخرب مکفوف محذوف",
+"meter_roman": "Hazaj Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"مفاعیل",
+"مفاعیل",
+"فعولن"
+],
+"lines_fit": 15,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "کہہ نہیں سکتے",
+"radeef_pass": true,
+"qafiya_suffix": "م",
+"qafiya_words": {
+"0": {
+"word": "غم",
+"status": "reference"
+},
+"1": {
+"word": "ہم",
+"status": "reference"
+},
+"3": {
+"word": "قسم",
+"status": "match"
+},
+"5": {
+"word": "نم",
+"status": "match"
+},
+"7": {
+"word": "ستم",
+"status": "match"
+},
+"9": {
+"word": "سم",
+"status": "match"
+},
+"11": {
+"word": "دم",
+"status": "match"
+},
+"13": {
+"word": "رقم",
+"status": "match"
+},
+"15": {
+"word": "ارم",
+"status": "match"
+},
+"17": {
+"word": "الم",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 10,
+"radeef_section": "",
+"title": "havaa men phirte ho kyaa hirs aur havaa ke liye",
+"matla": [
+"ہوا میں پھرتے ہو کیا حرص اور ہوا کے لیے",
+"غرور چھوڑ دو اے غافلو خدا کے لیے"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
+"bahr": "مجتث",
+"size": "مثمن",
+"feet": [
+"مفاعلن",
+"فَعِلاتن",
+"مفاعلن",
+"فَعِلن"
+],
+"lines_fit": 10,
+"lines_scanned": 10,
+"rhyme": {
+"radeef": "کے لیے",
+"radeef_pass": true,
+"qafiya_suffix": "ا",
+"qafiya_words": {
+"0": {
+"word": "ہوا",
+"status": "reference"
+},
+"1": {
+"word": "خدا",
+"status": "reference"
+},
+"3": {
+"word": "آشنا",
+"status": "match"
+},
+"5": {
+"word": "گدا",
+"status": "match"
+},
+"7": {
+"word": "صفا",
+"status": "match"
+},
+"9": {
+"word": "ہوا",
+"status": "match"
+},
+"11": {
+"word": "دوا",
+"status": "match"
+},
+"13": {
+"word": "توتیا",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 11,
+"radeef_section": "",
+"title": "hijr ke haath se ab khaak pade jiine men",
+"matla": [
+"ہجر کے ہاتھ سے اب خاک پڑے جینے میں",
+"درد اک اور اٹھا آہ نیا سینے میں"
+],
+"num_shers": 5,
+"num_lines": 10,
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فَعِلاتن",
+"فَعِلاتن",
+"فَعِلن"
+],
+"lines_fit": 8,
+"lines_scanned": 10,
+"rhyme": {
+"radeef": "میں",
+"radeef_pass": true,
+"qafiya_suffix": "ینے",
+"qafiya_words": {
+"0": {
+"word": "جینے",
+"status": "reference"
+},
+"1": {
+"word": "سینے",
+"status": "reference"
+},
+"3": {
+"word": "پینے",
+"status": "match"
+},
+"5": {
+"word": "آئینے",
+"status": "match"
+},
+"7": {
+"word": "گنجینے",
+"status": "match"
+},
+"9": {
+"word": "لینے",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 12,
+"radeef_section": "",
+"title": "hote hote chashm se aaj ashk baarii rah gaii",
+"matla": [
+"ہوتے ہوتے چشم سے آج اشک باری رہ گئی",
+"آبرو بارے تری ابر بہاری رہ گئی"
+],
+"num_shers": 11,
+"num_lines": 22,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 21,
+"lines_scanned": 22,
+"rhyme": {
+"radeef": "رہ گئی",
+"radeef_pass": true,
+"qafiya_suffix": "اری",
+"qafiya_words": {
+"0": {
+"word": "باری",
+"status": "reference"
+},
+"1": {
+"word": "بہاری",
+"status": "reference"
+},
+"3": {
+"word": "نثاری",
+"status": "match"
+},
+"5": {
+"word": "ہماری",
+"status": "match"
+},
+"7": {
+"word": "قراری",
+"status": "match"
+},
+"9": {
+"word": "خاکساری",
+"status": "match"
+},
+"11": {
+"word": "شماری",
+"status": "match"
+},
+"13": {
+"word": "اختیاری",
+"status": "match"
+},
+"15": {
+"word": "پرہیزگاری",
+"status": "match"
+},
+"17": {
+"word": "کاری",
+"status": "match"
+},
+"19": {
+"word": "گساری",
+"status": "match"
+},
+"21": {
+"word": "یاری",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 13,
+"radeef_section": "",
+"title": "ishq to mushkil hai ai dil kaun kahtaa sahl hai",
+"matla": [
+"عشق تو مشکل ہے اے دل کون کہتا سہل ہے",
+"لیک نادانی سے اپنی تو نے سمجھا سہل ہے"
+],
+"num_shers": 8,
+"num_lines": 16,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 16,
+"lines_scanned": 16,
+"rhyme": {
+"radeef": "سہل ہے",
+"radeef_pass": true,
+"qafiya_suffix": "ا",
+"qafiya_words": {
+"0": {
+"word": "کہتا",
+"status": "reference"
+},
+"1": {
+"word": "سمجہا",
+"status": "reference"
+},
+"3": {
+"word": "دینا",
+"status": "match"
+},
+"5": {
+"word": "لگانا",
+"status": "match"
+},
+"7": {
+"word": "مسیحا",
+"status": "match"
+},
+"9": {
+"word": "دیکہا",
+"status": "match"
+},
+"11": {
+"word": "کا",
+"status": "match"
+},
+"13": {
+"word": "کیا",
+"status": "flagged"
+},
+"15": {
+"word": "دنیا",
+"status": "flagged"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 14,
+"radeef_section": "",
+"title": "itnaa na apne jaame se baahar nikal ke chal",
+"matla": [
+"اتنا نہ اپنے جامے سے باہر نکل کے چل",
+"دنیا ہے چل چلاؤ کا رستہ سنبھل کے چل"
+],
+"num_shers": 13,
+"num_lines": 26,
+"meter_name": "مضارع مثمن اخرب مکفوف محذوف",
+"meter_roman": "Muḍāriʿ Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "مضارع",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"فاعلاتُ",
+"مفاعیل",
+"فاعلن"
+],
+"lines_fit": 25,
+"lines_scanned": 26,
+"rhyme": {
+"radeef": "کے چل",
+"radeef_pass": true,
+"qafiya_suffix": "ل",
+"qafiya_words": {
+"0": {
+"word": "نکل",
+"status": "reference"
+},
+"1": {
+"word": "سنبہل",
+"status": "reference"
+},
+"3": {
+"word": "ابل",
+"status": "match"
+},
+"5": {
+"word": "اچہل",
+"status": "match"
+},
+"7": {
+"word": "دغل",
+"status": "match"
+},
+"9": {
+"word": "بل",
+"status": "match"
+},
+"11": {
+"word": "کل",
+"status": "match"
+},
+"13": {
+"word": "سنبہل",
+"status": "match"
+},
+"15": {
+"word": "ٹل",
+"status": "match"
+},
+"17": {
+"word": "بدل",
+"status": "match"
+},
+"19": {
+"word": "جل",
+"status": "match"
+},
+"21": {
+"word": "مل",
+"status": "match"
+},
+"23": {
+"word": "اجل",
+"status": "match"
+},
+"25": {
+"word": "غزل",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 15,
+"radeef_section": "",
+"title": "jab kabhii dariyaa men hote saya afgan aap hain",
+"matla": [
+"جب کبھی دریا میں ہوتے سایہ افگن آپ ہیں",
+"فلس ماہی کو بتاتے ماہ روشن آپ ہیں"
+],
+"num_shers": 16,
+"num_lines": 32,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 24,
+"lines_scanned": 28,
+"rhyme": {
+"radeef": "آپ ہیں",
+"radeef_pass": true,
+"qafiya_suffix": "ن",
+"qafiya_words": {
+"0": {
+"word": "افگن",
+"status": "reference"
+},
+"1": {
+"word": "روشن",
+"status": "reference"
+},
+"3": {
+"word": "سوزن",
+"status": "match"
+},
+"5": {
+"word": "گردن",
+"status": "match"
+},
+"7": {
+"word": "سوسن",
+"status": "match"
+},
+"9": {
+"word": "من",
+"status": "match"
+},
+"11": {
+"word": "خفتن",
+"status": "match"
+},
+"13": {
+"word": "گردن",
+"status": "match"
+},
+"15": {
+"word": "من",
+"status": "match"
+},
+"17": {
+"word": "فن",
+"status": "match"
+},
+"19": {
+"word": "تن",
+"status": "match"
+},
+"21": {
+"word": "افگن",
+"status": "match"
+},
+"23": {
+"word": "رہزن",
+"status": "match"
+},
+"25": {
+"word": "کشتن",
+"status": "match"
+},
+"27": {
+"word": "ظن",
+"status": "match"
+},
+"29": {
+"word": "دشمن",
+"status": "match"
+},
+"31": {
+"word": "طپیدن",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 16,
+"radeef_section": "",
+"title": "jab ki pahluu men hamaare but e khud kaam na ho",
+"matla": [
+"جب کہ پہلو میں ہمارے بت خود کام نہ ہو",
+"گریے سے شام و سحر کیوں کہ ہمیں کام نہ ہو"
+],
+"num_shers": 11,
+"num_lines": 22,
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فَعِلاتن",
+"فَعِلاتن",
+"فَعِلن"
+],
+"lines_fit": 18,
+"lines_scanned": 19,
+"rhyme": {
+"radeef": "نہ ہو",
+"radeef_pass": true,
+"qafiya_suffix": "ام",
+"qafiya_words": {
+"0": {
+"word": "کام",
+"status": "reference"
+},
+"1": {
+"word": "کام",
+"status": "reference"
+},
+"3": {
+"word": "آرام",
+"status": "match"
+},
+"5": {
+"word": "شام",
+"status": "match"
+},
+"7": {
+"word": "جام",
+"status": "match"
+},
+"9": {
+"word": "بدنام",
+"status": "match"
+},
+"11": {
+"word": "دام",
+"status": "match"
+},
+"13": {
+"word": "کام",
+"status": "match"
+},
+"15": {
+"word": "صمصام",
+"status": "match"
+},
+"17": {
+"word": "بادام",
+"status": "match"
+},
+"19": {
+"word": "فام",
+"status": "match"
+},
+"21": {
+"word": "بام",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 17,
+"radeef_section": "",
+"title": "jigar ke tukde hue jal ke dil kabaab huaa",
+"matla": [
+"جگر کے ٹکڑے ہوئے جل کے دل کباب ہوا",
+"یہ عشق جان کو میرے کوئی عذاب ہوا"
+],
+"num_shers": 11,
+"num_lines": 22,
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
+"bahr": "مجتث",
+"size": "مثمن",
+"feet": [
+"مفاعلن",
+"فَعِلاتن",
+"مفاعلن",
+"فَعِلن"
+],
+"lines_fit": 21,
+"lines_scanned": 21,
+"rhyme": {
+"radeef": "ہوا",
+"radeef_pass": true,
+"qafiya_suffix": "اب",
+"qafiya_words": {
+"0": {
+"word": "کباب",
+"status": "reference"
+},
+"1": {
+"word": "عذاب",
+"status": "reference"
+},
+"3": {
+"word": "ثواب",
+"status": "match"
+},
+"5": {
+"word": "خطاب",
+"status": "match"
+},
+"7": {
+"word": "شراب",
+"status": "match"
+},
+"9": {
+"word": "کامیاب",
+"status": "match"
+},
+"11": {
+"word": "خراب",
+"status": "match"
+},
+"13": {
+"word": "حباب",
+"status": "match"
+},
+"15": {
+"word": "جواب",
+"status": "match"
+},
+"17": {
+"word": "اضطراب",
+"status": "match"
+},
+"19": {
+"word": "حساب",
+"status": "match"
+},
+"21": {
+"word": "انتخاب",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 18,
+"radeef_section": "",
+"title": "kaafir tujhe allaah ne suurat to parii dii",
+"matla": [
+"کافر تجھے اللہ نے صورت تو پری دی",
+"پر حیف ترے دل میں محبت نہ ذری دی"
+],
+"num_shers": 11,
+"num_lines": 22,
+"meter_name": "ہزج مثمن اخرب مکفوف محذوف",
+"meter_roman": "Hazaj Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"مفاعیلن",
+"مفعول",
+"فعولن"
+],
+"lines_fit": 17,
+"lines_scanned": 18,
+"rhyme": {
+"radeef": "دی",
+"radeef_pass": true,
+"qafiya_suffix": "ری",
+"qafiya_words": {
+"0": {
+"word": "پری",
+"status": "reference"
+},
+"1": {
+"word": "ذری",
+"status": "reference"
+},
+"3": {
+"word": "تری",
+"status": "match"
+},
+"5": {
+"word": "نیشکری",
+"status": "match"
+},
+"7": {
+"word": "سری",
+"status": "match"
+},
+"9": {
+"word": "ناموری",
+"status": "match"
+},
+"11": {
+"word": "پری",
+"status": "match"
+},
+"13": {
+"word": "سحری",
+"status": "match"
+},
+"15": {
+"word": "ہنری",
+"status": "match"
+},
+"17": {
+"word": "بہری",
+"status": "match"
+},
+"19": {
+"word": "خری",
+"status": "match"
+},
+"21": {
+"word": "خبری",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 19,
+"radeef_section": "",
+"title": "karenge qasd ham jis dam tumhaare ghar men aavenge",
+"matla": [
+"کریں گے قصد ہم جس دم تمہارے گھر میں آویں گے",
+"جو ہوگی عمر بھر کی راہ تو دم بھر میں آویں گے"
+],
+"num_shers": 8,
+"num_lines": 16,
+"meter_name": "ہزج مثمن سالم",
+"meter_roman": "Hazaj Musamman Sālim",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفاعیلن",
+"مفاعیلن",
+"مفاعیلن",
+"مفاعیلن"
+],
+"lines_fit": 13,
+"lines_scanned": 14,
+"rhyme": {
+"radeef": "میں آویں گے",
+"radeef_pass": true,
+"qafiya_suffix": "ہر",
+"qafiya_words": {
+"0": {
+"word": "گہر",
+"status": "reference"
+},
+"1": {
+"word": "بہر",
+"status": "reference"
+},
+"3": {
+"word": "خنجر",
+"status": "flagged"
+},
+"5": {
+"word": "تر",
+"status": "flagged"
+},
+"7": {
+"word": "گر",
+"status": "flagged"
+},
+"9": {
+"word": "دلبر",
+"status": "flagged"
+},
+"11": {
+"word": "محشر",
+"status": "flagged"
+},
+"13": {
+"word": "چکر",
+"status": "flagged"
+},
+"15": {
+"word": "ساغر",
+"status": "flagged"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 20,
+"radeef_section": "",
+"title": "khvaah kar insaaf zaalim khvaah kar bedaad tuu",
+"matla": [
+"خواہ کر انصاف ظالم خواہ کر بیداد تو",
+"پر جو فریادی ہیں ان کی سن تو لے فریاد تو"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 12,
+"lines_scanned": 12,
+"rhyme": {
+"radeef": "تو",
+"radeef_pass": true,
+"qafiya_suffix": "اد",
+"qafiya_words": {
+"0": {
+"word": "بیداد",
+"status": "reference"
+},
+"1": {
+"word": "فریاد",
+"status": "reference"
+},
+"3": {
+"word": "برباد",
+"status": "match"
+},
+"5": {
+"word": "جلاد",
+"status": "match"
+},
+"7": {
+"word": "صیاد",
+"status": "match"
+},
+"9": {
+"word": "یاد",
+"status": "match"
+},
+"11": {
+"word": "روداد",
+"status": "match"
+},
+"13": {
+"word": "ناشاد",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 21,
+"radeef_section": "",
+"title": "kyaa kahuun dil maail e zulf e dotaa kyuunkar huaa",
+"matla": [
+"کیا کہوں دل مائل زلف دوتا کیونکر ہوا",
+"یہ بھلا چنگا گرفتار بلا کیونکر ہوا"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 16,
+"lines_scanned": 18,
+"rhyme": {
+"radeef": "کیونکر ہوا",
+"radeef_pass": true,
+"qafiya_suffix": "ا",
+"qafiya_words": {
+"0": {
+"word": "دوتا",
+"status": "reference"
+},
+"1": {
+"word": "بلا",
+"status": "reference"
+},
+"3": {
+"word": "ادا",
+"status": "match"
+},
+"5": {
+"word": "پا",
+"status": "match"
+},
+"7": {
+"word": "خفا",
+"status": "match"
+},
+"9": {
+"word": "صفا",
+"status": "match"
+},
+"11": {
+"word": "دوسرا",
+"status": "match"
+},
+"13": {
+"word": "بہا",
+"status": "match"
+},
+"15": {
+"word": "ہوا",
+"status": "flagged"
+},
+"17": {
+"word": "آشنا",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 22,
+"radeef_section": "",
+"title": "kyaa kuchh na kiyaa aur hain kyaa kuchh nahiin karte",
+"matla": [
+"کیا کچھ نہ کیا اور ہیں کیا کچھ نہیں کرتے",
+"کچھ کرتے ہیں ایسا بخدا کچھ نہیں کرتے"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "ہزج مثمن اخرب مکفوف محذوف",
+"meter_roman": "Hazaj Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"مفاعیل",
+"مفاعیل",
+"فعولن"
+],
+"lines_fit": 14,
+"lines_scanned": 14,
+"rhyme": {
+"radeef": "کچہ نہیں کرتے",
+"radeef_pass": true,
+"qafiya_suffix": "ا",
+"qafiya_words": {
+"0": {
+"word": "کیا",
+"status": "reference"
+},
+"1": {
+"word": "بخدا",
+"status": "reference"
+},
+"3": {
+"word": "دوا",
+"status": "match"
+},
+"5": {
+"word": "حیا",
+"status": "match"
+},
+"7": {
+"word": "صفا",
+"status": "match"
+},
+"9": {
+"word": "دلا",
+"status": "match"
+},
+"11": {
+"word": "وفا",
+"status": "match"
+},
+"13": {
+"word": "جفا",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 23,
+"radeef_section": "",
+"title": "kyuunkar na khaaksaar rahen ahl e kiin se duur",
+"matla": [
+"کیونکر نہ خاکسار رہیں اہل کیں سے دور",
+"دیکھو زمیں فلک سے فلک ہے زمیں سے دور"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "مضارع مثمن اخرب مکفوف محذوف",
+"meter_roman": "Muḍāriʿ Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "مضارع",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"فاعلاتُ",
+"مفاعیل",
+"فاعلن"
+],
+"lines_fit": 16,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "سے دور",
+"radeef_pass": true,
+"qafiya_suffix": "یں",
+"qafiya_words": {
+"0": {
+"word": "کیں",
+"status": "reference"
+},
+"1": {
+"word": "زمیں",
+"status": "reference"
+},
+"3": {
+"word": "آتشیں",
+"status": "match"
+},
+"5": {
+"word": "کہیں",
+"status": "match"
+},
+"7": {
+"word": "بریں",
+"status": "match"
+},
+"9": {
+"word": "ہمیں",
+"status": "match"
+},
+"11": {
+"word": "مبیں",
+"status": "match"
+},
+"13": {
+"word": "نشیں",
+"status": "match"
+},
+"15": {
+"word": "بیں",
+"status": "match"
+},
+"17": {
+"word": "دیں",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 24,
+"radeef_section": "",
+"title": "kyuunki ham duniyaa men aae kuchh sabab khultaa nahiin",
+"matla": [
+"کیونکہ ہم دنیا میں آئے کچھ سبب کھلتا نہیں",
+"اک سبب کیا بھید واں کا سب کا سب کھلتا نہیں"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 12,
+"lines_scanned": 13,
+"rhyme": {
+"radeef": "کہلتا نہیں",
+"radeef_pass": true,
+"qafiya_suffix": "ب",
+"qafiya_words": {
+"0": {
+"word": "سبب",
+"status": "reference"
+},
+"1": {
+"word": "سب",
+"status": "reference"
+},
+"3": {
+"word": "لب",
+"status": "match"
+},
+"5": {
+"word": "غضب",
+"status": "match"
+},
+"7": {
+"word": "شب",
+"status": "match"
+},
+"9": {
+"word": "ڈہب",
+"status": "match"
+},
+"11": {
+"word": "طرب",
+"status": "match"
+},
+"13": {
+"word": "لب",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 25,
+"radeef_section": "",
+"title": "lagtaa nahiin hai dil miraa ujde dayaar men",
+"matla": [
+"لگتا نہیں ہے دل مرا اجڑے دیار میں",
+"کس کی بنی ہے عالم ناپائیدار میں"
+],
+"num_shers": 5,
+"num_lines": 10,
+"meter_name": "مضارع مثمن اخرب مکفوف محذوف",
+"meter_roman": "Muḍāriʿ Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "مضارع",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"فاعلاتُ",
+"مفاعیل",
+"فاعلن"
+],
+"lines_fit": 8,
+"lines_scanned": 10,
+"rhyme": {
+"radeef": "میں",
+"radeef_pass": true,
+"qafiya_suffix": "ار",
+"qafiya_words": {
+"0": {
+"word": "دیار",
+"status": "reference"
+},
+"1": {
+"word": "ناپائیدار",
+"status": "reference"
+},
+"3": {
+"word": "داغدار",
+"status": "match"
+},
+"5": {
+"word": "بہار",
+"status": "match"
+},
+"7": {
+"word": "بہار",
+"status": "match"
+},
+"9": {
+"word": "یار",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 26,
+"radeef_section": "",
+"title": "main huun aasii ki pur khataa kuchh huun",
+"matla": [
+"میں ہوں عاصی کہ پر خطا کچھ ہوں",
+"تیرا بندہ ہوں اے خدا کچھ ہوں"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "خفیف مسدس مخبون محذوف",
+"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf",
+"bahr": "خفیف",
+"size": "مسدس",
+"feet": [
+"فاعلاتن",
+"مفاعلن",
+"فَعِلن"
+],
+"lines_fit": 17,
+"lines_scanned": 18,
+"rhyme": {
+"radeef": "کچہ ہوں",
+"radeef_pass": true,
+"qafiya_suffix": "ا",
+"qafiya_words": {
+"0": {
+"word": "خطا",
+"status": "reference"
+},
+"1": {
+"word": "خدا",
+"status": "reference"
+},
+"3": {
+"word": "جانتا",
+"status": "match"
+},
+"5": {
+"word": "وفا",
+"status": "match"
+},
+"7": {
+"word": "آشنا",
+"status": "match"
+},
+"9": {
+"word": "رہا",
+"status": "match"
+},
+"11": {
+"word": "دیکہتا",
+"status": "match"
+},
+"13": {
+"word": "کیا",
+"status": "flagged"
+},
+"15": {
+"word": "پا",
+"status": "match"
+},
+"17": {
+"word": "گیا",
+"status": "flagged"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 27,
+"radeef_section": "",
+"title": "mar gae ai vaah un kii naaz bardaarii men ham",
+"matla": [
+"مر گئے اے واہ ان کی ناز برداری میں ہم",
+"دل کے ہاتھوں سے پڑے کیسی گرفتاری میں ہم"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 16,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "میں ہم",
+"radeef_pass": true,
+"qafiya_suffix": "اری",
+"qafiya_words": {
+"0": {
+"word": "برداری",
+"status": "reference"
+},
+"1": {
+"word": "گرفتاری",
+"status": "reference"
+},
+"3": {
+"word": "بازاری",
+"status": "match"
+},
+"5": {
+"word": "خبرداری",
+"status": "match"
+},
+"7": {
+"word": "زاری",
+"status": "match"
+},
+"9": {
+"word": "بیداری",
+"status": "match"
+},
+"11": {
+"word": "تیاری",
+"status": "match"
+},
+"13": {
+"word": "خواری",
+"status": "match"
+},
+"15": {
+"word": "داری",
+"status": "match"
+},
+"17": {
+"word": "باری",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 28,
+"radeef_section": "",
+"title": "mohabbat chaahiye baaham hamen bhii ho tumhen bhii ho",
+"matla": [
+"محبت چاہیے باہم ہمیں بھی ہو تمہیں بھی ہو",
+"خوشی ہو اس میں یا ہو غم ہمیں بھی ہو تمہیں بھی ہو"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "ہزج مثمن سالم",
+"meter_roman": "Hazaj Musamman Sālim",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفاعیلن",
+"مفاعیلن",
+"مفاعیلن",
+"مفاعیلن"
+],
+"lines_fit": 11,
+"lines_scanned": 13,
+"rhyme": {
+"radeef": "ہمیں بہی ہو تمہیں بہی ہو",
+"radeef_pass": true,
+"qafiya_suffix": "م",
+"qafiya_words": {
+"0": {
+"word": "باہم",
+"status": "reference"
+},
+"1": {
+"word": "غم",
+"status": "reference"
+},
+"3": {
+"word": "خرم",
+"status": "match"
+},
+"5": {
+"word": "سم",
+"status": "match"
+},
+"7": {
+"word": "جم",
+"status": "match"
+},
+"9": {
+"word": "عالم",
+"status": "match"
+},
+"11": {
+"word": "کم",
+"status": "match"
+},
+"13": {
+"word": "دم",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 29,
+"radeef_section": "",
+"title": "na daaim gam hai ne ishrat kabhii yuun hai kabhii vuun hai",
+"matla": [
+"نہ دائم غم ہے نے عشرت کبھی یوں ہے کبھی ووں ہے",
+"تبدل یاں ہے ہر ساعت کبھی یوں ہے کبھی ووں ہے"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "ہزج مثمن سالم",
+"meter_roman": "Hazaj Musamman Sālim",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفاعیلن",
+"مفاعیلن",
+"مفاعیلن",
+"مفاعیلن"
+],
+"lines_fit": 12,
+"lines_scanned": 14,
+"rhyme": {
+"radeef": "کبہی یوں ہے کبہی ووں ہے",
+"radeef_pass": true,
+"qafiya_suffix": "ت",
+"qafiya_words": {
+"0": {
+"word": "عشرت",
+"status": "reference"
+},
+"1": {
+"word": "ساعت",
+"status": "reference"
+},
+"3": {
+"word": "وحشت",
+"status": "match"
+},
+"5": {
+"word": "صحبت",
+"status": "match"
+},
+"7": {
+"word": "کیفیت",
+"status": "flagged"
+},
+"9": {
+"word": "فرقت",
+"status": "match"
+},
+"11": {
+"word": "عبرت",
+"status": "match"
+},
+"13": {
+"word": "نیت",
+"status": "flagged"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 30,
+"radeef_section": "",
+"title": "na do dushnaam ham ko itnii bad khuuii se kyaa haasil",
+"matla": [
+"نہ دو دشنام ہم کو اتنی بد خوئی سے کیا حاصل",
+"تمہیں دینا ہی ہوگا بوسہ خم روئی سے کیا حاصل"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
+"size": "مثمن",
+"feet": [
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
+],
+"lines_fit": 15,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "سے کیا حاصل",
+"radeef_pass": true,
+"qafiya_suffix": "وئی",
+"qafiya_words": {
+"0": {
+"word": "خوئی",
+"status": "reference"
+},
+"1": {
+"word": "روئی",
+"status": "reference"
+},
+"3": {
+"word": "جوئی",
+"status": "match"
+},
+"5": {
+"word": "سوئی",
+"status": "match"
+},
+"7": {
+"word": "گوئی",
+"status": "match"
+},
+"9": {
+"word": "روئی",
+"status": "match"
+},
+"11": {
+"word": "جوئی",
+"status": "match"
+},
+"13": {
+"word": "روئی",
+"status": "match"
+},
+"15": {
+"word": "خوشبوئی",
+"status": "match"
+},
+"17": {
+"word": "یکسوئی",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 31,
+"radeef_section": "",
+"title": "na durveshon kaa khirqa chaahiye na taaj e shaahaanaa",
+"matla": [
+"نہ درویشوں کا خرقہ چاہیئے نہ تاج شاہانا",
+"مجھے تو ہوش دے اتنا رہوں میں تجھ پہ دیوانا"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
+"size": "مثمن",
+"feet": [
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
+],
+"lines_fit": 11,
+"lines_scanned": 12,
+"rhyme": {
+"radeef": "پارسائی ہووے یا ہو راہ رندانا",
+"radeef_pass": false,
+"qafiya_suffix": "",
+"qafiya_words": {}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 32,
+"radeef_section": "",
+"title": "na us kaa bhed yaarii se na ayyaarii se haath aayaa",
+"matla": [
+"نہ اس کا بھید یاری سے نہ عیاری سے ہاتھ آیا",
+"خدا آگاہ ہے دل کی خبرداری سے ہاتھ آیا"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "وافر مثمن سالم",
+"meter_roman": "Wāfir Musamman Sālim",
+"bahr": "وافر",
+"size": "مثمن",
+"feet": [
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن",
+"مفاعِلَتن"
+],
+"lines_fit": 16,
+"lines_scanned": 16,
+"rhyme": {
+"radeef": "سے ہاتہ آیا",
+"radeef_pass": true,
+"qafiya_suffix": "اری",
+"qafiya_words": {
+"0": {
+"word": "عیاری",
+"status": "reference"
+},
+"1": {
+"word": "خبرداری",
+"status": "reference"
+},
+"3": {
+"word": "ہشیاری",
+"status": "match"
+},
+"5": {
+"word": "گاری",
+"status": "match"
+},
+"7": {
+"word": "خواری",
+"status": "match"
+},
+"9": {
+"word": "داری",
+"status": "match"
+},
+"11": {
+"word": "دشواری",
+"status": "match"
+},
+"13": {
+"word": "زنگاری",
+"status": "match"
+},
+"15": {
+"word": "گرفتاری",
+"status": "match"
+},
+"17": {
+"word": "مددگاری",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 33,
+"radeef_section": "",
+"title": "nahiin ishq men is kaa to ranj hamen ki qaraar o shakeb zaraa na rahaa",
+"matla": [
+"نہیں عشق میں اس کا تو رنج ہمیں کہ قرار و شکیب ذرا نہ رہا",
+"غم عشق تو اپنا رفیق رہا کوئی اور بلا سے رہا نہ رہا"
+],
+"num_shers": 11,
+"num_lines": 22,
+"meter_name": "بحرِ زمزمہ/ متدارک مثمن مضاعف",
+"meter_roman": "",
+"bahr": "زمزمہ",
+"size": "مثمن",
+"feet": [
+"فَعِلن",
+"فَعِلن",
+"فَعِلن",
+"فَعِلن",
+"فَعِلن",
+"فَعِلن",
+"فَعِلن",
+"فَعِلن"
+],
+"lines_fit": 19,
+"lines_scanned": 19,
+"rhyme": {
+"radeef": "نہ رہا",
+"radeef_pass": true,
+"qafiya_suffix": "ا",
+"qafiya_words": {
+"0": {
+"word": "ذرا",
+"status": "reference"
+},
+"1": {
+"word": "رہا",
+"status": "reference"
+},
+"3": {
+"word": "سوا",
+"status": "flagged"
+},
+"5": {
+"word": "برا",
+"status": "match"
+},
+"7": {
+"word": "بلا",
+"status": "match"
+},
+"9": {
+"word": "سدا",
+"status": "match"
+},
+"11": {
+"word": "حیا",
+"status": "flagged"
+},
+"13": {
+"word": "بقا",
+"status": "match"
+},
+"15": {
+"word": "حنا",
+"status": "match"
+},
+"17": {
+"word": "رہا",
+"status": "match"
+},
+"19": {
+"word": "لگا",
+"status": "match"
+},
+"21": {
+"word": "خدا",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 34,
+"radeef_section": "",
+"title": "nibaah baat kaa us hiila gar se kuchh na huaa",
+"matla": [
+"نباہ بات کا اس حیلہ گر سے کچھ نہ ہوا",
+"ادھر سے کیا نہ ہوا پر ادھر سے کچھ نہ ہوا"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
+"bahr": "مجتث",
+"size": "مثمن",
+"feet": [
+"مفاعلن",
+"فَعِلاتن",
+"مفاعلن",
+"فَعِلن"
+],
+"lines_fit": 17,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "سے کچہ نہ ہوا",
+"radeef_pass": true,
+"qafiya_suffix": "ر",
+"qafiya_words": {
+"0": {
+"word": "گر",
+"status": "reference"
+},
+"1": {
+"word": "ادہر",
+"status": "reference"
+},
+"3": {
+"word": "بر",
+"status": "match"
+},
+"5": {
+"word": "گر",
+"status": "match"
+},
+"7": {
+"word": "سحر",
+"status": "match"
+},
+"9": {
+"word": "جگر",
+"status": "match"
+},
+"11": {
+"word": "تر",
+"status": "match"
+},
+"13": {
+"word": "سر",
+"status": "match"
+},
+"15": {
+"word": "ڈر",
+"status": "match"
+},
+"17": {
+"word": "ظفرؔ",
+"status": "flagged"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 35,
+"radeef_section": "",
+"title": "paan khaa kar surma kii tahriir phir khiinchii to kyaa",
+"matla": [
+"پان کھا کر سرمہ کی تحریر پھر کھینچی تو کیا",
+"جب مرا خوں ہو چکا شمشیر پھر کھینچی تو کیا"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 16,
+"lines_scanned": 16,
+"rhyme": {
+"radeef": "پہر کہینچی تو کیا",
+"radeef_pass": true,
+"qafiya_suffix": "یر",
+"qafiya_words": {
+"0": {
+"word": "تحریر",
+"status": "reference"
+},
+"1": {
+"word": "شمشیر",
+"status": "reference"
+},
+"3": {
+"word": "اکسیر",
+"status": "match"
+},
+"5": {
+"word": "تیر",
+"status": "match"
+},
+"7": {
+"word": "زنجیر",
+"status": "match"
+},
+"9": {
+"word": "تشہیر",
+"status": "match"
+},
+"11": {
+"word": "تاثیر",
+"status": "match"
+},
+"13": {
+"word": "تصویر",
+"status": "match"
+},
+"15": {
+"word": "دلگیر",
+"status": "match"
+},
+"17": {
+"word": "تدبیر",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 36,
+"radeef_section": "",
+"title": "qaaruun uthaa ke sar pe sunaa ganj le chalaa",
+"matla": [
+"قاروں اٹھا کے سر پہ سنا گنج لے چلا",
+"دنیا سے کیا بخیل بجز رنج لے چلا"
+],
+"num_shers": 6,
+"num_lines": 12,
+"meter_name": "مضارع مثمن اخرب مکفوف محذوف",
+"meter_roman": "Muḍāriʿ Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "مضارع",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"فاعلاتُ",
+"مفاعیل",
+"فاعلن"
+],
+"lines_fit": 9,
+"lines_scanned": 10,
+"rhyme": {
+"radeef": "لے چلا",
+"radeef_pass": true,
+"qafiya_suffix": "نج",
+"qafiya_words": {
+"0": {
+"word": "گنج",
+"status": "reference"
+},
+"1": {
+"word": "رنج",
+"status": "reference"
+},
+"3": {
+"word": "گنج",
+"status": "match"
+},
+"5": {
+"word": "بنج",
+"status": "match"
+},
+"7": {
+"word": "نارنج",
+"status": "match"
+},
+"9": {
+"word": "برپنج",
+"status": "match"
+},
+"11": {
+"word": "سنج",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 37,
+"radeef_section": "",
+"title": "rukh jo zer e sumbul e pur pech o taab aa jaaegaa",
+"matla": [
+"رخ جو زیر سنبل پر پیچ و تاب آ جائے گا",
+"پھر کے برج سنبلہ میں آفتاب آ جائے گا"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فَعِلاتن",
+"فَعِلاتن",
+"فَعِلن"
+],
+"lines_fit": 11,
+"lines_scanned": 15,
+"rhyme": {
+"radeef": "آ جائے گا",
+"radeef_pass": true,
+"qafiya_suffix": "اب",
+"qafiya_words": {
+"0": {
+"word": "تاب",
+"status": "reference"
+},
+"1": {
+"word": "آفتاب",
+"status": "reference"
+},
+"3": {
+"word": "جواب",
+"status": "match"
+},
+"5": {
+"word": "خراب",
+"status": "match"
+},
+"7": {
+"word": "آب",
+"status": "flagged"
+},
+"9": {
+"word": "حساب",
+"status": "match"
+},
+"11": {
+"word": "آب",
+"status": "flagged"
+},
+"13": {
+"word": "شراب",
+"status": "match"
+},
+"15": {
+"word": "اضطراب",
+"status": "match"
+},
+"17": {
+"word": "حجاب",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 38,
+"radeef_section": "",
+"title": "sab rang men us gul kii mire shaan hai maujuud",
+"matla": [
+"سب رنگ میں اس گل کی مرے شان ہے موجود",
+"غافل تو ذرا دیکھ وہ ہر آن ہے موجود"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "ہزج مثمن اخرب مکفوف محذوف",
+"meter_roman": "Hazaj Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"مفاعیل",
+"مفاعیل",
+"فعولن"
+],
+"lines_fit": 14,
+"lines_scanned": 14,
+"rhyme": {
+"radeef": "ہے موجود",
+"radeef_pass": true,
+"qafiya_suffix": "ن",
+"qafiya_words": {
+"0": {
+"word": "شان",
+"status": "reference"
+},
+"1": {
+"word": "آن",
+"status": "reference"
+},
+"3": {
+"word": "بیابان",
+"status": "match"
+},
+"5": {
+"word": "سامان",
+"status": "match"
+},
+"7": {
+"word": "گریبان",
+"status": "match"
+},
+"9": {
+"word": "پریشان",
+"status": "match"
+},
+"11": {
+"word": "انسان",
+"status": "match"
+},
+"13": {
+"word": "عرفان",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 39,
+"radeef_section": "",
+"title": "shaane kii har zabaan se sune koii laaf e zulf",
+"matla": [
+"شانے کی ہر زباں سے سنے کوئی لاف زلف",
+"چیرے ہے سینہ رات کو یہ موشگاف زلف"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "مضارع مثمن اخرب مکفوف محذوف",
+"meter_roman": "Muḍāriʿ Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "مضارع",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"فاعلاتُ",
+"مفاعیل",
+"فاعلن"
+],
+"lines_fit": 13,
+"lines_scanned": 13,
+"rhyme": {
+"radeef": "زلف",
+"radeef_pass": true,
+"qafiya_suffix": "اف",
+"qafiya_words": {
+"0": {
+"word": "لاف",
+"status": "reference"
+},
+"1": {
+"word": "موشگاف",
+"status": "reference"
+},
+"3": {
+"word": "غلاف",
+"status": "match"
+},
+"5": {
+"word": "خلاف",
+"status": "match"
+},
+"7": {
+"word": "طواف",
+"status": "match"
+},
+"9": {
+"word": "ناف",
+"status": "match"
+},
+"11": {
+"word": "باف",
+"status": "match"
+},
+"13": {
+"word": "کاف",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 40,
+"radeef_section": "",
+"title": "shamshiir e barhana maang gazab baalon kii mahak phir vaisii hii",
+"matla": [
+"شمشیر برہنہ مانگ غضب بالوں کی مہک پھر ویسی ہی",
+"جوڑے کی گندھاوٹ قہر خدا بالوں کی مہک پھر ویسی ہی"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "بحرِ زمزمہ/ متدارک مثمن مضاعف",
+"meter_roman": "",
+"bahr": "زمزمہ",
+"size": "مثمن",
+"feet": [
+"فعْلن",
+"فَعِلن",
+"فعْلن",
+"فَعِلن",
+"فعْلن",
+"فَعِلن",
+"فعْلن",
+"فعْلن"
+],
+"lines_fit": 15,
+"lines_scanned": 15,
+"rhyme": {
+"radeef": "پہر ویسی ہی",
+"radeef_pass": true,
+"qafiya_suffix": "ہک",
+"qafiya_words": {
+"0": {
+"word": "مہک",
+"status": "reference"
+},
+"1": {
+"word": "مہک",
+"status": "reference"
+},
+"3": {
+"word": "جہلک",
+"status": "flagged"
+},
+"5": {
+"word": "پہڑک",
+"status": "flagged"
+},
+"7": {
+"word": "چمک",
+"status": "flagged"
+},
+"9": {
+"word": "لچک",
+"status": "flagged"
+},
+"11": {
+"word": "کفک",
+"status": "flagged"
+},
+"13": {
+"word": "دہنک",
+"status": "flagged"
+},
+"15": {
+"word": "جہنک",
+"status": "flagged"
+},
+"17": {
+"word": "تلک",
+"status": "flagged"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 41,
+"radeef_section": "",
+"title": "tufta jaanon kaa ilaaj ai ahl e daanish aur hai",
+"matla": [
+"تفتہ جانوں کا علاج اے اہل دانش اور ہے",
+"عشق کی آتش بلا ہے اس کی سوزش اور ہے"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 17,
+"lines_scanned": 18,
+"rhyme": {
+"radeef": "اور ہے",
+"radeef_pass": true,
+"qafiya_suffix": "ش",
+"qafiya_words": {
+"0": {
+"word": "دانش",
+"status": "reference"
+},
+"1": {
+"word": "سوزش",
+"status": "reference"
+},
+"3": {
+"word": "کاوش",
+"status": "flagged"
+},
+"5": {
+"word": "سازش",
+"status": "match"
+},
+"7": {
+"word": "فاحش",
+"status": "match"
+},
+"9": {
+"word": "تابش",
+"status": "match"
+},
+"11": {
+"word": "خواہش",
+"status": "match"
+},
+"13": {
+"word": "بارش",
+"status": "match"
+},
+"15": {
+"word": "گردش",
+"status": "match"
+},
+"17": {
+"word": "پرستش",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 42,
+"radeef_section": "",
+"title": "tukde nahiin hain aansuon men dil ke chaar paanch",
+"matla": [
+"ٹکڑے نہیں ہیں آنسوؤں میں دل کے چار پانچ",
+"سرخاب بیٹھے پانی میں ہیں مل کے چار پانچ"
+],
+"num_shers": 17,
+"num_lines": 34,
+"meter_name": "مضارع مثمن اخرب مکفوف محذوف",
+"meter_roman": "Muḍāriʿ Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "مضارع",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"فاعلاتُ",
+"مفاعیل",
+"فاعلن"
+],
+"lines_fit": 28,
+"lines_scanned": 30,
+"rhyme": {
+"radeef": "کے چار پانچ",
+"radeef_pass": true,
+"qafiya_suffix": "ل",
+"qafiya_words": {
+"0": {
+"word": "دل",
+"status": "reference"
+},
+"1": {
+"word": "مل",
+"status": "reference"
+},
+"3": {
+"word": "قاتل",
+"status": "match"
+},
+"5": {
+"word": "مل",
+"status": "match"
+},
+"7": {
+"word": "ساحل",
+"status": "match"
+},
+"9": {
+"word": "گل",
+"status": "match"
+},
+"11": {
+"word": "منزل",
+"status": "match"
+},
+"13": {
+"word": "دل",
+"status": "match"
+},
+"15": {
+"word": "سلاسل",
+"status": "match"
+},
+"17": {
+"word": "مل",
+"status": "match"
+},
+"19": {
+"word": "پل",
+"status": "match"
+},
+"21": {
+"word": "بیدل",
+"status": "match"
+},
+"23": {
+"word": "کہل",
+"status": "match"
+},
+"25": {
+"word": "ہلاہل",
+"status": "match"
+},
+"27": {
+"word": "چہل",
+"status": "match"
+},
+"29": {
+"word": "دل",
+"status": "match"
+},
+"31": {
+"word": "سل",
+"status": "match"
+},
+"33": {
+"word": "محفل",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 43,
+"radeef_section": "",
+"title": "vaan iraada aaj us qaatil ke dil men aur hai",
+"matla": [
+"واں ارادہ آج اس قاتل کے دل میں اور ہے",
+"اور یہاں کچھ آرزو بسمل کے دل میں اور ہے"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 13,
+"lines_scanned": 14,
+"rhyme": {
+"radeef": "کے دل میں اور ہے",
+"radeef_pass": true,
+"qafiya_suffix": "ل",
+"qafiya_words": {
+"0": {
+"word": "قاتل",
+"status": "reference"
+},
+"1": {
+"word": "بسمل",
+"status": "reference"
+},
+"3": {
+"word": "مائل",
+"status": "match"
+},
+"5": {
+"word": "کامل",
+"status": "match"
+},
+"7": {
+"word": "مل",
+"status": "match"
+},
+"9": {
+"word": "سائل",
+"status": "match"
+},
+"11": {
+"word": "محفل",
+"status": "match"
+},
+"13": {
+"word": "دل",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 44,
+"radeef_section": "",
+"title": "vaan rasaaii nahiin to phir kyaa hai",
+"matla": [
+"واں رسائی نہیں تو پھر کیا ہے",
+"یہ جدائی نہیں تو پھر کیا ہے"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "خفیف مسدس مخبون محذوف",
+"meter_roman": "Khafīf Musaddas Makhbūn Maḥdhūf",
+"bahr": "خفیف",
+"size": "مسدس",
+"feet": [
+"فاعلاتن",
+"مفاعلن",
+"فَعِلن"
+],
+"lines_fit": 17,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "نہیں تو پہر کیا ہے",
+"radeef_pass": true,
+"qafiya_suffix": "ائی",
+"qafiya_words": {
+"0": {
+"word": "رسائی",
+"status": "reference"
+},
+"1": {
+"word": "جدائی",
+"status": "reference"
+},
+"3": {
+"word": "صفائی",
+"status": "match"
+},
+"5": {
+"word": "ربائی",
+"status": "match"
+},
+"7": {
+"word": "آشنائی",
+"status": "match"
+},
+"9": {
+"word": "خدائی",
+"status": "match"
+},
+"11": {
+"word": "آئی",
+"status": "flagged"
+},
+"13": {
+"word": "حیائی",
+"status": "match"
+},
+"15": {
+"word": "مومیائی",
+"status": "match"
+},
+"17": {
+"word": "ہنسائی",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 45,
+"radeef_section": "",
+"title": "vaaqif hain ham ki hazrat e gam aise shakhs hain",
+"matla": [
+"واقف ہیں ہم کہ حضرت غم ایسے شخص ہیں",
+"اور پھر ہم ان کے یار ہیں ہم ایسے شخص ہیں"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "مضارع مثمن اخرب مکفوف محذوف",
+"meter_roman": "Muḍāriʿ Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "مضارع",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"فاعلاتُ",
+"مفاعیل",
+"فاعلن"
+],
+"lines_fit": 12,
+"lines_scanned": 12,
+"rhyme": {
+"radeef": "ایسے شخص ہیں",
+"radeef_pass": true,
+"qafiya_suffix": "م",
+"qafiya_words": {
+"0": {
+"word": "غم",
+"status": "reference"
+},
+"1": {
+"word": "ہم",
+"status": "reference"
+},
+"3": {
+"word": "قدم",
+"status": "match"
+},
+"5": {
+"word": "کرم",
+"status": "match"
+},
+"7": {
+"word": "کم",
+"status": "match"
+},
+"9": {
+"word": "ستم",
+"status": "match"
+},
+"11": {
+"word": "قسم",
+"status": "match"
+},
+"13": {
+"word": "ہم",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 46,
+"radeef_section": "",
+"title": "vo sau sau atkhaton se ghar se baahar do qadam nikle",
+"matla": [
+"وہ سو سو اٹھکھٹوں سے گھر سے باہر دو قدم نکلے",
+"بلا سے اس کی گر اس میں کسی مضطر کا دم نکلے"
+],
+"num_shers": 12,
+"num_lines": 24,
+"meter_name": "ہزج مثمن سالم",
+"meter_roman": "Hazaj Musamman Sālim",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفاعیلن",
+"مفاعیلن",
+"مفاعیلن",
+"مفاعیلن"
+],
+"lines_fit": 23,
+"lines_scanned": 24,
+"rhyme": {
+"radeef": "نکلے",
+"radeef_pass": true,
+"qafiya_suffix": "م",
+"qafiya_words": {
+"0": {
+"word": "قدم",
+"status": "reference"
+},
+"1": {
+"word": "دم",
+"status": "reference"
+},
+"3": {
+"word": "غم",
+"status": "match"
+},
+"5": {
+"word": "قلم",
+"status": "match"
+},
+"7": {
+"word": "دم",
+"status": "match"
+},
+"9": {
+"word": "رقم",
+"status": "match"
+},
+"11": {
+"word": "ہم",
+"status": "match"
+},
+"13": {
+"word": "دم",
+"status": "match"
+},
+"15": {
+"word": "قدم",
+"status": "match"
+},
+"17": {
+"word": "خم",
+"status": "match"
+},
+"19": {
+"word": "کم",
+"status": "match"
+},
+"21": {
+"word": "صنم",
+"status": "match"
+},
+"23": {
+"word": "دم",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 47,
+"radeef_section": "",
+"title": "yaa mujhe afsar e shaahaana banaayaa hotaa",
+"matla": [
+"یا مجھے افسر شاہانہ بنایا ہوتا",
+"یا مرا تاج گدایانہ بنایا ہوتا"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن سالم مخبون محذوف",
+"meter_roman": "Ramal Musamman Sālim Makhbūn Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فَعِلاتن",
+"فَعِلاتن",
+"فَعِلن"
+],
+"lines_fit": 16,
+"lines_scanned": 17,
+"rhyme": {
+"radeef": "بنایا ہوتا",
+"radeef_pass": true,
+"qafiya_suffix": "انہ",
+"qafiya_words": {
+"0": {
+"word": "شاہانہ",
+"status": "reference"
+},
+"1": {
+"word": "گدایانہ",
+"status": "reference"
+},
+"3": {
+"word": "نہ",
+"status": "flagged"
+},
+"5": {
+"word": "جانانہ",
+"status": "match"
+},
+"7": {
+"word": "پیمانہ",
+"status": "match"
+},
+"9": {
+"word": "شانہ",
+"status": "match"
+},
+"11": {
+"word": "رندانہ",
+"status": "match"
+},
+"13": {
+"word": "خانہ",
+"status": "match"
+},
+"15": {
+"word": "پروانہ",
+"status": "match"
+},
+"17": {
+"word": "ویرانہ",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 48,
+"radeef_section": "",
+"title": "yaan khaak kaa bistar hai gale men kafanii hai",
+"matla": [
+"یاں خاک کا بستر ہے گلے میں کفنی ہے",
+"واں ہاتھ میں آئینہ ہے گل پیرہنی ہے"
+],
+"num_shers": 6,
+"num_lines": 12,
+"meter_name": "ہزج مثمن اخرب مکفوف محذوف",
+"meter_roman": "Hazaj Musamman Akhrab Makfūf Maḥdhūf",
+"bahr": "ہزج",
+"size": "مثمن",
+"feet": [
+"مفعول",
+"مفاعیل",
+"مفاعیل",
+"فعولن"
+],
+"lines_fit": 12,
+"lines_scanned": 12,
+"rhyme": {
+"radeef": "ہے",
+"radeef_pass": true,
+"qafiya_suffix": "نی",
+"qafiya_words": {
+"0": {
+"word": "کفنی",
+"status": "reference"
+},
+"1": {
+"word": "پیرہنی",
+"status": "reference"
+},
+"3": {
+"word": "زنی",
+"status": "match"
+},
+"5": {
+"word": "وطنی",
+"status": "match"
+},
+"7": {
+"word": "زدنی",
+"status": "match"
+},
+"9": {
+"word": "یمنی",
+"status": "match"
+},
+"11": {
+"word": "زنی",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 49,
+"radeef_section": "",
+"title": "ye qissa vo nahiin tum jis ko qissa khvaan se suno",
+"matla": [
+"یہ قصہ وہ نہیں تم جس کو قصہ خواں سے سنو",
+"مرے فسانۂ غم کو مری زباں سے سنو"
+],
+"num_shers": 7,
+"num_lines": 14,
+"meter_name": "مجتث مثمن مخبون محذوف",
+"meter_roman": "Mujtathth Musamman Makhbūn Maḥdhūf",
+"bahr": "مجتث",
+"size": "مثمن",
+"feet": [
+"مفاعلن",
+"فَعِلاتن",
+"مفاعلن",
+"فَعِلن"
+],
+"lines_fit": 11,
+"lines_scanned": 12,
+"rhyme": {
+"radeef": "سے سنو",
+"radeef_pass": true,
+"qafiya_suffix": "اں",
+"qafiya_words": {
+"0": {
+"word": "خواں",
+"status": "reference"
+},
+"1": {
+"word": "زباں",
+"status": "reference"
+},
+"3": {
+"word": "استخواں",
+"status": "match"
+},
+"5": {
+"word": "جاں",
+"status": "match"
+},
+"7": {
+"word": "وہاں",
+"status": "match"
+},
+"9": {
+"word": "جہاں",
+"status": "match"
+},
+"11": {
+"word": "دلستاں",
+"status": "match"
+},
+"13": {
+"word": "دلستاں",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+},
+{
+"poet": "zafar",
+"number": 50,
+"radeef_section": "",
+"title": "zulf jo rukh par tire ai mehr e talat khul gaii",
+"matla": [
+"زلف جو رخ پر ترے اے مہر طلعت کھل گئی",
+"ہم کو اپنی تیرہ روزی کی حقیقت کھل گئی"
+],
+"num_shers": 9,
+"num_lines": 18,
+"meter_name": "رمل مثمن محذوف",
+"meter_roman": "Ramal Musamman Maḥdhūf",
+"bahr": "رمل",
+"size": "مثمن",
+"feet": [
+"فاعلاتن",
+"فاعلاتن",
+"فاعلاتن",
+"فاعلن"
+],
+"lines_fit": 14,
+"lines_scanned": 15,
+"rhyme": {
+"radeef": "کہل گئی",
+"radeef_pass": true,
+"qafiya_suffix": "ت",
+"qafiya_words": {
+"0": {
+"word": "طلعت",
+"status": "reference"
+},
+"1": {
+"word": "حقیقت",
+"status": "reference"
+},
+"3": {
+"word": "محبت",
+"status": "match"
+},
+"5": {
+"word": "قیمت",
+"status": "match"
+},
+"7": {
+"word": "صورت",
+"status": "match"
+},
+"9": {
+"word": "قسمت",
+"status": "match"
+},
+"11": {
+"word": "کدورت",
+"status": "match"
+},
+"13": {
+"word": "الحقیقت",
+"status": "match"
+},
+"15": {
+"word": "ہمت",
+"status": "match"
+},
+"17": {
+"word": "چاہت",
+"status": "match"
+}
+}
+},
+"engine": "75ed3b6ed9ec"
+}
+]
+}

@@ -110,3 +110,29 @@ RELEASING.md
 scripts/ghazal*.txt
 site/CHANGELOG/index.html
 Dockerfile.release
+
+# Ghalib scan cache (rebuilt on demand / by scripts/precompute_ghalib.py)
+aruuz/data/ghalib/cache/
+aruuz/data/poets/*/cache/
+# Frontend build tooling
+frontend/node_modules/
+
+# frontend source (the Python "lib/" rule above is for build output)
+!frontend/src/lib/
+# Poets still under copyright: imported locally with --local, never committed
+aruuz/data/poets/faiz/
+aruuz/data/poets/faraz/
+aruuz/data/poets/jaun/
+aruuz/data/poets/parveen/
+aruuz/data/poets/firaq/
+aruuz/data/poets/jigar/
+aruuz/data/poets/jalib/
+aruuz/data/poets/nida/
+aruuz/data/poets/sahir/
+aruuz/data/poets/waseem/
+aruuz/data/poets/mohsin/
+aruuz/data/poets/jaannisar/
+aruuz/data/poets/javed/
+
+# Readers' verdicts on engine guesses
+aruuz/data/feedback/

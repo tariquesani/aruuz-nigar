@@ -1,0 +1,43 @@
+/* ---- one meter ---- */
+.bk-top .mt-title { font-size: clamp(1.75rem, 2.2vw, 2.25rem); line-height: 1.16; }
+.at-head > div > .mt-urdu { margin-top: 0.4rem; max-width: none; font-size: 1.35rem; line-height: 2.2; text-align: left; }
+.bk-top > .mt-short { min-height: 0; padding-bottom: clamp(2.5rem, 7svh, 4.5rem); }
+.mt-notes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.75rem; margin: 0.6rem 0 0; font-size: 1rem; line-height: 1.5; color: #c9d5f7; }
+.mt-notes div { display: flex; gap: 0.5rem; }
+.mt-notes dt { color: var(--brand-gold); white-space: nowrap; }
+.mt-notes dd { margin: 0; text-wrap: pretty; }
+.bk-verse.mt-verse { margin: auto 0 0; padding-top: 1rem; }
+.mt-verse .bk-sher { --em: min(100cqw / var(--wide), max(8.6svh - 26px, 24px), 3.4rem); }
+.mt-verse p { min-height: 1.6rem; }
+.mt-h2 { margin: 0; font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.2; font-weight: 400; letter-spacing: -0.02em; }
+* + .mt-h2 { margin-top: clamp(2.5rem, 7vh, 4rem); }
+.mt-near { margin-top: 1.25rem; border: 0; }
+.mt-near li:last-child a { border-bottom: 1px solid #e6e9f0; }
+.mt-near li a > span:first-child { padding-left: 0; }
+.mt-near li a > span:nth-child(3) { padding-left: 0 !important; }
+.mt-near .urdu > span { color: #4d5877; }
+.mt-near .urdu > .moved { color: var(--brand-accent); }
+
+/* ---- one ghazal ---- */
+.gz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; }
+.gz-head p { margin: 0; font-size: 1rem; }
+.gz-top div.bk-sher:hover { color: #fff; }
+.gz-top .bk-sher svg { width: calc(var(--em) * var(--wide)); }
+.gz-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 1rem 2.5rem; }
+.gz-foot nav { display: flex; gap: 1.75rem; }
+.gz-foot nav a { padding: 0.7rem 0; color: #fff; font: 400 1.25rem / 1.2 var(--serif); }
+.gz-foot nav a:hover { color: var(--brand-gold); text-decoration: none; }
+.gz-foot nav [rel="prev"]::before { content: "← "; }
+.gz-foot nav [rel="next"]::after { content: " →"; }
+.gz-foot .at-line { --most: min(100cqw / 11, max(4.4svh, 24px), 2.5rem); }
+.gz-foot .at-foot i { height: 3px; }
+.gz-foot .at-hero p { margin: 0.8rem 0 0; text-align: right; font-size: 1rem; line-height: 1.6; }
+
+.gz-notes { margin-top: 2rem; color: #3d4866; font-size: 1.05rem; }
+.gz-notes p { margin: 0; }
+
+@media (max-width: 860px) {
+  .gz-foot { grid-template-columns: minmax(0, 1fr); }
+  .gz-foot nav { order: 2; justify-content: space-between; }
+  .gz-foot .at-hero p { text-align: right; }
+}

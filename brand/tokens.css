@@ -1,0 +1,12 @@
+/* Aruuz Nigar brand colours: Lājvard (lapis and gold) */
+:root {
+  --brand-night: #0f1a38;       /* dark surfaces, app icon */
+  --brand-ink: #141b2e;         /* text on light */
+  --brand-page: #f2f3f6;        /* light page */
+  --brand-surface: #ffffff;     /* cards on the page */
+  --brand-line: #d8dce5;        /* borders and dividers */
+  --brand-accent: #24479e;      /* links, buttons, selected state on light */
+  --brand-accent-dark: #9db4f0; /* the same roles on night */
+  --brand-gold: #d1bfa8;        /* logo on night; never text on light */
+  --brand-bronze: #775e40;      /* logo on light */
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "lajvard",
+    "n": "Lājvard",
+    "m": "Lapis and gold",
+    "night": "#0F1A38",
+    "ink": "#141B2E",
+    "page": "#F2F3F6",
+    "line": "#D8DCE5",
+    "accent": "#24479E",
+    "lift": "#9DB4F0",
+    "gold": "#D1BFA8",
+    "bronze": "#775E40"
+  },
+  {
+    "id": "surkhi",
+    "n": "Siyāhī o Surkhī",
+    "m": "Ink and rubric red",
+    "night": "#0B0A0A",
+    "ink": "#171514",
+    "page": "#F4F3F2",
+    "line": "#DDDAD7",
+    "accent": "#B3301C",
+    "lift": "#F58E76",
+    "gold": "#D1BFA8",
+    "bronze": "#775E40"
+  },
+  {
+    "id": "zumurrud",
+    "n": "Zumurrud",
+    "m": "Emerald and gold",
+    "night": "#0B2A25",
+    "ink": "#10211D",
+    "page": "#F0F4F2",
+    "line": "#D3DDD8",
+    "accent": "#0F6656",
+    "lift": "#7FCDB8",
+    "gold": "#D1BFA8",
+    "bronze": "#745C3E"
+  },
+  {
+    "id": "sharab",
+    "n": "Sharāb",
+    "m": "Wine and gold",
+    "night": "#2E0C1B",
+    "ink": "#26131B",
+    "page": "#F6F2F4",
+    "line": "#E4D8DD",
+    "accent": "#8A1C45",
+    "lift": "#F2A0B8",
+    "gold": "#D1BFA8",
+    "bronze": "#785C41"
+  }
+]
