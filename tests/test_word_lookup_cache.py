@@ -1,5 +1,6 @@
 """Dictionary lookups, their cache, and unusual database paths."""
 
+import os
 import shutil
 import sqlite3
 import tempfile
@@ -71,23 +72,34 @@ class TestDatabasePaths(unittest.TestCase):
     def tearDown(self):
         conns = getattr(word_lookup._CachedConnection._local, "conns", {})
         for path in self.opened:
-            conn = conns.pop(path, None)
+            key = word_lookup._db_key(path)
+            conn = conns.pop(key, None)
             if conn is not None:
                 conn.conn.close()
-            word_lookup._CachedConnection._shared_cache.pop(path, None)
+            word_lookup._CachedConnection._shared_cache.pop(key, None)
         shutil.rmtree(self.root)
 
-    def _make_db(self, folder: str, text: str) -> str:
+    def _make_db(self, folder: str, text: str, code: str = "= =") -> str:
         directory = self.root / folder
         directory.mkdir()
         path = str(directory / "dict.db")
         conn = sqlite3.connect(path)
         conn.execute("CREATE TABLE exceptions (id INTEGER, Word TEXT, Taqti TEXT, Taqti2 TEXT, Taqti3 TEXT)")
-        conn.execute("INSERT INTO exceptions VALUES (1, ?, '= =', NULL, NULL)", (text,))
+        conn.execute("CREATE TABLE mastertable (ID INTEGER, Word TEXT, Muarrab TEXT, Taqti TEXT, "
+                     "Language TEXT, isVaried INTEGER, isPlural INTEGER)")
+        conn.execute("CREATE TABLE plurals (ID INTEGER, Word TEXT, Muarrab TEXT, Taqti TEXT)")
+        conn.execute("CREATE TABLE variations (ID INTEGER, Word TEXT, Muarrab TEXT, Taqti TEXT, Language TEXT)")
+        conn.execute("INSERT INTO exceptions VALUES (1, ?, ?, NULL, NULL)", (text, code))
         conn.commit()
         conn.close()
         self.opened.append(path)
         return path
+
+    def _insert(self, path: str, sql: str, params: tuple) -> None:
+        conn = sqlite3.connect(path)
+        conn.execute(sql, params)
+        conn.commit()
+        conn.close()
 
     def test_special_characters_in_path(self):
         for folder in ("hash#1", "pct%20x", "with space", "عروض"):
@@ -108,3 +120,53 @@ class TestDatabasePaths(unittest.TestCase):
         path = self._make_db("custom", "زززز")
         self.assertTrue(is_known_word("زززز", path))
         self.assertFalse(is_known_word("زززز"))
+
+    def test_missing_database_is_not_created(self):
+        path = str(self.root / "missing.db")
+        with self.assertRaises(sqlite3.OperationalError):
+            is_known_word("دل", path)
+        with self.assertRaises(sqlite3.OperationalError):
+            _find(WordLookup(path), "دل")
+        self.assertFalse(os.path.exists(path))
+
+    def test_relative_paths_follow_the_working_directory(self):
+        first = self._make_db("first", "زززز", "= =")
+        second = self._make_db("second", "زززز", "- =")
+        cwd = os.getcwd()
+        try:
+            os.chdir(os.path.dirname(first))
+            self.assertEqual(_find(WordLookup("dict.db"), "زززز").code, ["=="])
+            os.chdir(os.path.dirname(second))
+            self.assertEqual(_find(WordLookup("dict.db"), "زززز").code, ["-="])
+        finally:
+            os.chdir(cwd)
+
+    def test_modified_dictionary_is_read_again(self):
+        path = self._make_db("edited", "زززز", "= =")
+        lookup = WordLookup(path)
+        self.assertEqual(_find(lookup, "زززز").code, ["=="])
+        before = os.stat(path)
+        self._insert(path, "UPDATE exceptions SET Taqti = ?", ("- =",))
+        os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns + 2_000_000_000))
+        self.assertEqual(_find(lookup, "زززز").code, ["-="])
+
+    @unittest.skipIf(os.name == "nt", "Windows cannot replace an open database file")
+    def test_replaced_dictionary_is_read_again(self):
+        path = self._make_db("live", "زززز", "= =")
+        replacement = self._make_db("next", "زززز", "- =")
+        lookup = WordLookup(path)
+        self.assertEqual(_find(lookup, "زززز").code, ["=="])
+        os.replace(replacement, path)
+        self.assertEqual(_find(lookup, "زززز").code, ["-="])
+
+    def test_ascii_words_match_case_insensitively(self):
+        path = self._make_db("ascii", "Alpha")
+        self._insert(path, "INSERT INTO mastertable VALUES (2, ?, '', 'دل', '', 0, 0)", ("Beta 1",))
+        self._insert(path, "INSERT INTO plurals VALUES (3, ?, '', 'دل')", ("Gamma",))
+        self._insert(path, "INSERT INTO variations VALUES (4, ?, '', 'دل', '')", ("Delta",))
+        lookup = WordLookup(path)
+        for text, expected in (("ALPHA", -1), ("beta", 2), ("gAMMA", 3), ("DELTA", 4)):
+            with self.subTest(text=text):
+                self.assertEqual(_find(lookup, text).id, [expected])
+        self.assertTrue(is_known_word("delta", path))
+        self.assertFalse(_find(lookup, "Al%").db_lookup_successful)
