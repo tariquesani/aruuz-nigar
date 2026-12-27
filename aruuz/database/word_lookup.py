@@ -21,7 +21,7 @@ silence_console_logging()
 logger = logging.getLogger(__name__)
 
 # Distinct lookups cached across threads before the cache is reset.
-_CACHE_MAX = 200_000
+_CACHE_MAX = 50_000
 
 
 class _CachedCursor:
@@ -54,7 +54,8 @@ class _CachedConnection:
     _shared_cache: dict = {}
 
     def __init__(self, db_path: str):
-        uri = "file:" + Path(db_path).resolve().as_posix() + "?mode=ro"
+        # as_uri() escapes characters such as # and % in the path.
+        uri = Path(db_path).resolve().as_uri() + "?mode=ro"
         try:
             self.conn = sqlite3.connect(uri, uri=True)
         except sqlite3.OperationalError:
