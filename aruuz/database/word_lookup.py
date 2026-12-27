@@ -43,7 +43,11 @@ def _word_column(search_word: str) -> str:
 
 def _db_key(db_path: str) -> str:
     """Absolute, normalized path used to identify a database file."""
-    return os.path.normcase(os.path.abspath(db_path))
+    path = os.fspath(db_path)
+    if ".." in path:
+        # Resolve symlinks before collapsing "..".
+        return os.path.normcase(os.path.realpath(path))
+    return os.path.normcase(os.path.abspath(path))
 
 
 def _readonly_uri(path: str) -> str:
@@ -54,12 +58,18 @@ def _readonly_uri(path: str) -> str:
     return "file://" + quote(posix, safe="/:") + "?mode=ro"
 
 
-def _file_version(path: str) -> Tuple[int, int, int, int]:
+def _file_version(path: str) -> Tuple[int, ...]:
     try:
         st = os.stat(path)
     except OSError as exc:
         raise sqlite3.OperationalError(f"unable to open database file: {path}") from exc
-    return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+    version = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+    # In WAL mode a committed change may only touch the -wal file.
+    try:
+        wal = os.stat(path + "-wal")
+    except OSError:
+        return version
+    return version + (wal.st_size, wal.st_mtime_ns)
 
 
 class _CachedCursor:
@@ -91,6 +101,9 @@ class _CachedConnection:
 
     Connections and cached results belong to one version of the file. When
     the file is replaced or modified, both are renewed.
+
+    On Windows an open connection keeps the file locked, so stop the process
+    before replacing a dictionary there.
     """
 
     _local = threading.local()
@@ -98,7 +111,7 @@ class _CachedConnection:
     _shared_cache: dict = {}
     _lock = threading.Lock()
 
-    def __init__(self, path: str, version: Tuple[int, int, int, int]):
+    def __init__(self, path: str, version: Tuple[int, ...]):
         self.version = version
         self.conn = sqlite3.connect(_readonly_uri(path), uri=True)
         with _CachedConnection._lock:

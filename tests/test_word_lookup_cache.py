@@ -159,6 +159,36 @@ class TestDatabasePaths(unittest.TestCase):
         os.replace(replacement, path)
         self.assertEqual(_find(lookup, "زززز").code, ["-="])
 
+    def test_wal_mode_update_is_read_again(self):
+        path = self._make_db("wal", "زززز", "= =")
+        writer = sqlite3.connect(path)
+        try:
+            writer.execute("PRAGMA journal_mode=WAL")
+            writer.execute("PRAGMA wal_autocheckpoint=0")
+            writer.execute("UPDATE exceptions SET Taqti = '= -'")
+            writer.commit()
+            lookup = WordLookup(path)
+            self.assertEqual(_find(lookup, "زززز").code, ["=-"])
+            before = os.stat(path)
+            writer.execute("UPDATE exceptions SET Taqti = '- ='")
+            writer.commit()
+            after = os.stat(path)
+            self.assertEqual((before.st_size, before.st_mtime_ns), (after.st_size, after.st_mtime_ns))
+            self.assertEqual(_find(lookup, "زززز").code, ["-="])
+        finally:
+            writer.close()
+
+    @unittest.skipIf(os.name == "nt", "Windows collapses '..' before following links")
+    def test_parent_segment_after_symlink(self):
+        self._make_db("a", "زززز", "= =")
+        target = self._make_db("b", "زززز", "- =")
+        (self.root / "b" / "child").mkdir()
+        os.symlink(self.root / "b" / "child", self.root / "a" / "link")
+        path = os.path.join(str(self.root), "a", "link", "..", "dict.db")
+        self.opened.append(path)
+        self.assertEqual(word_lookup._db_key(path), os.path.realpath(target))
+        self.assertEqual(_find(WordLookup(path), "زززز").code, ["-="])
+
     def test_ascii_words_match_case_insensitively(self):
         path = self._make_db("ascii", "Alpha")
         self._insert(path, "INSERT INTO mastertable VALUES (2, ?, '', 'دل', '', 0, 0)", ("Beta 1",))
