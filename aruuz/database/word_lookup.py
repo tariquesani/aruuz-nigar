@@ -5,8 +5,13 @@ Provides WordLookup class for querying SQLite database to find word scansion inf
 """
 
 import logging
+import os
+import re
 import sqlite3
-from typing import Optional
+import threading
+from pathlib import Path
+from typing import Optional, Tuple
+from urllib.parse import quote
 from aruuz.models import Words
 from aruuz.utils.araab import remove_araab
 from aruuz.database.config import get_db_path
@@ -17,6 +22,130 @@ silence_console_logging()
 
 # Set up logger for debug statements
 logger = logging.getLogger(__name__)
+
+# Distinct lookups cached across threads before the cache is reset.
+_CACHE_MAX = 50_000
+
+_ASCII_LETTER = re.compile(r"[A-Za-z]")
+
+
+def _word_column(search_word: str) -> str:
+    """
+    Column expression for matching a word.
+
+    Words with ASCII letters match case-insensitively, as the former LIKE
+    queries did. Other words use the default collation so the index applies.
+    """
+    if _ASCII_LETTER.search(search_word):
+        return "word COLLATE NOCASE"
+    return "word"
+
+
+def _db_key(db_path: str) -> str:
+    """Absolute, normalized path used to identify a database file."""
+    path = os.fspath(db_path)
+    if ".." in path:
+        # Resolve symlinks before collapsing "..".
+        return os.path.normcase(os.path.realpath(path))
+    return os.path.normcase(os.path.abspath(path))
+
+
+def _readonly_uri(path: str) -> str:
+    """Escaped read-only SQLite URI, valid for local and Windows network paths."""
+    posix = Path(path).as_posix()
+    if not posix.startswith("/"):
+        posix = "/" + posix
+    return "file://" + quote(posix, safe="/:") + "?mode=ro"
+
+
+def _file_version(path: str) -> Tuple[int, ...]:
+    try:
+        st = os.stat(path)
+    except OSError as exc:
+        raise sqlite3.OperationalError(f"unable to open database file: {path}") from exc
+    version = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+    # In WAL mode a committed change may only touch the -wal file.
+    try:
+        wal = os.stat(path + "-wal")
+    except OSError:
+        return version
+    return version + (wal.st_size, wal.st_mtime_ns)
+
+
+class _CachedCursor:
+    """Cursor that answers repeated (query, params) from a shared cache."""
+
+    def __init__(self, owner: "_CachedConnection"):
+        self._owner = owner
+        self._rows: list = []
+
+    def execute(self, query: str, params=()):
+        key = (query, tuple(params))
+        cache = self._owner.cache
+        rows = cache.get(key)
+        if rows is None:
+            rows = self._owner.conn.execute(query, params).fetchall()
+            if len(cache) >= _CACHE_MAX:
+                cache.clear()
+            cache[key] = rows
+        self._rows = rows
+        return self
+
+    def fetchall(self) -> list:
+        return list(self._rows)
+
+
+class _CachedConnection:
+    """
+    One read-only SQLite connection per thread and database file.
+
+    Connections and cached results belong to one version of the file. When
+    the file is replaced or modified, both are renewed.
+
+    On Windows an open connection keeps the file locked, so stop the process
+    before replacing a dictionary there.
+    """
+
+    _local = threading.local()
+    # path -> (version, cache)
+    _shared_cache: dict = {}
+    _lock = threading.Lock()
+
+    def __init__(self, path: str, version: Tuple[int, ...]):
+        self.version = version
+        self.conn = sqlite3.connect(_readonly_uri(path), uri=True)
+        with _CachedConnection._lock:
+            entry = _CachedConnection._shared_cache.get(path)
+            if entry is None or entry[0] != version:
+                entry = _CachedConnection._shared_cache[path] = (version, {})
+            self.cache = entry[1]
+
+    @classmethod
+    def for_thread(cls, db_path: str) -> "_CachedConnection":
+        conns = getattr(cls._local, "conns", None)
+        if conns is None:
+            conns = cls._local.conns = {}
+        path = _db_key(db_path)
+        conn = conns.get(path)
+        try:
+            version = _file_version(path)
+        except sqlite3.OperationalError:
+            if conn is not None:
+                del conns[path]
+                conn.conn.close()
+            raise
+        if conn is None or conn.version != version:
+            if conn is not None:
+                del conns[path]
+                conn.conn.close()
+            conn = conns[path] = cls(path, version)
+        return conn
+
+    def cursor(self) -> _CachedCursor:
+        return _CachedCursor(self)
+
+    def close(self) -> None:
+        """Kept open for reuse; nothing to do."""
 
 
 class WordLookup:
@@ -41,14 +170,15 @@ class WordLookup:
         else:
             self.db_path = db_path
     
-    def _get_connection(self) -> sqlite3.Connection:
+    def _get_connection(self) -> "_CachedConnection":
         """
-        Get a SQLite database connection.
-        
-        Returns:
-            sqlite3.Connection: Database connection object
+        Get a database connection for this thread.
+
+        The dictionary is read-only, so one connection per thread is opened
+        once and reused, and identical queries are answered from a cache.
+        close() on the returned object is a no-op.
         """
-        return sqlite3.connect(self.db_path)
+        return _CachedConnection.for_thread(self.db_path)
     
     def find_word(self, word: Words) -> Words:
         """
@@ -84,7 +214,8 @@ class WordLookup:
         
         # C#: "select * from exceptions where word like @search;"
         # Note: C# uses lowercase 'word' in WHERE clause
-        query1 = "SELECT * FROM exceptions WHERE word LIKE ?"
+        column = _word_column(search_word)
+        query1 = f"SELECT * FROM exceptions WHERE {column} = ? ORDER BY rowid"
         params1 = (search_word,)
         logger.debug(f"[DEBUG] find_word() executing query 1 (exceptions): '{query1}' with params: {params1}")
         cursor.execute(query1, params1)
@@ -148,8 +279,10 @@ class WordLookup:
             
             # C#: "select * from mastertable where word like @s or word like @s1 or ... or word like @s12;"
             # Build query with 13 variations: base + " 1" through " 12"
-            placeholders = " OR ".join(["word LIKE ?"] * 13)
-            query2 = f"SELECT * FROM mastertable WHERE {placeholders}"
+            # Equality (not LIKE) so the Word index is used. Wildcards in the
+            # search word are matched literally.
+            placeholders = ", ".join(["?"] * 13)
+            query2 = f"SELECT * FROM mastertable WHERE {column} IN ({placeholders}) ORDER BY rowid"
             
             # Prepare parameters: search_word, search_word + " 1", ..., search_word + " 12"
             # C#: Parameters are @s, @s1, @s2, ..., @s12 with values: searchWord, searchWord + " 1", etc.
@@ -281,7 +414,7 @@ class WordLookup:
                 
                 # C#: "select * from Plurals where word like @s;"
                 # Note: C# uses capitalized 'Plurals' and lowercase 'word' in WHERE clause
-                query4 = "SELECT * FROM Plurals WHERE word LIKE ?"
+                query4 = f"SELECT * FROM Plurals WHERE {column} = ? ORDER BY rowid"
                 params4 = (search_word,)
                 logger.debug(f"[DEBUG] find_word() executing query 4 (Plurals): '{query4}' with params: {params4}")
                 cursor3.execute(query4, params4)
@@ -338,7 +471,7 @@ class WordLookup:
                     
                     # C#: "select * from Variations where word like @s;"
                     # Note: C# uses capitalized 'Variations' and lowercase 'word' in WHERE clause
-                    query5 = "SELECT * FROM Variations WHERE word LIKE ?"
+                    query5 = f"SELECT * FROM Variations WHERE {column} = ? ORDER BY rowid"
                     params5 = (search_word,)
                     logger.debug(f"[DEBUG] find_word() executing query 5 (Variations): '{query5}' with params: {params5}")
                     cursor4.execute(query5, params5)
@@ -397,3 +530,20 @@ class WordLookup:
             logger.debug(f"  - is_varied: {word.is_varied}")
         return word
 
+
+def is_known_word(word: str, db_path: Optional[str] = None) -> bool:
+    """
+    True if the word, without diacritics, is in any dictionary table.
+
+    Cheap after the first call per word: answered from the shared query cache.
+    """
+    bare = remove_araab(word or "").strip()
+    if not bare:
+        return False
+    conn = _CachedConnection.for_thread(db_path or get_db_path())
+    cur = conn.cursor()
+    column = _word_column(bare)
+    for table in ("exceptions", "mastertable", "Plurals", "Variations"):
+        if cur.execute(f"SELECT 1 FROM {table} WHERE {column} = ? LIMIT 1", (bare,)).fetchall():
+            return True
+    return False
