@@ -348,7 +348,9 @@ class MeterResolver:
 
         Algorithm:
         0. Count distinct misras when line identity is present; otherwise count
-           scan paths. Special meters are grouped by conceptual bahr. Accepted
+           scan paths. Callers should identify every result the same way, either
+           all by line_index or all by original_line.
+           Special meters are grouped by conceptual bahr. Accepted
            variants of one regular bahr are grouped as one family.
         1. A special meter wins only when it fits strictly more misras than
            every regular group. A tie goes to the regular bahr.

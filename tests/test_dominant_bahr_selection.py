@@ -166,15 +166,52 @@ class TestDominantBahrSelection(unittest.TestCase):
         self.assertEqual(chosen[0].meter_name, many_misras)
         self.assertEqual(len(chosen), len(results))
 
+    def test_original_line_identifies_misras_without_line_index(self):
+        many_paths = "ہزج مثمن سالم"
+        many_misras = "رمل مثمن محذوف"
+        results = [_match(many_paths, 0) for _ in range(5)]
+        results += [_match(many_misras, 1), _match(many_misras, 2)]
+        for item in results:
+            item.line_index = -1
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual({item.meter_name for item in chosen}, {many_misras})
+
+    def test_single_line_fallback_leads_with_best_scoring_variant(self):
+        sibling = "خفیف مسدس مخبون محذوف"
+        scored = "خفیف مسدس مخبون محذوف مقطوع"
+        results = [
+            _match("بحرِ ہندی/ متقارب مثمن مضاعف", 0),
+            _match(sibling, 0),
+            _match(scored, 0, feet="فاعلاتن مفاعلن فِعْلن"),
+        ]
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual([item.meter_name for item in chosen], [scored, sibling])
+
+    def test_tie_between_special_meters_goes_to_hindi(self):
+        hindi = "بحرِ ہندی/ متقارب مثمن مضاعف"
+        zamzama = "بحرِ زمزمہ/ متدارک مثمن مضاعف"
+        for first, second in ((hindi, zamzama), (zamzama, hindi)):
+            results = [
+                _match(first, 0), _match(second, 0),
+                _match(first, 1), _match(second, 1),
+            ]
+            chosen = MeterResolver.resolve_dominant_meter(results)
+            self.assertEqual({item.meter_name for item in chosen}, {hindi})
+
     def test_family_keys_cover_the_accepted_regular_pairs(self):
-        self.assertEqual(
-            bahr_group_key("رمل مثمن مخبون محذوف مقطوع"),
-            bahr_group_key("رمل مثمن سالم مخبون محذوف"),
-        )
-        self.assertEqual(
-            bahr_group_key("بحرِ ہندی/ متقارب مسدس مضاعف"),
-            bahr_group_key("بحرِ ہندی/ متقارب مثمن مضاعف"),
-        )
+        pairs = [
+            ("رمل مثمن مخبون محذوف مقطوع", "رمل مثمن سالم مخبون محذوف"),
+            ("خفیف مسدس مخبون محذوف مقطوع", "خفیف مسدس مخبون محذوف"),
+            ("مجتث مثمن مخبون محذوف مسکن", "مجتث مثمن مخبون محذوف"),
+            ("رمل مسدس مخبون محذوف مسکن", "رمل مسدس مخبون محذوف"),
+            ("ہزج مسدس اخرب مقبوض محذوف", "ہزج مسدس اخرم اشتر محذوف"),
+            ("بحرِ ہندی/ متقارب مسدس مضاعف", "بحرِ ہندی/ متقارب مثمن مضاعف"),
+            ("بحرِ زمزمہ/ متدارک مسدس مضاعف", "بحرِ زمزمہ/ متدارک مثمن مضاعف"),
+        ]
+        for first, second in pairs:
+            with self.subTest(first=first, second=second):
+                self.assertEqual(bahr_group_key(first), bahr_group_key(second))
+        self.assertEqual(len({bahr_group_key(first) for first, _ in pairs}), len(pairs))
 
 
 if __name__ == "__main__":
