@@ -1,7 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
 # pyinstaller spec file for Aruuz Nigar
 # Run with: pyinstaller --clean --noconfirm aruuznigar.spec
-# Read RELEASING.md before compiling
+# Releases are built by .github/workflows/release.yml.
+# Set ARUUZ_NIGAR_VERSION to stamp the macOS bundle version.
 #
 # Windows: onefile console executable (aruuznigar.exe)
 # macOS: windowed onefile wrapped as "Aruuz Nigar.app"
@@ -28,6 +29,15 @@ _mcp_hiddenimports = (
 
 # fastmcp reads __version__ via importlib.metadata at import time
 _mcp_datas = copy_metadata("fastmcp", recursive=True) + copy_metadata("mcp")
+
+# web.api discovers its routes at runtime, so every module must be bundled.
+_api_hiddenimports = [
+    f"web.api.{name[:-3]}"
+    for name in sorted(os.listdir(os.path.join(SPECPATH, "web", "api")))
+    if name.endswith(".py") and name != "__init__.py"
+]
+
+_app_version = os.environ.get("ARUUZ_NIGAR_VERSION", "0.1.0").split("-", 1)[0]
 
 
 def _bundled(relative):
@@ -59,10 +69,6 @@ a = Analysis(
         "flask",
         "jinja2",
         "markupsafe",
-        "web.api.scan",
-        "web.api.meter_dominant",
-        "web.api.islah",
-        "web.api.radeefkafiya",
         "pkgutil",
         "httpx",
         "httpcore",
@@ -74,6 +80,7 @@ a = Analysis(
         "pydantic",
         "pydantic_core",
     ]
+    + _api_hiddenimports
     + _mcp_hiddenimports,
     hookspath=[],
     hooksconfig={},
@@ -113,8 +120,8 @@ if sys.platform == "darwin":
         info_plist={
             "CFBundleName": "Aruuz Nigar",
             "CFBundleDisplayName": "Aruuz Nigar",
-            "CFBundleShortVersionString": "0.1.0",
-            "CFBundleVersion": "0.1.0",
+            "CFBundleShortVersionString": _app_version,
+            "CFBundleVersion": _app_version,
             "NSHighResolutionCapable": True,
             "LSMinimumSystemVersion": "11.0",
         },

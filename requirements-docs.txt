@@ -1,0 +1,4 @@
+# Pinned dependencies for building and deploying the MkDocs site.
+mkdocs==1.6.1
+mkdocs-swagger-ui-tag==0.8.1
+pymdown-extensions==14.0

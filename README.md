@@ -21,21 +21,22 @@ Aruuz Nigar was created for my understanding of Urdu arūz. While tools such as 
 
 ### For Windows end-users
 
-Download the executable from [**HERE**](https://github.com/tariquesani/aruuz-nigar/releases). Save and double-click `aruuznigar.exe`. It starts the web UI and the MCP server together, then opens your browser. If it does not, open `http://127.0.0.1:5000` manually. **No install, setup, or Python needed.**
+Download [**aruuznigar.exe**](https://github.com/tariquesani/aruuz-nigar/releases/latest/download/aruuznigar.exe), save it, and double-click it. It starts the web UI and the MCP server together, then opens your browser. If it does not, open `http://127.0.0.1:5000` manually. **No install, setup, or Python needed.**
 
-**Note**: The executable runs locally: Flask on port **5000** (web UI and API) and the MCP server on port **8765** (SSE at `http://127.0.0.1:8765/sse`). All processing stays on your machine; no external network access is required for normal use. To connect a compatible AI assistant, point it at that MCP endpoint (some releases also include a `.mcpb` bundle for tools such as Claude Desktop).
+**Note**: The executable runs locally: Flask on port **5000** (web UI and API) and the MCP server on port **8765** (SSE at `http://127.0.0.1:8765/sse`). All processing stays on your machine; no external network access is required for normal use. To connect a compatible AI assistant, point it at that MCP endpoint or install the [**Aruuz-Nigar.mcpb**](https://github.com/tariquesani/aruuz-nigar/releases/latest/download/Aruuz-Nigar.mcpb) bundle for tools such as Claude Desktop while Aruuz Nigar is running.
 
 ### For macOS end-users
 
 This build is for Apple silicon Macs (M1 or newer). **No install, setup, or Python needed.**
 
-1. Open the [**Build macOS**](https://github.com/tariquesani/aruuz-nigar/actions/workflows/build-macos.yml) workflow and select the latest successful run.
-2. Download the **AruuzNigar-macos-arm64** artifact at the bottom of that page and unzip it. You get **Aruuz Nigar**.
-3. Double-click **Aruuz Nigar**. macOS reports that the developer cannot be verified.
-4. Open **System Settings → Privacy & Security** and click **Open Anyway** next to Aruuz Nigar, then confirm **Open**. This approval is remembered.
-5. The app stays in the Dock, starts the local servers, and opens your browser. If the browser does not open, go to `http://127.0.0.1:5000`. Choose **Quit** from the Dock icon when you are finished.
+1. Download [**AruuzNigar-macos-arm64.zip**](https://github.com/tariquesani/aruuz-nigar/releases/latest/download/AruuzNigar-macos-arm64.zip) and unzip it. You get **Aruuz Nigar**.
+2. Double-click **Aruuz Nigar**. macOS reports that the developer cannot be verified.
+3. Open **System Settings → Privacy & Security** and click **Open Anyway** next to Aruuz Nigar, then confirm **Open**. This approval is remembered.
+4. The app stays in the Dock, starts the local servers, and opens your browser. If the browser does not open, go to `http://127.0.0.1:5000`. Choose **Quit** from the Dock icon when you are finished.
 
 The app uses the same local ports as the Windows executable: Flask on **5000** and the MCP server on **8765** (`http://127.0.0.1:8765/sse`). If it cannot start, a dialog explains the failure. Details are saved in `Library/Logs/Aruuz Nigar/aruuznigar.log` inside your home folder.
+
+All downloads, including older versions, are on the [**Releases**](https://github.com/tariquesani/aruuz-nigar/releases) page.
 
 ### For everyone else
 
@@ -114,13 +115,17 @@ The app uses the same local ports as the Windows executable: Flask on **5000** a
   - Scansion: `scan_poetry.py`, `scan_word.py`, `show_tree.py`
   - Rhyme/qafiya: `check_kafiya.py`, `check_radeef.py`, `get_kafiya.py`, `build_words_index.py`
   - Metadata: `build_word_metadata_json.py`, `build_word_vazn_json.py`
+  - Releases: `release.py`
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
 - `docs/` — MkDocs site (`index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
 - `CONTRIBUTING.md` — setup, package boundary, tests, and pull-request notes
 - `docker-compose.yml`, `Dockerfile.main`, `Dockerfile.release` — Container deployment
 - `aruuznigar.spec` — PyInstaller spec for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
-- `.github/workflows/build-macos.yml` — Manual GitHub Action that builds the macOS app
+- `.github/workflows/release.yml` — GitHub Action that builds the Windows and macOS apps and the MCP bundle for each release
 - `setup.py`, `requirements.txt` — Package install and dependencies
+- `constraints-release.txt` — Pinned dependency versions for release builds
+- `.github/workflows/docs.yml` — GitHub Action that deploys the docs site when a stable release is published
+- `requirements-docs.txt` — Pinned dependencies for the docs site
 
 
 ## Notes
@@ -152,6 +157,16 @@ If you encounter issues, please report them using [GitHub Issues](https://github
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, where changes go, the `aruuz/` package boundary, and how to run the engine tests.
+
+## Releasing
+
+1. Add a `## 1.3.0 - YYYY-MM-DD` section to `docs/CHANGELOG.md` and commit it.
+2. Push a matching tag: `git tag 1.3.0 && git push origin 1.3.0`.
+3. The [Release](https://github.com/tariquesani/aruuz-nigar/actions/workflows/release.yml) workflow tests and builds the Windows app, the macOS app, and the MCP bundle, checks that the docs build, and creates a draft release.
+4. Review the draft on the [Releases](https://github.com/tariquesani/aruuz-nigar/releases) page and publish it.
+5. The [Deploy docs](https://github.com/tariquesani/aruuz-nigar/actions/workflows/docs.yml) workflow publishes the docs site from that tag.
+
+Tags such as `1.3.0-beta` are marked as prereleases and do not update the docs site. To test the builds without creating a release, run the Release workflow manually from the Actions tab. To publish a docs-only fix between releases, run the Deploy docs workflow manually.
 
 ## Documentation
 The core Python library (`aruuz/`) is extensively documented using module-level docstrings and inline explanations for all public classes and functions. These docstrings describe the intended behavior, inputs, outputs, and design rationale of the scansion engine, meter matching, tree traversal, scoring, rhyme (radeef/kafiya), kafiya dictionary lookup, and utility modules.
