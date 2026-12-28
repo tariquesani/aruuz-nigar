@@ -9,12 +9,20 @@ from typing import TYPE_CHECKING, List
 if TYPE_CHECKING:
     from aruuz.models import Words
 
-from aruuz.utils.araab import remove_araab
+from aruuz.utils.araab import ARABIC_DIACRITICS, remove_araab
 from .length_scanners import (
     length_one_scan, length_two_scan, length_three_scan,
     length_four_scan, length_five_scan
 )
 from .word_analysis import is_vowel_plus_h
+
+_HEH_LETTERS = frozenset("ہه")
+_LONG_ALIF = frozenset("اآ")
+_GLIDE_LETTERS = frozenset("ویےئؤ")
+_ZABAR = "\u064E"
+_ZER = "\u0650"
+_PESH = "\u064F"
+_SHORT_VOWEL_MARKS = frozenset((_ZABAR, _ZER, _PESH))
 
 
 def compute_scansion(word: 'Words') -> str:
@@ -138,8 +146,17 @@ def compute_scansion(word: 'Words') -> str:
         
         # Handle word-end flexible syllable
         word_end_rule_applied = False
+        silent_he_applied = False
         if code and (code[-1] == '=' or code[-1] == 'x'):
-            if len(word1) > 0 and is_vowel_plus_h(word1[-1]):
+            he_kind = _final_he_kind(word, word1, sub_strings)
+            if he_kind == "silent":
+                code = code[:-1] + "x"
+                word_end_rule_applied = True
+                silent_he_applied = True
+            elif he_kind == "pronounced":
+                code = code[:-1] + "="
+                word_end_rule_applied = True
+            elif len(word1) > 0 and is_vowel_plus_h(word1[-1]):
                 # Check language for Arabic/Persian rules
                 if word.language and len(word.language) > 0:
                     is_arabic = any(lang == "عربی" for lang in word.language) and not word.modified
@@ -156,7 +173,9 @@ def compute_scansion(word: 'Words') -> str:
                     word_end_rule_applied = True
         
         # Append step for word-final rule if it was applied
-        if word_end_rule_applied:
+        if silent_he_applied:
+            word.scansion_generation_steps.append("APPLIED_WORD_FINAL_SILENT_HEH_RULE")
+        elif word_end_rule_applied:
             word.scansion_generation_steps.append("APPLIED_WORD_FINAL_VOWEL_H_RULE")
         
         # Append scanner step (once per word) if not already appended for early returns
@@ -188,7 +207,93 @@ def compute_scansion(word: 'Words') -> str:
             word.scansion_generation_steps.append("APPLIED_LENGTH_FIVE_SCAN")
         else:
             code = "-"  # Default fallback
+
+        # Unknown words have no taqti. A final silent ہ is still flexible.
+        code, silent_he_applied = _apply_silent_he_to_code(word, word1, code, None)
+        if silent_he_applied:
+            word.scan_alternate_codes = [
+                _apply_silent_he_to_code(word, word1, alt, None)[0]
+                for alt in word.scan_alternate_codes
+            ]
+            word.scansion_generation_steps.append("APPLIED_WORD_FINAL_SILENT_HEH_RULE")
     
     # Copy trace to word before returning
     word.scan_trace_steps = trace_steps.copy()
     return code
+
+
+def _letter_marks(text: str) -> list[tuple[str, str]]:
+    """Split text into letters and the diacritics written on each letter."""
+    pairs: list[tuple[str, str]] = []
+    for char in text:
+        if char in ARABIC_DIACRITICS:
+            if pairs:
+                letter, marks = pairs[-1]
+                pairs[-1] = (letter, marks + char)
+            continue
+        if char.isspace() or char == "+":
+            continue
+        pairs.append((char, ""))
+    return pairs
+
+
+def _marked_final_he_source(word: 'Words', sub_strings: list[str] | None) -> str:
+    """Prefer marked taqti, then muarrab, then the written word."""
+    if sub_strings:
+        return sub_strings[-1]
+    if word.taqti:
+        return word.taqti[-1]
+    if word.muarrab:
+        return word.muarrab[-1]
+    return word.word or ""
+
+
+def _final_he_kind(word: 'Words', bare_word: str, sub_strings: list[str] | None) -> str | None:
+    """Classify a word-final ہ as silent, pronounced, or not a final-he case.
+
+    Silent: ہ after a consonant with zabar, or after an unmarked consonant.
+    Pronounced: ہ after a consonant with zer or pesh.
+    ہ after a long vowel is left to the existing word-end vowel rule.
+    """
+    if len(bare_word) < 2 or bare_word[-1] not in _HEH_LETTERS:
+        # bare_word may already have folded forms; also accept the written word
+        written = remove_araab(word.word or "")
+        if len(written) < 2 or written[-1] not in _HEH_LETTERS:
+            return None
+        bare_word = written
+
+    pairs = _letter_marks(_marked_final_he_source(word, sub_strings))
+    if len(pairs) < 2 or pairs[-1][0] not in _HEH_LETTERS:
+        pairs = _letter_marks(word.word or bare_word)
+    if len(pairs) < 2 or pairs[-1][0] not in _HEH_LETTERS:
+        return None
+
+    prev_letter, prev_marks = pairs[-2]
+    # Zabar makes و and ی consonants, as in وَہ (jalwah).
+    if _ZABAR in prev_marks:
+        return "silent"
+    if prev_letter in _LONG_ALIF:
+        return None
+    if _ZER in prev_marks or _PESH in prev_marks:
+        return "pronounced"
+    if prev_letter in _GLIDE_LETTERS:
+        return None
+    if not _SHORT_VOWEL_MARKS.intersection(prev_marks):
+        return "silent"
+    return None
+
+
+def _apply_silent_he_to_code(
+    word: 'Words',
+    bare_word: str,
+    code: str,
+    sub_strings: list[str] | None,
+) -> tuple[str, bool]:
+    """Make a silent final ہ flexible, keeping the long reading available."""
+    if not code or code[-1] not in ("=", "x"):
+        return code, False
+    if _final_he_kind(word, bare_word, sub_strings) != "silent":
+        return code, False
+    if code[-1] == "=":
+        return code[:-1] + "x", True
+    return code, True
