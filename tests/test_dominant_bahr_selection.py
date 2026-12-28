@@ -125,16 +125,46 @@ class TestDominantBahrSelection(unittest.TestCase):
 
     def test_line_default_follows_sibling_in_winning_family(self):
         scanner = Scansion()
-        scanner.add_line(Lines("دم اندھیرے میں گھٹ رہا ہے خمارؔ"))
-        scanner.add_line(Lines("اور چاروں طرف اجالا ہے"))
+        scanner.add_line(Lines("درد مِنّت کشِ دوا نہ ہوا"))
+        scanner.add_line(Lines("میں نہ اچھا ہوا، برا نہ ہوا"))
+        scanner.add_line(Lines("جمع کرتے ہو کیوں رقیبوں کو"))
         result = scanner.get_scansion()
-        poem = result["poem_dominant_bahrs"]
-        self.assertEqual(len(poem), 1)
-        poem_group = bahr_group_key(poem[0])
-        for line in result["line_results"]:
-            defaults = [item for item in line["results"] if item["is_default"]]
-            self.assertEqual(len(defaults), 1)
-            self.assertEqual(bahr_group_key(defaults[0]["meter_name"]), poem_group)
+        self.assertEqual(result["poem_dominant_bahrs"], ["خفیف مسدس مخبون محذوف"])
+
+        last_line = result["line_results"][2]["results"]
+        sibling = "خفیف مسدس مخبون محذوف مقطوع"
+        # The sibling must come after an unrelated meter for this to be a real check.
+        self.assertNotEqual(last_line[0]["meter_name"], sibling)
+        defaults = [item["meter_name"] for item in last_line if item["is_default"]]
+        self.assertEqual(defaults, [sibling])
+
+    def test_regular_tie_keeps_the_first_seen_bahr(self):
+        ramal = "رمل مثمن مشکول مسکّن"
+        muzari = "مضارع مثمن اخرب"
+        for first, second in ((ramal, muzari), (muzari, ramal)):
+            results = [
+                _match(first, 0), _match(second, 0),
+                _match(first, 1), _match(second, 1),
+            ]
+            chosen = MeterResolver.resolve_dominant_meter(results)
+            self.assertEqual({item.meter_name for item in chosen}, {first})
+
+    def test_regular_tie_uses_meter_preference(self):
+        results = [
+            _match("ہزج مثمن سالم", 0), _match("رمل مثمن محذوف", 0),
+            _match("ہزج مثمن سالم", 1), _match("رمل مثمن محذوف", 1),
+        ]
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual({item.meter_name for item in chosen}, {"رمل مثمن محذوف"})
+
+    def test_representative_variant_comes_first_and_follows_misras(self):
+        many_paths = "رمل مثمن سالم مخبون محذوف"
+        many_misras = "رمل مثمن مخبون محذوف مقطوع"
+        results = [_match(many_paths, 0) for _ in range(5)]
+        results += [_match(many_misras, 1), _match(many_misras, 2)]
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual(chosen[0].meter_name, many_misras)
+        self.assertEqual(len(chosen), len(results))
 
     def test_family_keys_cover_the_accepted_regular_pairs(self):
         self.assertEqual(

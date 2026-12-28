@@ -7,7 +7,7 @@ and resolving dominant meters.
 
 import math
 from collections import Counter, defaultdict
-from typing import Dict, List, Set, TYPE_CHECKING
+from typing import Dict, List, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from aruuz.models import LineScansionResult, LineScansionResultFuzzy
@@ -88,56 +88,22 @@ REGULAR_BAHR_FAMILIES = (
     }),
 )
 
-_NAME_TO_FAMILY: Dict[str, str] = {}
+_NAME_TO_GROUP: Dict[str, str] = {}
 for _family in REGULAR_BAHR_FAMILIES:
     _family_key = sorted(_family)[0]
     for _name in _family:
-        _NAME_TO_FAMILY[_name] = _family_key
+        _NAME_TO_GROUP[_name] = _family_key
 
-_SPECIAL_GROUP_KEYS = frozenset(
-    name.split("/", 1)[0].strip() for name in SPECIAL_METER_NAMES
-)
+_SPECIAL_GROUP_KEYS = set()
+for _name in SPECIAL_METER_NAMES:
+    _special_key = _name.split("/", 1)[0].strip()
+    _NAME_TO_GROUP[_name] = _special_key
+    _SPECIAL_GROUP_KEYS.add(_special_key)
 
 
 def bahr_group_key(meter_name: str) -> str:
     """Return the dominance group for a meter name."""
-    if meter_name in SPECIAL_METER_NAMES:
-        return meter_name.split("/", 1)[0].strip()
-    return _NAME_TO_FAMILY.get(meter_name, meter_name)
-
-
-def names_in_bahr_group(group_key: str) -> Set[str]:
-    """Meter names that compete together under ``group_key``."""
-    if group_key in _SPECIAL_GROUP_KEYS:
-        return {
-            name for name in SPECIAL_METER_NAMES
-            if name.split("/", 1)[0].strip() == group_key
-        }
-    for family in REGULAR_BAHR_FAMILIES:
-        if group_key in family or group_key == sorted(family)[0]:
-            return set(family)
-    return {group_key}
-
-
-def representative_meter_name(
-    group_key: str,
-    name_counts: Counter,
-) -> str:
-    """Pick the most frequent name in a group, then METER_PREFERENCE."""
-    members = [
-        name for name in names_in_bahr_group(group_key)
-        if name_counts.get(name, 0) > 0
-    ]
-    if not members:
-        members = list(names_in_bahr_group(group_key))
-    return max(
-        members,
-        key=lambda name: (
-            name_counts.get(name, 0),
-            METER_PREFERENCE.get(name, 0.0),
-            name,
-        ),
-    )
+    return _NAME_TO_GROUP.get(meter_name, meter_name)
 
 
 def _line_identity(item: 'LineScansionResult'):
@@ -149,20 +115,44 @@ def _line_identity(item: 'LineScansionResult'):
     return None
 
 
+def _representative_name(members: List['LineScansionResult'], use_misras: bool) -> str:
+    """
+    Pick the name that stands for a group: the one fitting the most misras,
+    then the one with the most scan paths, then METER_PREFERENCE.
+    """
+    paths = Counter(item.meter_name for item in members)
+    lines: Dict[str, set] = defaultdict(set)
+    if use_misras:
+        for item in members:
+            line_id = _line_identity(item)
+            if line_id is not None:
+                lines[item.meter_name].add(line_id)
+
+    def rank(name: str):
+        order = -SPECIAL_METER_NAMES.index(name) if name in SPECIAL_METER_NAMES else 0
+        return (
+            len(lines[name]),
+            paths[name],
+            METER_PREFERENCE.get(name, 0.0),
+            order,
+        )
+
+    return max(paths, key=rank)
+
+
 def _pick_regular_group(
     regular_groups: List[str],
     group_count,
-    name_counts: Counter,
+    group_members: Dict[str, List['LineScansionResult']],
 ) -> str:
+    """Highest count wins; ties go to METER_PREFERENCE, then the first seen."""
     best = max(group_count(group) for group in regular_groups)
     tied = [group for group in regular_groups if group_count(group) == best]
     return max(
         tied,
-        key=lambda group: (
-            METER_PREFERENCE.get(
-                representative_meter_name(group, name_counts), 0.0
-            ),
-            group,
+        key=lambda group: max(
+            METER_PREFERENCE.get(item.meter_name, 0.0)
+            for item in group_members[group]
         ),
     )
 
@@ -363,7 +353,8 @@ class MeterResolver:
         1. A special meter wins only when it fits strictly more misras than
            every regular group. A tie goes to the regular bahr.
         2. If no group has count > 1, fall back to score-based selection.
-        3. Return every match whose name belongs to the winning group.
+        3. Return every match whose name belongs to the winning group, with a
+           match for the group's representative name first.
         
         Args:
             results: List of LineScansionResult objects (multiple matches per line)
@@ -374,44 +365,45 @@ class MeterResolver:
         if not results:
             return []
 
-        name_counts = Counter(item.meter_name for item in results if item.meter_name)
-        if not name_counts:
-            return []
-
         use_misras = any(
             item.meter_name and _line_identity(item) is not None
             for item in results
         )
         group_lines: Dict[str, set] = defaultdict(set)
-        group_paths: Counter = Counter()
+        group_members: Dict[str, List['LineScansionResult']] = {}
         for item in results:
             if not item.meter_name:
                 continue
             group = bahr_group_key(item.meter_name)
-            group_paths[group] += 1
+            group_members.setdefault(group, []).append(item)
             line_id = _line_identity(item)
             if line_id is not None:
                 group_lines[group].add(line_id)
 
+        if not group_members:
+            return []
+
         def group_count(group: str) -> int:
             if use_misras:
                 return len(group_lines[group])
-            return group_paths[group]
+            return len(group_members[group])
 
-        groups = list(group_paths)
+        groups = list(group_members)
         regular_groups = [g for g in groups if g not in _SPECIAL_GROUP_KEYS]
         special_groups = [g for g in groups if g in _SPECIAL_GROUP_KEYS]
         best_regular = max((group_count(g) for g in regular_groups), default=0)
         best_special = max((group_count(g) for g in special_groups), default=0)
 
         winning_group = None
+        representative = ""
         if max(best_regular, best_special) > 1:
             if best_special > best_regular:
                 winning_group = _pick_special_group(special_groups, group_count)
             else:
                 winning_group = _pick_regular_group(
-                    regular_groups, group_count, name_counts
+                    regular_groups, group_count, group_members
                 )
+            representative = _representative_name(group_members[winning_group], use_misras)
             explain_logger = get_explain_logger()
             counts_str = ", ".join(
                 f"{group}={group_count(group)}"
@@ -419,18 +411,20 @@ class MeterResolver:
             )
             unit = "misras" if use_misras else "paths"
             explain_logger.info(
-                f"SELECT | Dominance | Selected '{winning_group}' | "
+                f"SELECT | Dominance | Selected '{representative}' | "
                 f"By {unit}: {counts_str}"
             )
 
         if winning_group is None:
-            winning_name = _score_fallback_meter(results)
-            if not winning_name:
+            representative = _score_fallback_meter(results)
+            if not representative:
                 return []
-            winning_group = bahr_group_key(winning_name)
+            winning_group = bahr_group_key(representative)
 
-        winning_names = names_in_bahr_group(winning_group)
-        return [item for item in results if item.meter_name in winning_names]
+        chosen = list(group_members[winning_group])
+        lead = next(i for i, item in enumerate(chosen) if item.meter_name == representative)
+        chosen.insert(0, chosen.pop(lead))
+        return chosen
     
     @staticmethod
     def resolve_dominant_meter_fuzzy(results: List['LineScansionResultFuzzy']) -> List['LineScansionResultFuzzy']:

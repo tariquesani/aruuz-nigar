@@ -19,7 +19,7 @@ from aruuz.meters import (
 from aruuz.utils.meter_summaries import METER_SUMMARIES
 from .word_scansion_assigner import WordScansionAssigner
 from .meter_matching import MeterMatcher
-from .scoring import MeterResolver, bahr_group_key, representative_meter_name
+from .scoring import MeterResolver, bahr_group_key
 from .explanation_builder import ExplanationBuilder
 
 logger = logging.getLogger(__name__)
@@ -113,7 +113,7 @@ class Scansion:
     
     def resolve_dominant_meter(self, results: List[LineScansionResult]) -> List[LineScansionResult]:
         """
-        Consolidate multiple meter matches and return only those matching dominant meter.
+        Consolidate multiple meter matches and return those in the dominant bahr group.
         
         This is a convenience method that delegates to MeterResolver for backward compatibility.
         
@@ -121,7 +121,8 @@ class Scansion:
             results: List of LineScansionResult objects to consolidate
             
         Returns:
-            List of LineScansionResult objects matching the dominant meter
+            List of LineScansionResult objects in the dominant bahr group,
+            with the representative variant first
         """
         return MeterResolver.resolve_dominant_meter(results)
     
@@ -266,7 +267,7 @@ class Scansion:
             line_results = self.meter_matcher.match_line_to_meters(line, k)
             all_results.extend(line_results)
         
-        # Consolidate results: resolve_dominant_meter() returns only results matching dominant meter
+        # Consolidate results: resolve_dominant_meter() returns results in the dominant bahr group
         if all_results:
             all_results = MeterResolver.resolve_dominant_meter(all_results)
             # Mark all returned results as dominant (they're already filtered)
@@ -532,20 +533,16 @@ class Scansion:
         # Step 2: Get overall dominant bahr for entire poem (scan_lines across all lines)
         # This uses resolve_dominant_meter internally to find the most common meter
         poem_scan_results = self.scan_lines()
-        dominant_name_counts = {}
+        # resolve_dominant_meter() puts the representative variant of the
+        # winning group first.
+        poem_dominant_bahrs = []
+        poem_groups = set()
         for so in poem_scan_results:
             if so.is_dominant and so.meter_name and so.meter_name != 'No meter match found':
-                dominant_name_counts[so.meter_name] = dominant_name_counts.get(so.meter_name, 0) + 1
-        poem_dominant_bahrs = []
-        seen_groups = set()
-        for name in dominant_name_counts:
-            group = bahr_group_key(name)
-            if group in seen_groups:
-                continue
-            seen_groups.add(group)
-            poem_dominant_bahrs.append(
-                representative_meter_name(group, dominant_name_counts)
-            )
+                group = bahr_group_key(so.meter_name)
+                if group not in poem_groups:
+                    poem_groups.add(group)
+                    poem_dominant_bahrs.append(so.meter_name)
         # Roman and summary from meter_summaries (same order as poem_dominant_bahrs)
         name_to_roman: Dict[str, str] = {}
         for so in poem_scan_results:
@@ -596,7 +593,6 @@ class Scansion:
                 
                 # Prefer the poem representative, then any sibling in the same
                 # winning group, then the first candidate.
-                poem_groups = {bahr_group_key(name) for name in poem_dominant_bahrs}
                 default_so = next(
                     (so for so in unique_candidates if so.meter_name in poem_dominant_bahrs),
                     None,

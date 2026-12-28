@@ -88,12 +88,15 @@ Each subsection lists *what happens*, the *function*, and the *file* (with repre
 
 - **What**: Combine both misra results and choose the dominant meter.
 - **Functions**:
-  - `MeterResolver.resolve_dominant_meter()` — `python/aruuz/scansion/scoring.py` L151-L220
-  - `MeterResolver.calculate_score()` — `python/aruuz/scansion/scoring.py` L24-L92
+  - `MeterResolver.resolve_dominant_meter()` — `python/aruuz/scansion/scoring.py` L345-L427
+  - `MeterResolver.calculate_score()` — `python/aruuz/scansion/scoring.py` L219-L285
 - **Notes**:
-  - Collect unique meter names from all line results.
-  - For each meter, sum ordered-foot matches produced by `calculate_score()` (which checks each variant from `aruuz.meters` via `meter_index()` and `afail()`).
-  - Highest total wins; only `LineScansionResult` objects for that meter are returned/flagged as dominant.
+  - Group meters into bahrs: accepted variants of one regular bahr (`REGULAR_BAHR_FAMILIES`) compete together, as do the variants of بحرِ ہندی (bahr-e-hindi) and of بحرِ زمزمہ (bahr-e-zamzama).
+  - Count the distinct misras each group fits. If the caller supplied no line identity, scan paths are counted instead.
+  - The group fitting the most misras wins. A special meter wins only when it fits strictly more misras than every regular group. Ties between regular groups go to `METER_PREFERENCE`, then to the first group seen.
+  - If no group fits more than one misra, fall back to the sum of ordered-foot matches from `calculate_score()` (which checks each variant from `aruuz.meters` via `meter_index()` and `afail()`).
+  - Every `LineScansionResult` in the winning group is returned and flagged as dominant. The first result is the representative variant, the one fitting the most misras.
+  - `get_scansion()` marks that variant, or a sibling variant from the same group, as each line's default.
 
 ## 3. Data & Code Representations
 
