@@ -19,7 +19,7 @@ from aruuz.meters import (
 from aruuz.utils.meter_summaries import METER_SUMMARIES
 from .word_scansion_assigner import WordScansionAssigner
 from .meter_matching import MeterMatcher
-from .scoring import MeterResolver
+from .scoring import MeterResolver, bahr_group_key
 from .explanation_builder import ExplanationBuilder
 
 logger = logging.getLogger(__name__)
@@ -113,7 +113,7 @@ class Scansion:
     
     def resolve_dominant_meter(self, results: List[LineScansionResult]) -> List[LineScansionResult]:
         """
-        Consolidate multiple meter matches and return only those matching dominant meter.
+        Consolidate multiple meter matches and return those in the dominant bahr group.
         
         This is a convenience method that delegates to MeterResolver for backward compatibility.
         
@@ -121,7 +121,8 @@ class Scansion:
             results: List of LineScansionResult objects to consolidate
             
         Returns:
-            List of LineScansionResult objects matching the dominant meter
+            List of LineScansionResult objects in the dominant bahr group,
+            with the representative variant first
         """
         return MeterResolver.resolve_dominant_meter(results)
     
@@ -266,7 +267,7 @@ class Scansion:
             line_results = self.meter_matcher.match_line_to_meters(line, k)
             all_results.extend(line_results)
         
-        # Consolidate results: resolve_dominant_meter() returns only results matching dominant meter
+        # Consolidate results: resolve_dominant_meter() returns results in the dominant bahr group
         if all_results:
             all_results = MeterResolver.resolve_dominant_meter(all_results)
             # Mark all returned results as dominant (they're already filtered)
@@ -532,10 +533,16 @@ class Scansion:
         # Step 2: Get overall dominant bahr for entire poem (scan_lines across all lines)
         # This uses resolve_dominant_meter internally to find the most common meter
         poem_scan_results = self.scan_lines()
-        poem_dominant_bahrs = list({
-            so.meter_name for so in poem_scan_results
-            if so.is_dominant and so.meter_name and so.meter_name != 'No meter match found'
-        })
+        # resolve_dominant_meter() puts the representative variant of the
+        # winning group first.
+        poem_dominant_bahrs = []
+        poem_groups = set()
+        for so in poem_scan_results:
+            if so.is_dominant and so.meter_name and so.meter_name != 'No meter match found':
+                group = bahr_group_key(so.meter_name)
+                if group not in poem_groups:
+                    poem_groups.add(group)
+                    poem_dominant_bahrs.append(so.meter_name)
         # Roman and summary from meter_summaries (same order as poem_dominant_bahrs)
         name_to_roman: Dict[str, str] = {}
         for so in poem_scan_results:
@@ -584,11 +591,20 @@ class Scansion:
                         seen_meter_names.add(so.meter_name)
                         unique_candidates.append(so)
                 
-                # Determine default result: prefer one matching dominant bahr, else first candidate
+                # Prefer the poem representative, then any sibling in the same
+                # winning group, then the first candidate.
                 default_so = next(
                     (so for so in unique_candidates if so.meter_name in poem_dominant_bahrs),
-                    unique_candidates[0] if unique_candidates else None
+                    None,
                 )
+                if default_so is None:
+                    default_so = next(
+                        (
+                            so for so in unique_candidates
+                            if bahr_group_key(so.meter_name) in poem_groups
+                        ),
+                        unique_candidates[0] if unique_candidates else None,
+                    )
                 
                 # Build result dictionaries for each unique meter candidate
                 for so in unique_candidates:

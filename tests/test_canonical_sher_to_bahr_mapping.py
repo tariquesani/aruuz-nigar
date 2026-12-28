@@ -153,7 +153,8 @@ class TestCanonicalSherToBahrMapping(unittest.TestCase):
                     f"All results before crunch: {all_meters}"
                 )
                 
-                # Get the dominant meter name (all results from crunch() have same meter_name)
+                # crunch() returns the representative variant of the winning
+                # bahr group first.
                 dominant_meter = crunched_results[0].meter_name
                 print(f"  Dominant meter: {dominant_meter}")
                 print(f"  Expected meter: {expected_bahr}")
