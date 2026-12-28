@@ -19,7 +19,7 @@ from aruuz.meters import (
 from aruuz.utils.meter_summaries import METER_SUMMARIES
 from .word_scansion_assigner import WordScansionAssigner
 from .meter_matching import MeterMatcher
-from .scoring import MeterResolver
+from .scoring import MeterResolver, bahr_group_key, representative_meter_name
 from .explanation_builder import ExplanationBuilder
 
 logger = logging.getLogger(__name__)
@@ -532,10 +532,20 @@ class Scansion:
         # Step 2: Get overall dominant bahr for entire poem (scan_lines across all lines)
         # This uses resolve_dominant_meter internally to find the most common meter
         poem_scan_results = self.scan_lines()
-        poem_dominant_bahrs = list({
-            so.meter_name for so in poem_scan_results
-            if so.is_dominant and so.meter_name and so.meter_name != 'No meter match found'
-        })
+        dominant_name_counts = {}
+        for so in poem_scan_results:
+            if so.is_dominant and so.meter_name and so.meter_name != 'No meter match found':
+                dominant_name_counts[so.meter_name] = dominant_name_counts.get(so.meter_name, 0) + 1
+        poem_dominant_bahrs = []
+        seen_groups = set()
+        for name in dominant_name_counts:
+            group = bahr_group_key(name)
+            if group in seen_groups:
+                continue
+            seen_groups.add(group)
+            poem_dominant_bahrs.append(
+                representative_meter_name(group, dominant_name_counts)
+            )
         # Roman and summary from meter_summaries (same order as poem_dominant_bahrs)
         name_to_roman: Dict[str, str] = {}
         for so in poem_scan_results:
@@ -584,11 +594,21 @@ class Scansion:
                         seen_meter_names.add(so.meter_name)
                         unique_candidates.append(so)
                 
-                # Determine default result: prefer one matching dominant bahr, else first candidate
+                # Prefer the poem representative, then any sibling in the same
+                # winning group, then the first candidate.
+                poem_groups = {bahr_group_key(name) for name in poem_dominant_bahrs}
                 default_so = next(
                     (so for so in unique_candidates if so.meter_name in poem_dominant_bahrs),
-                    unique_candidates[0] if unique_candidates else None
+                    None,
                 )
+                if default_so is None:
+                    default_so = next(
+                        (
+                            so for so in unique_candidates
+                            if bahr_group_key(so.meter_name) in poem_groups
+                        ),
+                        unique_candidates[0] if unique_candidates else None,
+                    )
                 
                 # Build result dictionaries for each unique meter candidate
                 for so in unique_candidates:

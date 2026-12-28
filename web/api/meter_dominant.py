@@ -5,11 +5,17 @@ Returns a single object with as much meter information as is available.
 """
 
 import logging
+from collections import Counter
+
 from flask import request
 
 from aruuz.meters import meter_index, meter_roman
 from aruuz.models import LineScansionResult
-from aruuz.scansion.scoring import MeterResolver
+from aruuz.scansion.scoring import (
+    MeterResolver,
+    bahr_group_key,
+    representative_meter_name,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -50,8 +56,12 @@ def handle(request):
     if not dominant_list:
         return ({}, 200)
 
-    first = dominant_list[0]
-    meter_name = first.meter_name
+    name_counts = Counter(item.meter_name for item in dominant_list if item.meter_name)
+    meter_name = representative_meter_name(
+        bahr_group_key(dominant_list[0].meter_name),
+        name_counts,
+    )
+    first = next(item for item in dominant_list if item.meter_name == meter_name)
     # Enrich with meter data when available (meter_index/meter_roman cover main meters only)
     indices = meter_index(meter_name)
     meter_id = indices[0] if indices else None
