@@ -5,6 +5,11 @@ language: "en-US"
 reviews:
   profile: "chill" # Options: chill, assertive (chill is better for OSS)
   request_changes_workflow: false # Set to true if you want it to formally 'Request Changes'
+
+  # Keep the walkthrough short
+  sequence_diagrams: false
+  suggested_reviewers: false
+  in_progress_fortune: false
   
   auto_review:
     enabled: true
@@ -17,12 +22,31 @@ reviews:
     ruff:
       enabled: true
 
+  # Excluded files are also left out of CodeRabbit's checkout. Keep
+  # aruuz/database/ visible so reviews can check the dictionary tables.
+  path_filters:
+    - "!site/**" # Generated MkDocs output
+    - "!**/*.min.css"
+    - "!**/*.min.js"
+
   path_instructions:
     - path: "**/*.py"
       instructions: |
-        Focus on Python best practices (PEP 8), type hinting,
-        and potential edge cases in asynchronous code.
+        Code must import and run on Python 3.8 and later, as declared in
+        setup.py. Flag newer syntax or library calls, including annotations
+        such as `list[str]` or `str | None` that are evaluated at runtime.
+        Focus on correctness and edge cases over style.
         Maintain a helpful and encouraging tone.
+    - path: "aruuz/**"
+      instructions: |
+        This is the installable library. Flag UI or presentation code, corpus
+        data, caches, logs, and any code that writes files into the package.
+        In scansion codes, `=` is long, `-` is short, and `x` is flexible.
+        Flag changes that make a syllable flexible when it should be only long
+        or only short, since false flexibility lets lines match wrong meters.
+        If a change can alter dictionary scansion codes, ask for a before/after
+        comparison of the affected words and for tests in `tests/`.
+        Check Urdu examples against the dictionary in `aruuz/database/`.
     - path: "**/*.js"
       instructions: |
         Focus on tooltip safety and UX: keyboard accessibility,
@@ -30,3 +54,10 @@ reviews:
     - path: "**/*.html"
       instructions: |
         Focus on semantic markup and accessible tooltip triggers/labels.
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
