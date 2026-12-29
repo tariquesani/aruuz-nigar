@@ -5,6 +5,8 @@ Stateless class with static methods for applying prosodic rules
 to lines (Al prefix, Izafat, Ataf, Word Grafting).
 """
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

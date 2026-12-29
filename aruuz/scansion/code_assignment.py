@@ -4,6 +4,8 @@ Code Assignment Logic
 Main heuristic-based code assignment function.
 """
 
+from __future__ import annotations
+
 from typing import TYPE_CHECKING, List
 
 if TYPE_CHECKING:
@@ -22,6 +24,7 @@ _GLIDE_LETTERS = frozenset("ویےئؤ")
 _ZABAR = "\u064E"
 _ZER = "\u0650"
 _PESH = "\u064F"
+_KHARI_ZABAR = "\u0670"
 _SHORT_VOWEL_MARKS = frozenset((_ZABAR, _ZER, _PESH))
 
 
@@ -231,21 +234,29 @@ def _letter_marks(text: str) -> list[tuple[str, str]]:
                 letter, marks = pairs[-1]
                 pairs[-1] = (letter, marks + char)
             continue
-        if char.isspace() or char == "+":
+        # Skip spaces, "+" and stray symbols left in dictionary entries.
+        if not char.isalpha():
             continue
         pairs.append((char, ""))
     return pairs
 
 
-def _marked_final_he_source(word: 'Words', sub_strings: list[str] | None) -> str:
-    """Prefer marked taqti, then muarrab, then the written word."""
-    if sub_strings:
-        return sub_strings[-1]
-    if word.taqti:
-        return word.taqti[-1]
-    if word.muarrab:
-        return word.muarrab[-1]
-    return word.word or ""
+def _final_he_letters(word: 'Words', sub_strings: list[str] | None) -> list[tuple[str, str]]:
+    """Return the marked letters of the best source that ends in ہ, or an empty list.
+
+    Taqti comes first, then muarrab, then the written word. Some taqti spells a
+    pronounced ہ as ہی (بعینہ is نِہی), so only the muarrab shows its vowel.
+    """
+    sources = [
+        sub_strings[-1] if sub_strings else "",
+        word.muarrab[-1] if word.muarrab else "",
+        word.word or "",
+    ]
+    for source in sources:
+        pairs = _letter_marks(source)
+        if len(pairs) >= 2 and pairs[-1][0] in _HEH_LETTERS:
+            return pairs
+    return []
 
 
 def _final_he_kind(word: 'Words', bare_word: str, sub_strings: list[str] | None) -> str | None:
@@ -260,15 +271,15 @@ def _final_he_kind(word: 'Words', bare_word: str, sub_strings: list[str] | None)
         written = remove_araab(word.word or "")
         if len(written) < 2 or written[-1] not in _HEH_LETTERS:
             return None
-        bare_word = written
 
-    pairs = _letter_marks(_marked_final_he_source(word, sub_strings))
-    if len(pairs) < 2 or pairs[-1][0] not in _HEH_LETTERS:
-        pairs = _letter_marks(word.word or bare_word)
-    if len(pairs) < 2 or pairs[-1][0] not in _HEH_LETTERS:
+    pairs = _final_he_letters(word, sub_strings)
+    if not pairs:
         return None
 
     prev_letter, prev_marks = pairs[-2]
+    # Khari zabar is a long vowel, as in اِلٰہ (ilaah).
+    if _KHARI_ZABAR in prev_marks:
+        return None
     # Zabar makes و and ی consonants, as in وَہ (jalwah).
     if _ZABAR in prev_marks:
         return "silent"

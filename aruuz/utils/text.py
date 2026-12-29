@@ -4,6 +4,8 @@ Text processing utilities.
 This module handles cleaning and processing of Urdu text.
 """
 
+from __future__ import annotations
+
 import re
 from typing import Pattern
 
