@@ -88,13 +88,13 @@ Each subsection lists *what happens*, the *function*, and the *file* (with repre
 
 - **What**: Combine both misra results and choose the dominant meter.
 - **Functions**:
-  - `MeterResolver.resolve_dominant_meter()` — `python/aruuz/scansion/scoring.py` L345-L429
-  - `MeterResolver.calculate_score()` — `python/aruuz/scansion/scoring.py` L219-L285
+  - `MeterResolver.resolve_dominant_meter()` — `aruuz/scansion/scoring.py`
+  - `MeterResolver.calculate_score()` — `aruuz/scansion/scoring.py`
 - **Notes**:
   - Group meters into bahrs: accepted variants of one regular bahr (`REGULAR_BAHR_FAMILIES`) compete together, as do the variants of بحرِ ہندی (bahr-e-hindi) and of بحرِ زمزمہ (bahr-e-zamzama).
   - Count the distinct misras each group fits. If the caller supplied no line identity, scan paths are counted instead.
   - The group fitting the most misras wins. A special meter wins only when it fits strictly more misras than every regular group. Ties between regular groups go to `METER_PREFERENCE`, then to the first group seen.
-  - If no group fits more than one misra, fall back to the sum of ordered-foot matches from `calculate_score()` (which checks each variant from `aruuz.meters` via `meter_index()` and `afail()`).
+  - If no group fits more than one misra, a regular bahr is preferred to a Hindi or Zamzama meter, and a usual bahr in `METER_PREFERENCE` is preferred to a rarer one. The sum of ordered-foot matches from `calculate_score()` then chooses among the remaining names (which checks each variant from `aruuz.meters` via `meter_index()` and `afail()`). A score tie goes to the higher `METER_PREFERENCE` weight, then to the name found first.
   - Every `LineScansionResult` in the winning group is returned, and `scan_lines()` flags each one as dominant. The first result is the representative variant: the one fitting the most misras, or the best-scoring meter when the score fallback was used.
   - `get_scansion()` marks that variant, or a sibling variant from the same group, as each line's default.
 
@@ -121,7 +121,7 @@ Each subsection lists *what happens*, the *function*, and the *file* (with repre
 | Tree building | `CodeTree.build_from_line()` | `python/aruuz/tree/code_tree.py` |
 | Meter traversal | `CodeTree.find_meter()` / `_traverse()` / `_is_match()` | `python/aruuz/tree/code_tree.py` |
 | scanPath → result | `MeterMatcher.match_line_to_meters()` | `python/aruuz/scansion/meter_matching.py` |
-| Dominant meter | `MeterResolver.resolve_dominant_meter()`; `calculate_score()` | `python/aruuz/scansion/scoring.py` |
+| Dominant meter | `MeterResolver.resolve_dominant_meter()`; `calculate_score()` | `aruuz/scansion/scoring.py` |
 
 ## 5. Flow Diagram
 
