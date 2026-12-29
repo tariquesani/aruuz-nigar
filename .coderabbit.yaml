@@ -11,14 +11,11 @@ reviews:
     drafts: false # Set to true if you want reviews on Draft PRs
     
   tools:
-    # Python-specific optimization
-    python:
+    # Python linters
+    pylint:
       enabled: true
-      # Choose your preferred linter/formatter styles
-      pylint:
-        enabled: true
-      ruff:
-        enabled: true
+    ruff:
+      enabled: true
 
   path_instructions:
     - path: "**/*.py"
@@ -33,7 +30,3 @@ reviews:
     - path: "**/*.html"
       instructions: |
         Focus on semantic markup and accessible tooltip triggers/labels.
-
-chat:
-  enabled: true # Allows you to tag @coderabbitai in comments to ask questions
-
