@@ -4,7 +4,7 @@ import unittest
 
 from aruuz.models import LineScansionResult, Lines
 from aruuz.scansion import Scansion
-from aruuz.meters import METER_NAMES, SPECIAL_METER_NAMES
+from aruuz.meters import METER_NAMES
 from aruuz.scansion.scoring import METER_PREFERENCE, MeterResolver, bahr_group_key
 
 
@@ -189,7 +189,7 @@ class TestDominantBahrSelection(unittest.TestCase):
         self.assertEqual({item.meter_name for item in chosen}, {many_misras})
 
     def test_preference_keys_are_full_meter_names(self):
-        known = set(METER_NAMES) | set(SPECIAL_METER_NAMES)
+        known = set(METER_NAMES)
         for name in METER_PREFERENCE:
             with self.subTest(name=name):
                 self.assertIn(name, known)
@@ -197,9 +197,18 @@ class TestDominantBahrSelection(unittest.TestCase):
     def test_single_line_prefers_a_usual_bahr_over_a_rarer_one(self):
         usual = "خفیف مسدس مخبون محذوف مقطوع"
         rare = "رمل مسدس مخبون محذوف مسکن"
+        rare_feet = "فاعلاتن فَعِلاتن فِعْلن"
+        usual_feet = "فاعلاتن مفاعلن فعلن"
+        # The rare bahr must score higher, or the old foot-match fallback
+        # would already choose the usual bahr and this test would not
+        # exercise the usual-bahr filter.
+        self.assertGreater(
+            MeterResolver.calculate_score(rare, rare_feet),
+            MeterResolver.calculate_score(usual, usual_feet),
+        )
         results = [
-            _match(rare, 0, feet="فاعلاتن فعلاتن فعلن"),
-            _match(usual, 0, feet="فاعلاتن مفاعلن فعلن"),
+            _match(rare, 0, feet=rare_feet),
+            _match(usual, 0, feet=usual_feet),
         ]
         chosen = MeterResolver.resolve_dominant_meter(results)
         self.assertEqual(chosen[0].meter_name, usual)
