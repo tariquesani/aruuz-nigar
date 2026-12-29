@@ -110,3 +110,4 @@ RELEASING.md
 scripts/ghazal*.txt
 site/CHANGELOG/index.html
 Dockerfile.release
+reviews/*

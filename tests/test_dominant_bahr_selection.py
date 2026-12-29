@@ -4,7 +4,8 @@ import unittest
 
 from aruuz.models import LineScansionResult, Lines
 from aruuz.scansion import Scansion
-from aruuz.scansion.scoring import MeterResolver, bahr_group_key
+from aruuz.meters import METER_NAMES, SPECIAL_METER_NAMES
+from aruuz.scansion.scoring import METER_PREFERENCE, MeterResolver, bahr_group_key
 
 
 def _match(meter_name: str, line_index: int, feet: str = "") -> LineScansionResult:
@@ -139,15 +140,26 @@ class TestDominantBahrSelection(unittest.TestCase):
         self.assertEqual(defaults, [sibling])
 
     def test_regular_tie_keeps_the_first_seen_bahr(self):
-        ramal = "رمل مثمن مشکول مسکّن"
-        muzari = "مضارع مثمن اخرب"
-        for first, second in ((ramal, muzari), (muzari, ramal)):
+        first_bahr = "ہزج مثمن محذوف"
+        second_bahr = "رمل مثمن سالم"
+        for first, second in ((first_bahr, second_bahr), (second_bahr, first_bahr)):
             results = [
                 _match(first, 0), _match(second, 0),
                 _match(first, 1), _match(second, 1),
             ]
             chosen = MeterResolver.resolve_dominant_meter(results)
             self.assertEqual({item.meter_name for item in chosen}, {first})
+
+    def test_regular_tie_prefers_the_usual_bahr(self):
+        usual = "مضارع مثمن اخرب"
+        other = "رمل مثمن مشکول مسکّن"
+        for first, second in ((usual, other), (other, usual)):
+            results = [
+                _match(first, 0), _match(second, 0),
+                _match(first, 1), _match(second, 1),
+            ]
+            chosen = MeterResolver.resolve_dominant_meter(results)
+            self.assertEqual({item.meter_name for item in chosen}, {usual})
 
     def test_regular_tie_uses_meter_preference(self):
         results = [
@@ -175,6 +187,30 @@ class TestDominantBahrSelection(unittest.TestCase):
             item.line_index = -1
         chosen = MeterResolver.resolve_dominant_meter(results)
         self.assertEqual({item.meter_name for item in chosen}, {many_misras})
+
+    def test_preference_keys_are_full_meter_names(self):
+        known = set(METER_NAMES) | set(SPECIAL_METER_NAMES)
+        for name in METER_PREFERENCE:
+            with self.subTest(name=name):
+                self.assertIn(name, known)
+
+    def test_single_line_prefers_a_usual_bahr_over_a_rarer_one(self):
+        usual = "خفیف مسدس مخبون محذوف مقطوع"
+        rare = "رمل مسدس مخبون محذوف مسکن"
+        results = [
+            _match(rare, 0, feet="فاعلاتن فعلاتن فعلن"),
+            _match(usual, 0, feet="فاعلاتن مفاعلن فعلن"),
+        ]
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual(chosen[0].meter_name, usual)
+
+    def test_single_line_prefers_a_regular_bahr_over_hindi(self):
+        results = [
+            _match("بحرِ ہندی/ متقارب مثمن مضاعف", 0),
+            _match("ہزج مثمن محذوف", 0),
+        ]
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual({item.meter_name for item in chosen}, {"ہزج مثمن محذوف"})
 
     def test_single_line_fallback_leads_with_best_scoring_variant(self):
         sibling = "خفیف مسدس مخبون محذوف"

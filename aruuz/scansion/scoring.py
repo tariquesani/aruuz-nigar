@@ -16,50 +16,38 @@ from .explain_logging import get_explain_logger
 
 from aruuz.meters import METERS, METERS_VARIED, RUBAI_METERS, SPECIAL_METERS, SPECIAL_METER_NAMES, meter_index, afail
 
-# Meter preference justification:
-# These weights are used ONLY to break ties where multiple meters
-# match a line equally well structurally.
-#
-# Rationale:
-# - رمل (especially مثمن محذوف) is statistically and stylistically
-#   dominant in ghazal and nazm with smooth, conversational flow.
-# - ہزج and کامل are common but slightly more rhythmically marked.
-# - منسرح is structurally permissive and often matches incidentally,
-#   but is stylistically less likely unless strongly signaled.
-#
-# Therefore, preference reflects idiomatic likelihood,
-# not structural superiority.
-# A final list would look like this:
-#
-# METER_PREFERENCE = {
-#     "رمل مثمن محذوف": 3.0,        # Ramal Musamman Mahzuf
-#     "رمل مثمن": 2.5,              # Ramal Musamman
-#     "ہزج مثمن": 2.0,              # Hazaj Musamman
-#     "کامل": 1.5,                  # Kamil (Musamman)
-#     "منسرح مثمن مطوی مکسوف": 1.0, # Mansurah Musamman Mutawi Maksuf
-
-#     # Common classical meters (Ghalib, Mir, etc.)
-#     "خفیف مثمن": 2.3,             # Khafiif Musamman
-#     "رجز مثمن سالم": 2.2,         # Rajaz Musamman Salim
-#     "متقارب مثمن": 1.8,           # Mutaqarib Musamman
-#     "متدارک مثمن": 1.4,           # Mutadarak Musamman
-
-#     # Frequent variants
-#     "بسیط مثمن محذوف": 1.2,       # Baseet Musamman Mahzuf
-#     "طویل مثمن": 1.1,             # Taweel Musamman
-#     "وافر مثمن": 1.0,             # Wafir Musamman
-#     "مضارع مثمن": 0.9,            # Muzari Musamman
-#     "رمل مثمن مکفوف": 0.8,        # Ramal Musamman Makfuf
-#     "ہزج مثمن اخرب": 0.7,         # Hazaj Musamman Akhrab
-# }
-#
-# Simplified version:
+# Usual classical bahrs. The names are the meters ahang marks as canonical:
+# bahrs that whole poems are written in, counted on ahang's Ghalib and Iqbal
+# corpus. Every key is a full name from METER_NAMES. رمل مثمن محذوف keeps the
+# higher weight this engine already gave it. Accepted variants of one bahr
+# share the same weight.
 METER_PREFERENCE = {
     "رمل مثمن محذوف": 3.0,
-    "رمل مثمن": 2.5,
-    "ہزج مثمن": 2.0,
-    "کامل": 1.5,
+    "ہزج مثمن سالم": 1.0,
+    "ہزج مثمن اخرب سالم": 1.0,
+    "ہزج مثمن اخرب مکفوف محذوف": 1.0,
+    "ہزج مسدس محذوف": 1.0,
+    "ہزج مسدس اخرب مقبوض محذوف": 1.0,
+    "ہزج مسدس اخرم اشتر محذوف": 1.0,
+    "رجز مثمن سالم": 1.0,
+    "رجز مثمن مطوی مخبون": 1.0,
+    "رمل مثمن مخبون محذوف مقطوع": 1.0,
+    "رمل مثمن سالم مخبون محذوف": 1.0,
+    "رمل مثمن مشکول": 1.0,
+    "رمل مسدس محذوف": 1.0,
+    "متقارب مثمن سالم": 1.0,
+    "متقارب مثمن محذوف": 1.0,
+    "متقارب مربع اثلم سالم مضاعف": 1.0,
+    "کامل مثمن سالم": 1.0,
+    "مضارع مثمن اخرب": 1.0,
+    "مضارع مثمن اخرب مکفوف محذوف": 1.0,
+    "مضارع مثمن اخرب محذوف": 1.0,
+    "مجتث مثمن مخبون محذوف مسکن": 1.0,
+    "مجتث مثمن مخبون محذوف": 1.0,
     "منسرح مثمن مطوی مکسوف": 1.0,
+    "خفیف مسدس مخبون محذوف مقطوع": 1.0,
+    "خفیف مسدس مخبون محذوف": 1.0,
+    "جمیل مثمن سالم": 1.0,
 }
 
 # Accepted variants of one regular bahr. These are the Ghalib scorer
@@ -167,8 +155,24 @@ def _pick_special_group(special_groups: List[str], group_count) -> str:
     return tied[0]
 
 
+def _fallback_pool(meter_names: List[str]) -> List[str]:
+    """Names eligible when no bahr fits more than one misra.
+
+    A regular bahr is preferred to a Hindi or Zamzama meter. Among those,
+    a usual classical bahr is preferred to a rarer one.
+    """
+    regular = [name for name in meter_names if name not in SPECIAL_METER_NAMES]
+    pool = regular or meter_names
+    usual = [name for name in pool if METER_PREFERENCE.get(name, 0.0) > 0.0]
+    return usual or pool
+
+
 def _score_fallback_meter(results: List['LineScansionResult']) -> str:
-    """Score-based selection used when no group has count > 1."""
+    """Choose a bahr when no group fits more than one misra.
+
+    Usual classical bahrs are considered before the foot-match score, so a
+    rarer bahr does not win a single line only by matching more feet.
+    """
     meter_names = []
     for item in results:
         if item.meter_name and item.meter_name not in meter_names:
@@ -176,6 +180,7 @@ def _score_fallback_meter(results: List['LineScansionResult']) -> str:
     if not meter_names:
         return ""
 
+    meter_names = _fallback_pool(meter_names)
     explain_logger = get_explain_logger()
     scores = [0.0] * len(meter_names)
     for i, meter_name in enumerate(meter_names):
