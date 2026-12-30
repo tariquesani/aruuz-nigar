@@ -120,9 +120,8 @@ class WordScansionAssigner:
         if word.assignment_method is None:
             word.assignment_method = "heuristic"
 
-        # Unknown words of 6+ letters often receive a confident length_five_scan
-        # code, which used to hide Strategy 3. Keep a both-halves dictionary
-        # split beside that heuristic reading.
+        # Unknown words of 6+ letters keep a both-halves dictionary split
+        # beside the whole-word heuristic reading.
         if (
             not word.db_lookup_successful
             and self.word_lookup is not None

@@ -16,6 +16,7 @@ from .length_scanners import (
     length_one_scan, length_two_scan, length_three_scan,
     length_four_scan, length_five_scan
 )
+from .syllabifier import syllabify, syllabify_readings
 from .word_analysis import is_vowel_plus_h
 
 _HEH_LETTERS = frozenset("ہه")
@@ -142,6 +143,10 @@ def compute_scansion(word: 'Words') -> str:
                 if word.heuristic_scanner_used is None:
                     word.heuristic_scanner_used = "length_four_scan"
                 code += length_four_scan(sub_string, trace=trace_steps)
+            elif stripped_len >= 6:
+                if word.heuristic_scanner_used is None:
+                    word.heuristic_scanner_used = "syllabifier"
+                code += syllabify(sub_string, trace=trace_steps)
             elif stripped_len >= 5:
                 if word.heuristic_scanner_used is None:
                     word.heuristic_scanner_used = "length_five_scan"
@@ -187,7 +192,7 @@ def compute_scansion(word: 'Words') -> str:
             scanner_steps_exist = any(
                 any(scanner in step for scanner in [
                     "length_one_scan", "length_two_scan", "length_three_scan",
-                    "length_four_scan", "length_five_scan"
+                    "length_four_scan", "length_five_scan", "syllabifier"
                 ]) for step in word.scansion_generation_steps
             )
             if not scanner_steps_exist:
@@ -202,6 +207,25 @@ def compute_scansion(word: 'Words') -> str:
             word.heuristic_scanner_used = "length_four_scan"
             code = length_four_scan(word.word, trace=trace_steps)
             word.scansion_generation_steps.append("APPLIED_LENGTH_FOUR_SCAN")
+        elif len(word1) >= 6:
+            # Six letters and more used to go through the five-letter branches,
+            # which read only indices 0..4. Scan the whole word, and keep the
+            # older five-letter code beside that reading.
+            word.heuristic_scanner_used = "syllabifier"
+            readings = syllabify_readings(word.word, trace=trace_steps)
+            code = readings[0] if readings else ""
+            old_alternates: List[str] = []
+            old_code = length_five_scan(word.word, trace=trace_steps, alternates=old_alternates)
+            alternates = []
+            for item in readings[1:] + [old_code] + old_alternates:
+                if item and item != code and item not in alternates:
+                    alternates.append(item)
+            if not code:
+                code = old_code
+                alternates = [alt for alt in old_alternates if alt and alt != code]
+                word.heuristic_scanner_used = "length_five_scan"
+            word.scan_alternate_codes = alternates
+            word.scansion_generation_steps.append("APPLIED_SYLLABIFIER")
         elif len(word1) >= 5:
             word.heuristic_scanner_used = "length_five_scan"
             alternates: List[str] = []
