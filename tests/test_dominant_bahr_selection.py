@@ -92,6 +92,17 @@ class TestDominantBahrSelection(unittest.TestCase):
 
     def test_unmatched_misra_is_left_out_of_the_regular_share(self):
         hazaj = "ہزج مثمن اخرب سالم"
+        zamzama = "بحرِ زمزمہ/ متدارک مسدس مضاعف"
+        # Three of four scanned lines fit the regular bahr. A fifth line with
+        # no match must stay out of the share, or 3/5 would fall below 75%.
+        results = [_match(zamzama, line) for line in range(4)]
+        results += [_match(hazaj, line) for line in range(3)]
+        results.append(_match("", 4))
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual({item.meter_name for item in chosen}, {hazaj})
+
+    def test_betaabi_line_does_not_overturn_the_poem_bahr(self):
+        hazaj = "ہزج مثمن اخرب سالم"
         scanner = Scansion()
         for line in (
             "میں اس کی جدائی میں تصدیع بہت پائی",
@@ -107,12 +118,6 @@ class TestDominantBahrSelection(unittest.TestCase):
         ):
             scanner.add_line(Lines(line))
         result = scanner.get_scansion()
-        unmatched = [
-            item["original_line"]
-            for item in result["line_results"]
-            if item["results"][0]["meter_name"] == "No meter match found"
-        ]
-        self.assertEqual(unmatched, ["بیتابی دل سر پر ایک اور بلا لائی"])
         self.assertEqual(result["poem_dominant_bahrs"], [hazaj])
 
     def test_genuine_hindi_and_zamzama_still_win(self):

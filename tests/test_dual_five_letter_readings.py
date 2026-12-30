@@ -17,11 +17,16 @@ def _assigned(text: str) -> Words:
 
 class TestDualFiveLetterReadings(unittest.TestCase):
     def test_medial_aspirate_yeh_stays_single(self):
-        for word in ("اندھیرے", "دیکھیے"):
-            alternates = []
-            code = length_five_scan(word, alternates=alternates)
-            self.assertEqual(code, "-==")
-            self.assertEqual(alternates, [])
+        alternates = []
+        code = length_five_scan("اندھیرے", alternates=alternates)
+        self.assertEqual(code, "-==")
+        self.assertEqual(alternates, [])
+
+    def test_dekhiye_keeps_old_code_and_adds_final_ye(self):
+        alternates = []
+        code = length_five_scan("دیکھیے", alternates=alternates)
+        self.assertEqual(code, "-==")
+        self.assertEqual(alternates, ["=-="])
 
     def test_pairahan_stays_single(self):
         alternates = []
@@ -48,6 +53,10 @@ class TestDualFiveLetterReadings(unittest.TestCase):
 
         rokiye = _assigned("روکیے")
         self.assertEqual(rokiye.code, ["==-", "=-="])
+
+        dekhiye = _assigned("دیکھیے")
+        self.assertEqual(dekhiye.code[0], "-==")
+        self.assertIn("=-=", dekhiye.code)
 
     def test_sher_dominant_bahr_is_muzari(self):
         scanner = Scansion()

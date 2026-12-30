@@ -7,7 +7,7 @@ Handles database lookup, heuristics fallback, and compound word splitting.
 
 from typing import Optional
 
-from aruuz.database.word_lookup import WordLookup
+from aruuz.database.word_lookup import WordLookup, is_known_word
 from aruuz.utils.araab import remove_araab
 from aruuz.models import Words
 from .code_assignment import compute_scansion
@@ -23,6 +23,7 @@ class WordScansionAssigner:
     - Database lookup (Strategy 1)
     - Heuristics fallback (Strategy 2)
     - Compound word splitting (Strategy 3)
+    - Both-halves dictionary split for unknown words of 6+ letters
     """
     
     def __init__(self, word_lookup: Optional[WordLookup] = None):
@@ -42,6 +43,8 @@ class WordScansionAssigner:
         1. Tries database lookup first (if available)
         2. Falls back to heuristics using the compute_scansion function
         3. If heuristics fail (empty code) and word length > 4, tries compound word splitting
+        4. If the word is unknown and at least 6 letters, also keep a split
+           whose two halves are both dictionary words
         
         Args:
             word: Words object to assign code to
@@ -116,6 +119,39 @@ class WordScansionAssigner:
         # Set assignment method for heuristic path
         if word.assignment_method is None:
             word.assignment_method = "heuristic"
+
+        # Unknown words of 6+ letters keep a both-halves dictionary split
+        # beside the whole-word heuristic reading.
+        if (
+            not word.db_lookup_successful
+            and self.word_lookup is not None
+            and len(stripped) >= 6
+        ):
+            try:
+                split = self._split_known_compound(word)
+            except Exception:
+                # The optional split must not discard the heuristic codes.
+                split = None
+            if split is not None:
+                added = 0
+                for split_code in split.code:
+                    if split_code and split_code not in word.code:
+                        word.code.append(split_code)
+                        added += 1
+                if added:
+                    word.compound_split_position = split.compound_split_position
+                    word.scansion_generation_steps.extend(split.scansion_generation_steps)
+                    word.scan_trace_steps.extend(split.scan_trace_steps)
+                    if not word.muarrab and split.muarrab:
+                        word.muarrab = list(split.muarrab)
+                    word.scansion_generation_steps.append(
+                        f"ASSIGNED_CODE_CANDIDATES_KNOWN_COMPOUND:count={added}"
+                    )
+                    explain_logger = get_explain_logger()
+                    explain_logger.info(
+                        f"RULE | Word ('{word.word}') | Added compound codes "
+                        f"'{', '.join(split.code)}' | Source: both halves in dictionary"
+                    )
         
         # Log successful code assignment from heuristics (only if code is non-empty)
         if code:
@@ -583,3 +619,72 @@ class WordScansionAssigner:
         # Set modified flag (matching C#: wd.modified = true)
         wd.modified = True
         return wd
+
+    def _split_known_compound(self, wrd: Words) -> Optional[Words]:
+        """
+        Split an unknown word when both halves are dictionary words.
+
+        The first half must be at least two letters and the second at least
+        three, so a plural such as خرابات is not read as خراب + ات. A final
+        ی form whose stem is already in the dictionary is left unsplit.
+        The first remaining cut wins. Combined codes are the Cartesian
+        product of the two dictionary readings.
+        """
+        if self.word_lookup is None:
+            return None
+
+        stripped = remove_araab(wrd.word)
+        if len(stripped) < 6:
+            return None
+        # بیتابی is بیتاب + ی, not بیت + ابی.
+        if stripped.endswith("ی") and is_known_word(stripped[:-1], self.word_lookup.db_path):
+            return None
+
+        for i in range(2, len(stripped) - 2):
+            first = Words()
+            first.word = stripped[:i]
+            first = self.word_lookup.find_word(first)
+
+            second = Words()
+            second.word = stripped[i:]
+            second = self.word_lookup.find_word(second)
+
+            if len(first.id) == 0 or len(second.id) == 0:
+                continue
+            if not first.code or not second.code:
+                continue
+
+            codes = []
+            for left in first.code:
+                for right in second.code:
+                    combined = left + right
+                    if combined and combined not in codes:
+                        codes.append(combined)
+
+            muarrab = []
+            for left in first.muarrab:
+                for right in second.muarrab:
+                    combined = left + right
+                    if combined and combined not in muarrab:
+                        muarrab.append(combined)
+
+            split = Words()
+            split.word = wrd.word
+            split.code = codes
+            split.muarrab = muarrab
+            split.compound_split_position = i
+            first_part = stripped[:i]
+            second_part = stripped[i:]
+            split.scansion_generation_steps.append(
+                f"KNOWN_COMPOUND_SPLIT:first_part={first_part},second_part={second_part},i={i}"
+            )
+            split.scansion_generation_steps.append(
+                f"COMBINED_CODES_FROM_SPLIT_PARTS:count={len(codes)}"
+            )
+            split.scan_trace_steps.append(f"KNOWN_COMPOUND_SPLIT: split_pos={i}")
+            split.scan_trace_steps.append(
+                f"KNOWN_COMPOUND_PARTS: first={first_part},second={second_part}"
+            )
+            return split
+
+        return None
