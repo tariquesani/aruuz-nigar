@@ -94,6 +94,19 @@ All downloads, including older versions, are on the [**Releases**](https://githu
    results = scanner.scan_lines()
    ```
 
+## How accurate is Aruuz Nigar?
+
+The test corpus has 14 poets, 20,826 lines, 10,413 shers, 3,742 poems.
+
+| What you give it | All poets |
+|---|---|
+| A ghazal of three or more shers | 98.8% |
+| One sher, the opening couplet | 94.7% |
+| One line, a single misra | 80.7% |
+
+Shorter input is less reliable. Give atleast four shers for relaible answers. The dataset used will soon be made public
+
+
 ## Project Structure
 
 - `aruuz/` — Core Python library (scansion, meters, rhyme, trees)
