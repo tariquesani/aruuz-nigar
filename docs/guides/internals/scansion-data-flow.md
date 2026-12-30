@@ -93,7 +93,7 @@ Each subsection lists *what happens*, the *function*, and the *file* (with repre
 - **Notes**:
   - Group meters into bahrs: accepted variants of one regular bahr (`REGULAR_BAHR_FAMILIES`) compete together, as do the variants of بحرِ ہندی (bahr-e-hindi) and of بحرِ زمزمہ (bahr-e-zamzama).
   - Count the distinct misras each group fits. If the caller supplied no line identity, scan paths are counted instead.
-  - The group fitting the most misras wins. A special meter wins only when it fits strictly more misras than every regular group. Ties between regular groups go to `METER_PREFERENCE`, then to the first group seen.
+  - A regular bahr that fits at least 75% of the scanned misras is the poem's bahr, even if Hindi or Zamzama fits more of them. Otherwise the group fitting the most misras wins, and a special meter wins only when it fits strictly more misras than every regular group. Ties between regular groups go to `METER_PREFERENCE`, then to the first group seen.
   - If no group fits more than one misra, a regular bahr is preferred to a Hindi or Zamzama meter, and a usual bahr in `METER_PREFERENCE` is preferred to a rarer one. The sum of ordered-foot matches from `calculate_score()` then chooses among the remaining names (which checks each variant from `aruuz.meters` via `meter_index()` and `afail()`). A score tie goes to the higher `METER_PREFERENCE` weight, then to the name found first.
   - Every `LineScansionResult` in the winning group is returned, and `scan_lines()` flags each one as dominant. The first result is the representative variant: the one fitting the most misras, or the best-scoring meter when the score fallback was used.
   - `get_scansion()` marks that variant, or a sibling variant from the same group, as each line's default.

@@ -21,6 +21,10 @@ from aruuz.meters import METERS, METERS_VARIED, RUBAI_METERS, SPECIAL_METERS, SP
 # corpus. Every key is a full name from METER_NAMES. رمل مثمن محذوف keeps the
 # higher weight this engine already gave it. Accepted variants of one bahr
 # share the same weight.
+
+# A regular bahr that fits at least 75% share of a poem's scanned misras is
+# the poem's bahr, even if Hindi or Zamzama fits more of them.
+POEM_REGULAR_SHARE = 0.75
 METER_PREFERENCE = {
     "رمل مثمن محذوف": 3.0,
     "ہزج مثمن سالم": 1.0,
@@ -357,8 +361,10 @@ class MeterResolver:
            all by line_index or all by original_line.
            Special meters are grouped by conceptual bahr. Accepted
            variants of one regular bahr are grouped as one family.
-        1. A special meter wins only when it fits strictly more misras than
-           every regular group. A tie goes to the regular bahr.
+        1. A regular bahr that fits at least POEM_REGULAR_SHARE of the scanned
+           misras is the poem's bahr, even if Hindi or Zamzama fits more.
+           Otherwise a special meter wins only when it fits strictly more
+           misras than every regular group. A tie goes to the regular bahr.
         2. If no group has count > 1, fall back to score-based selection.
         3. Return every match whose name belongs to the winning group, with a
            match for the group's representative name first.
@@ -401,10 +407,22 @@ class MeterResolver:
         best_regular = max((group_count(g) for g in regular_groups), default=0)
         best_special = max((group_count(g) for g in special_groups), default=0)
 
+        scanned = 0
+        if use_misras:
+            scanned_lines = set()
+            for lines in group_lines.values():
+                scanned_lines.update(lines)
+            scanned = len(scanned_lines)
+
         winning_group = None
         representative = ""
         if max(best_regular, best_special) > 1:
-            if best_special > best_regular:
+            regular_holds_poem = (
+                use_misras
+                and scanned > 0
+                and best_regular >= POEM_REGULAR_SHARE * scanned
+            )
+            if best_special > best_regular and not regular_holds_poem:
                 winning_group = _pick_special_group(special_groups, group_count)
             else:
                 winning_group = _pick_regular_group(

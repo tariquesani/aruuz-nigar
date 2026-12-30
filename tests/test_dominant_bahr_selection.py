@@ -74,6 +74,22 @@ class TestDominantBahrSelection(unittest.TestCase):
         names = {item.meter_name for item in chosen}
         self.assertEqual(names, {"بحرِ ہندی/ متقارب مثمن مضاعف"})
 
+    def test_regular_bahr_holds_a_poem_it_mostly_fits(self):
+        hazaj = "ہزج مثمن اخرب سالم"
+        zamzama = "بحرِ زمزمہ/ متدارک مسدس مضاعف"
+        results = [_match(zamzama, line) for line in range(4)]
+        results += [_match(hazaj, line) for line in range(3)]
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual({item.meter_name for item in chosen}, {hazaj})
+
+    def test_special_meter_wins_when_regular_bahr_fits_too_few_misras(self):
+        hazaj = "ہزج مثمن اخرب سالم"
+        zamzama = "بحرِ زمزمہ/ متدارک مسدس مضاعف"
+        results = [_match(zamzama, line) for line in range(4)]
+        results += [_match(hazaj, line) for line in range(2)]
+        chosen = MeterResolver.resolve_dominant_meter(results)
+        self.assertEqual({item.meter_name for item in chosen}, {zamzama})
+
     def test_genuine_hindi_and_zamzama_still_win(self):
         hindi = [
             _match("بحرِ ہندی/ متقارب مثمن مضاعف", 0),
