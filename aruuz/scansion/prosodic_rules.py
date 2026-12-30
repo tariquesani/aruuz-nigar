@@ -473,7 +473,14 @@ class ProsodicRules:
 
         result = []
 
+        from aruuz.database.word_lookup import is_known_word
+
         for word in words:
+            # کیونکر is == in the dictionary; splitting it yields کیونک + ر.
+            if is_known_word(word):
+                result.append(word)
+                continue
+
             split_done = False
 
             for i in range(len(word) - 1):

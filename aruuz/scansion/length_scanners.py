@@ -849,8 +849,45 @@ def length_four_scan(word: str, trace: Optional[List[str]] = None) -> str:
     return code
 
 
+_LONG_VOWEL_LETTERS = frozenset("اآیوے")
+_NASAL_LETTERS = frozenset("نں")
+_VOWEL_LETTERS = frozenset("اآیوےئؤ")
+
+
+def _drop_nasal_after_long_vowel(word: str) -> Optional[str]:
+    """Return the word without a noon that only nasalizes a preceding long vowel."""
+    for i, char in enumerate(word):
+        if char not in _NASAL_LETTERS or i == 0 or i + 1 >= len(word):
+            continue
+        if word[i - 1] not in _LONG_VOWEL_LETTERS:
+            continue
+        following = word[i + 1]
+        if following in _VOWEL_LETTERS or following == "ھ":
+            continue
+        return word[:i] + word[i + 1:]
+    return None
+
+
+def _scan_unknown_word(word: str, trace: Optional[List[str]] = None) -> str:
+    """Scan an unknown word by stripped length, without adding further alternates."""
+    stripped = remove_araab(word.replace("\u06BE", "").replace("\u06BA", ""))
+    if len(stripped) <= 1:
+        return length_one_scan(word, trace=trace)
+    if len(stripped) == 2:
+        return length_two_scan(word, trace=trace)
+    if len(stripped) == 3:
+        return length_three_scan(word, trace=trace)
+    if len(stripped) == 4:
+        code = length_four_scan(word, trace=trace)
+        if stripped.endswith("ے") and code.endswith("="):
+            return code[:-1] + "x"
+        return code
+    return length_five_scan(word, trace=trace, nasal_alternate=False)
+
+
 def length_five_scan(word: str, trace: Optional[List[str]] = None,
-                     alternates: Optional[List[str]] = None) -> str:
+                     alternates: Optional[List[str]] = None,
+                     nasal_alternate: bool = True) -> str:
     """
     Handle 5+ character words for scansion.
     
@@ -859,6 +896,8 @@ def length_five_scan(word: str, trace: Optional[List[str]] = None,
         trace: Optional list to record trace messages
         alternates: Optional list. A second reading is appended here and the
             return value stays the older code, so both reach the meter tree.
+        nasal_alternate: When true, also offer the reading that drops a noon
+            after a long vowel.
         
     Returns:
         Scansion code based on character patterns
@@ -901,6 +940,12 @@ def length_five_scan(word: str, trace: Optional[List[str]] = None,
                     initial_aspirate_yeh = True
                     trace.append("L5S| WORD_INITIAL_ASPIRATED_YEH: keep -== and continue")
                     continue
+                # دیکھیے still keeps the older -== reading, and also offers =-=
+                # for the final یے, as روکیے already does.
+                if alternates is not None and word_no_diacritics.endswith("یے"):
+                    if "=-=" not in alternates:
+                        alternates.append("=-=")
+                    trace.append("L5S| ALTERNATE_FINAL_YE: kept '-==' also '=-='")
                 trace.append("L5S| EARLY_RETURN_ASPIRATED_YEH_PATTERN: return_code=-==")
                 logger.debug(f"length_five_scan: Early return for aspirated+ی pattern, returning '-=='")
                 return "-=="  # Short-long-long: Aspirated+ی forces short medial vowel
@@ -1538,6 +1583,16 @@ def length_five_scan(word: str, trace: Optional[List[str]] = None,
             alternates.append(code)
             trace.append(f"L5S| ALTERNATE_WITH_CURRENT: current='-==',alternate='{code}'")
         code = "-=="
+
+    if nasal_alternate and alternates is not None:
+        dropped = _drop_nasal_after_long_vowel(word)
+        if dropped:
+            nasal_code = _scan_unknown_word(dropped, trace=trace)
+            if nasal_code and nasal_code != code and nasal_code not in alternates:
+                alternates.append(nasal_code)
+                trace.append(
+                    f"L5S| ALTERNATE_NASAL_AFTER_LONG_VOWEL: dropped={dropped},code={nasal_code}"
+                )
 
     trace.append(f"L5S| RETURNING: code={code}")
     logger.debug(f"length_five_scan: Final code for '{word}' = '{code}'")
