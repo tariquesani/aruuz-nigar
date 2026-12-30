@@ -4,7 +4,7 @@ import unittest
 
 from aruuz.models import Words
 from aruuz.scansion import Scansion
-from aruuz.scansion.syllabifier import syllabify_readings
+from aruuz.scansion.syllabifier import syllabify_readings, _drop_nasal_after_long_vowel
 from aruuz.utils.araab import remove_araab
 
 
@@ -56,6 +56,22 @@ class TestLongWordSyllabifier(unittest.TestCase):
         word = _assigned("خوبصورت")
         self.assertTrue(word.db_lookup_successful)
         self.assertEqual(word.code, ["=-=x"])
+
+    def test_marked_dictionary_taqti_keeps_short_syllables(self):
+        for text in ("فلکیات", "نمکیات", "عملیات", "متبنیت"):
+            with self.subTest(text=text):
+                word = _assigned(text)
+                self.assertTrue(word.db_lookup_successful, text)
+                self.assertEqual(word.code, ["--=-"], text)
+                self.assertEqual(word.heuristic_scanner_used, "length_five_scan", text)
+
+    def test_marked_noon_is_not_dropped_as_a_nasal(self):
+        self.assertIsNone(_drop_nasal_after_long_vowel("دانِشوروں"))
+        self.assertEqual(syllabify_readings("دانِشوروں")[0], "=-=x")
+        assigned = _assigned("دانِشوروں")
+        self.assertFalse(assigned.db_lookup_successful)
+        self.assertEqual(assigned.code[0], "=-=x")
+        self.assertNotEqual(assigned.code[0], "==x")
 
 
 if __name__ == "__main__":

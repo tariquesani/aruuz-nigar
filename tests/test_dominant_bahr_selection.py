@@ -95,9 +95,9 @@ class TestDominantBahrSelection(unittest.TestCase):
         zamzama = "بحرِ زمزمہ/ متدارک مسدس مضاعف"
         # Three of four scanned lines fit the regular bahr. A fifth line with
         # no match must stay out of the share, or 3/5 would fall below 75%.
-        results = [_match(hazaj, line) for line in range(3)]
-        results.append(_match(zamzama, 3))
-        results.append(_match("No meter match found", 4))
+        results = [_match(zamzama, line) for line in range(4)]
+        results += [_match(hazaj, line) for line in range(3)]
+        results.append(_match("", 4))
         chosen = MeterResolver.resolve_dominant_meter(results)
         self.assertEqual({item.meter_name for item in chosen}, {hazaj})
 

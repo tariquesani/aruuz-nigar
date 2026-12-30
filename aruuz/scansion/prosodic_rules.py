@@ -477,7 +477,12 @@ class ProsodicRules:
 
         for word in words:
             # کیونکر is == in the dictionary; splitting it yields کیونک + ر.
-            if is_known_word(word):
+            # Line construction still has to finish when the dictionary is missing.
+            try:
+                known = is_known_word(word)
+            except Exception:
+                known = False
+            if known:
                 result.append(word)
                 continue
 

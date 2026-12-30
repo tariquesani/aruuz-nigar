@@ -25,6 +25,7 @@ from aruuz.scansion.word_analysis import (
     locate_araab,
     contains_noon
 )
+from .syllabifier import _drop_nasal_after_long_vowel
 
 logger = logging.getLogger(__name__)
 
@@ -847,25 +848,6 @@ def length_four_scan(word: str, trace: Optional[List[str]] = None) -> str:
     
     trace.append(f"L4S| RETURNING: code={code}")
     return code
-
-
-_LONG_VOWEL_LETTERS = frozenset("اآیوے")
-_NASAL_LETTERS = frozenset("نں")
-_VOWEL_LETTERS = frozenset("اآیوےئؤ")
-
-
-def _drop_nasal_after_long_vowel(word: str) -> Optional[str]:
-    """Return the word without a noon that only nasalizes a preceding long vowel."""
-    for i, char in enumerate(word):
-        if char not in _NASAL_LETTERS or i == 0 or i + 1 >= len(word):
-            continue
-        if word[i - 1] not in _LONG_VOWEL_LETTERS:
-            continue
-        following = word[i + 1]
-        if following in _VOWEL_LETTERS or following == "ھ":
-            continue
-        return word[:i] + word[i + 1:]
-    return None
 
 
 def _scan_unknown_word(word: str, trace: Optional[List[str]] = None) -> str:

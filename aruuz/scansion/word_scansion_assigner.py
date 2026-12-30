@@ -127,7 +127,11 @@ class WordScansionAssigner:
             and self.word_lookup is not None
             and len(stripped) >= 6
         ):
-            split = self._split_known_compound(word)
+            try:
+                split = self._split_known_compound(word)
+            except Exception:
+                # The optional split must not discard the heuristic codes.
+                split = None
             if split is not None:
                 added = 0
                 for split_code in split.code:
@@ -633,7 +637,7 @@ class WordScansionAssigner:
         if len(stripped) < 6:
             return None
         # بیتابی is بیتاب + ی, not بیت + ابی.
-        if stripped.endswith("ی") and is_known_word(stripped[:-1]):
+        if stripped.endswith("ی") and is_known_word(stripped[:-1], self.word_lookup.db_path):
             return None
 
         for i in range(2, len(stripped) - 2):

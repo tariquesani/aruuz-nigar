@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import List, Optional, Sequence, Tuple
 
-from aruuz.utils.araab import remove_araab
+from aruuz.utils.araab import ARABIC_DIACRITICS, remove_araab
 
 SHORT = "-"
 LONG = "="
@@ -20,6 +20,16 @@ _GLIDES = frozenset("ویے")
 _HEH = frozenset("ہه")
 _LONG_VOWELS = frozenset("اویے")
 _VERB_ENDINGS = frozenset("تن")
+_SHORT_VOWEL_MARKS = frozenset((
+    "\u064E",  # zabar
+    "\u0650",  # zer
+    "\u064F",  # pesh
+    "\u064B",  # do zabar
+    "\u064D",  # do zer
+))
+_LONG_VOWEL_LETTERS = frozenset("اآیوے")
+_NASAL_LETTERS = frozenset("نں")
+_VOWEL_LETTERS = frozenset("اآیوےئؤ")
 
 CONSONANT = 0
 VOWEL = 1
@@ -188,19 +198,42 @@ def _cuts(place: int, size: int) -> Tuple[str, ...]:
     return tuple(LONG + rest for rest in _cuts(place, size - 2))
 
 
+def _letters_with_marks(word: str) -> List[Tuple[str, str, int, int]]:
+    """Return (letter, marks, start, end) for each letter, keeping its diacritics."""
+    text = word or ""
+    groups: List[Tuple[str, str, int, int]] = []
+    i = 0
+    while i < len(text):
+        char = text[i]
+        if char in ARABIC_DIACRITICS:
+            i += 1
+            continue
+        start = i
+        i += 1
+        marks = []
+        while i < len(text) and text[i] in ARABIC_DIACRITICS:
+            marks.append(text[i])
+            i += 1
+        groups.append((char, "".join(marks), start, i))
+    return groups
+
+
 def _drop_nasal_after_long_vowel(word: str) -> Optional[str]:
-    """Drop a noon that only nasalizes a preceding long vowel."""
-    bare = remove_araab(word or "")
-    long_vowels = frozenset("اآیوے")
-    nasals = frozenset("نں")
-    vowels = frozenset("اآیوےئؤ")
-    for i, char in enumerate(bare):
-        if char not in nasals or i == 0 or i + 1 >= len(bare):
+    """Drop a noon that only nasalizes a preceding long vowel.
+
+    A noon that carries a short vowel is pronounced, as in دانِش, so it stays.
+    """
+    text = word or ""
+    letters = _letters_with_marks(text)
+    for i, (char, marks, start, end) in enumerate(letters):
+        if char not in _NASAL_LETTERS or i == 0 or i + 1 >= len(letters):
             continue
-        if bare[i - 1] not in long_vowels:
+        if _SHORT_VOWEL_MARKS.intersection(marks):
             continue
-        following = bare[i + 1]
-        if following in vowels or following == "ھ":
+        if letters[i - 1][0] not in _LONG_VOWEL_LETTERS:
             continue
-        return bare[:i] + bare[i + 1:]
+        following = letters[i + 1][0]
+        if following in _VOWEL_LETTERS or following == "ھ":
+            continue
+        return text[:start] + text[end:]
     return None

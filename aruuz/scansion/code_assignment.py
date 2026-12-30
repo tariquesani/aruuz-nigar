@@ -16,7 +16,7 @@ from .length_scanners import (
     length_one_scan, length_two_scan, length_three_scan,
     length_four_scan, length_five_scan
 )
-from .syllabifier import syllabify, syllabify_readings
+from .syllabifier import syllabify_readings
 from .word_analysis import is_vowel_plus_h
 
 _HEH_LETTERS = frozenset("ہه")
@@ -143,10 +143,6 @@ def compute_scansion(word: 'Words') -> str:
                 if word.heuristic_scanner_used is None:
                     word.heuristic_scanner_used = "length_four_scan"
                 code += length_four_scan(sub_string, trace=trace_steps)
-            elif stripped_len >= 6:
-                if word.heuristic_scanner_used is None:
-                    word.heuristic_scanner_used = "syllabifier"
-                code += syllabify(sub_string, trace=trace_steps)
             elif stripped_len >= 5:
                 if word.heuristic_scanner_used is None:
                     word.heuristic_scanner_used = "length_five_scan"

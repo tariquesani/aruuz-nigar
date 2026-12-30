@@ -1,11 +1,13 @@
 """Final یے and a nasal after a long vowel add a second unknown-word reading."""
 
+import os
 import unittest
 
 from aruuz.models import Lines, Words
 from aruuz.scansion import Scansion
 from aruuz.scansion.length_scanners import length_five_scan
 from aruuz.scansion.prosodic_rules import ProsodicRules
+from aruuz.scansion.syllabifier import _drop_nasal_after_long_vowel
 
 
 def _assigned(text: str) -> Words:
@@ -50,6 +52,27 @@ class TestYeAndNasalReadings(unittest.TestCase):
             ProsodicRules.preprocess_nasal_coda(["جھانکتے"]),
             ["جھانک", "تے"],
         )
+
+    def test_marked_noon_stays_in_the_five_letter_helper(self):
+        self.assertIsNone(_drop_nasal_after_long_vowel("دانِشوروں"))
+        self.assertEqual(_drop_nasal_after_long_vowel("دانشوروں"), "داشوروں")
+
+    def test_missing_dictionary_does_not_block_line_construction(self):
+        previous = os.environ.get("ARUUZ_DB_PATH")
+        os.environ["ARUUZ_DB_PATH"] = os.path.join(
+            os.path.dirname(__file__), "missing-aruuz.db"
+        )
+        try:
+            line = Lines("دل جھانکتے")
+            self.assertEqual(
+                [part.word for part in line.words_list],
+                ["دل", "جھانک", "تے"],
+            )
+        finally:
+            if previous is None:
+                os.environ.pop("ARUUZ_DB_PATH", None)
+            else:
+                os.environ["ARUUZ_DB_PATH"] = previous
 
 
 if __name__ == "__main__":
