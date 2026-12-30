@@ -90,6 +90,31 @@ class TestDominantBahrSelection(unittest.TestCase):
         chosen = MeterResolver.resolve_dominant_meter(results)
         self.assertEqual({item.meter_name for item in chosen}, {zamzama})
 
+    def test_unmatched_misra_is_left_out_of_the_regular_share(self):
+        hazaj = "ہزج مثمن اخرب سالم"
+        scanner = Scansion()
+        for line in (
+            "میں اس کی جدائی میں تصدیع بہت پائی",
+            "درویشی و کم پائی بے صبری و تنہائی",
+            "اس رفتہ کی جاں بخشی ٹک آتے ہوئی اس کے",
+            "رکھتے ہی قدم مجھ میں پھر جان گئی آئی",
+            "تھا صبر و سکوں جب تک رہتا تھا مجھے غش سا",
+            "بیتابی دل سر پر ایک اور بلا لائی",
+            "اس میری جراحت پر کل داور محشر بھی",
+            "ڈرتا ہوں کہے ریجھا کیا تیغ ستم کھائی",
+            "اے میرؔ کسے دیں ہیں جب تک نہ نصیبہ ہو",
+            "کر شکر ملی ہے جو اس در کی جبیں سائی",
+        ):
+            scanner.add_line(Lines(line))
+        result = scanner.get_scansion()
+        unmatched = [
+            item["original_line"]
+            for item in result["line_results"]
+            if item["results"][0]["meter_name"] == "No meter match found"
+        ]
+        self.assertEqual(unmatched, ["بیتابی دل سر پر ایک اور بلا لائی"])
+        self.assertEqual(result["poem_dominant_bahrs"], [hazaj])
+
     def test_genuine_hindi_and_zamzama_still_win(self):
         hindi = [
             _match("بحرِ ہندی/ متقارب مثمن مضاعف", 0),

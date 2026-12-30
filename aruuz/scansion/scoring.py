@@ -22,8 +22,9 @@ from aruuz.meters import METERS, METERS_VARIED, RUBAI_METERS, SPECIAL_METERS, SP
 # higher weight this engine already gave it. Accepted variants of one bahr
 # share the same weight.
 
-# A regular bahr that fits at least 75% share of a poem's scanned misras is
-# the poem's bahr, even if Hindi or Zamzama fits more of them.
+# A regular bahr that fits at least 75% of a poem's scanned misras is the
+# poem's bahr, even if Hindi or Zamzama fits more of them. Scanned misras
+# are the misras that matched at least one meter.
 POEM_REGULAR_SHARE = 0.75
 METER_PREFERENCE = {
     "رمل مثمن محذوف": 3.0,
@@ -363,6 +364,7 @@ class MeterResolver:
            variants of one regular bahr are grouped as one family.
         1. A regular bahr that fits at least POEM_REGULAR_SHARE of the scanned
            misras is the poem's bahr, even if Hindi or Zamzama fits more.
+           Scanned misras are the misras that matched at least one meter.
            Otherwise a special meter wins only when it fits strictly more
            misras than every regular group. A tie goes to the regular bahr.
         2. If no group has count > 1, fall back to score-based selection.
