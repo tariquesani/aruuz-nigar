@@ -9,6 +9,7 @@ import os
 import re
 import sqlite3
 import threading
+import time
 from pathlib import Path
 from typing import Optional, Tuple
 from urllib.parse import quote
@@ -25,6 +26,11 @@ logger = logging.getLogger(__name__)
 
 # Distinct lookups cached across threads before the cache is reset.
 _CACHE_MAX = 50_000
+
+# How long a connection is used before the dictionary file is checked for
+# changes again. A line needs some 25 lookups, and on Windows checking the
+# file for each of them took most of a scan. 0 checks on every lookup.
+_RECHECK_SECONDS = 1.0
 
 _ASCII_LETTER = re.compile(r"[A-Za-z]")
 
@@ -100,7 +106,8 @@ class _CachedConnection:
     One read-only SQLite connection per thread and database file.
 
     Connections and cached results belong to one version of the file. When
-    the file is replaced or modified, both are renewed.
+    the file is replaced or modified, both are renewed, at most
+    _RECHECK_SECONDS later.
 
     On Windows an open connection keeps the file locked, so stop the process
     before replacing a dictionary there.
@@ -127,6 +134,9 @@ class _CachedConnection:
             conns = cls._local.conns = {}
         path = _db_key(db_path)
         conn = conns.get(path)
+        now = time.monotonic()
+        if conn is not None and now - conn.checked_at < _RECHECK_SECONDS:
+            return conn
         try:
             version = _file_version(path)
         except sqlite3.OperationalError:
@@ -139,6 +149,7 @@ class _CachedConnection:
                 del conns[path]
                 conn.conn.close()
             conn = conns[path] = cls(path, version)
+        conn.checked_at = now
         return conn
 
     def cursor(self) -> _CachedCursor:
