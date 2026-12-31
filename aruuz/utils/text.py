@@ -13,6 +13,16 @@ from typing import Pattern
 _ALEF_MAD_PATTERN: Pattern[str] = re.compile("(\u0627)(\u0653)")  # ا + madd -> آ
 _HEH_GOAL_PATTERN: Pattern[str] = re.compile("(\u06C2)")  # ہ with hamza above -> ۂ
 
+# Letter forms that keyboards and web pages produce, folded to the forms the
+# dictionary uses. Without this the word misses the lookup.
+_LETTER_FOLD = str.maketrans({
+    "\u06D3": "\u0626\u06D2",  # ۓ -> ئے
+    "\u06C0": "\u06C1\u0654",  # ۀ -> ہ + hamza above (izafat)
+    "\u0643": "\u06A9",  # Arabic ك -> ک
+    "\u064A": "\u06CC",  # Arabic ي -> ی
+    "\u0647": "\u06C1",  # Arabic ه -> ہ
+})
+
 # Characters to strip from lines (punctuation and noise)
 _STRIP_CHARS = [
     ",", "\"", "*", "'", "-", "۔", "،", "?", "!", "ؔ", "؟", "‘", "(", ")", "؛",
@@ -28,11 +38,12 @@ def clean_word(word: str) -> str:
     - Replace final ئ with یٔ
     - Replace ا + madd (\u0653) with آ
     - Replace \u06C2 with \u06C1\u0654
+    - Fold ۓ, ۀ and Arabic ك, ي, ه into the Urdu forms (_LETTER_FOLD)
     """
     if not word:
         return ""
 
-    cleaned = word
+    cleaned = word.translate(_LETTER_FOLD)
 
     # If word ends with ئ, replace with یٔ
     if cleaned.endswith("ئ"):
