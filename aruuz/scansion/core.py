@@ -14,12 +14,13 @@ if TYPE_CHECKING:
 from aruuz.database.word_lookup import WordLookup
 from aruuz.meters import (
     METERS, METERS_VARIED, RUBAI_METERS, SPECIAL_METERS,
-    NUM_METERS, NUM_VARIED_METERS, NUM_RUBAI_METERS, NUM_SPECIAL_METERS
+    METER_NAMES, NUM_METERS, NUM_VARIED_METERS, NUM_RUBAI_METERS, NUM_SPECIAL_METERS
 )
 from aruuz.utils.meter_summaries import METER_SUMMARIES
 from .word_scansion_assigner import WordScansionAssigner
 from .meter_matching import MeterMatcher
 from .scoring import MeterResolver, bahr_group_key
+from .unmarked_izafat import read_with_izafat
 from .explanation_builder import ExplanationBuilder
 
 logger = logging.getLogger(__name__)
@@ -46,6 +47,8 @@ class Scansion:
         self.is_checked: bool = False
         self.free_verse: bool = False
         self.fuzzy: bool = False
+        # Read a line that misses the poem's bahr with izafats the text leaves out
+        self.supply_izafat: bool = False
         self.error_param: int = 8
         self.meter: Optional[List[int]] = None
         
@@ -450,6 +453,12 @@ class Scansion:
         """
         return [{'foot': foot_obj.foot, 'code': foot_obj.code} for foot_obj in so.feet_list]
     
+    @staticmethod
+    def _bahr_is_settled(per_line: List[List[LineScansionResult]], groups: set) -> bool:
+        """True if one bahr is dominant and at least two lines fit it as written."""
+        fitting = sum(any(bahr_group_key(so.meter_name) in groups for so in line) for line in per_line)
+        return len(groups) == 1 and fitting >= 2
+
     def get_scansion(self) -> Dict[str, Any]:
         """
         Comprehensive scansion method that returns everything needed for display.
@@ -484,6 +493,9 @@ class Scansion:
                 - 'meter_pattern': Meter pattern code extracted from meter ID or feet
                 - 'is_default': Boolean indicating if this matches dominant bahr
                 - 'meter_id': Internal meter ID (for reference)
+              - 'supplied_izafat': only when supply_izafat is on and the default
+                result needed it: the places of the words read with an izafat
+                that the text does not mark
             - 'poem_dominant_bahrs': List of dominant meter names across all lines
             - 'poem_dominant_bahrs_info': List of dicts with 'name', 'roman', 'summary' (from meter_summaries)
             - 'num_lines': Total number of lines processed
@@ -581,6 +593,14 @@ class Scansion:
                 'results': []
             }
             
+            if self.supply_izafat and self._bahr_is_settled(per_line_candidates, poem_groups):
+                if not any(bahr_group_key(so.meter_name) in poem_groups for so in candidates):
+                    names = [n for n in METER_NAMES if bahr_group_key(n) in poem_groups]
+                    found = read_with_izafat(self.meter_matcher, line_obj, idx, names)
+                    if found is not None:
+                        candidates = [found[0]] + candidates
+                        line_result['supplied_izafat'] = found[1]
+
             if candidates:
                 # Deduplicate by meter_name: keep first occurrence of each
                 # This ensures one result per unique meter name per line
