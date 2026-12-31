@@ -12,6 +12,7 @@ from aruuz.utils.araab import remove_araab
 from aruuz.models import Words
 from .code_assignment import compute_scansion
 from .length_scanners import length_two_scan
+from .verb_readings import verb_readings
 from .explain_logging import get_explain_logger
 
 
@@ -116,6 +117,23 @@ class WordScansionAssigner:
             if alt and alt not in word.code:
                 word.code.append(alt)
         
+        # A verb form is also read from its infinitive (سمجھتے from سمجھنا)
+        if not word.db_lookup_successful:
+            try:
+                verb_codes, infinitive = verb_readings(stripped, self.word_lookup)
+            except Exception:
+                # The optional readings must not discard the heuristic codes.
+                verb_codes, infinitive = [], ""
+            # The final vowel is weakened per line, so a reading that differs
+            # from a present one only there adds nothing.
+            present = {c[:-1] for c in word.code}
+            added = [c for c in verb_codes if c[:-1] not in present]
+            if added:
+                word.code.extend(added)
+                word.scansion_generation_steps.append(
+                    f"VERB_FORM_READING:infinitive={infinitive},codes={','.join(added)}"
+                )
+
         # Set assignment method for heuristic path
         if word.assignment_method is None:
             word.assignment_method = "heuristic"
