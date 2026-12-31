@@ -14,6 +14,7 @@ from .word_scansion_assigner import WordScansionAssigner
 from .scoring import MeterResolver
 from .explain_logging import get_explain_logger
 from aruuz.tree.code_tree import CodeTree
+from aruuz.tree.line_search import find_meters
 from aruuz.meters import (
     METERS, METERS_VARIED, RUBAI_METERS, SPECIAL_METERS,
     METER_NAMES, METER_ROMAN, METERS_VARIED_NAMES, RUBAI_METER_NAMES, SPECIAL_METER_NAMES,
@@ -67,6 +68,10 @@ class MeterMatcher:
         Returns:
             List of scanPath objects representing matching paths through the tree
         """
+        # The usual case, every meter and no fuzzy matching, needs no tree
+        if not (meters or self.fuzzy or self.free_verse):
+            return find_meters(line)
+
         # Build CodeTree from line
         # The build_from_line method handles both regular codes and taqti_word_graft codes
         tree = CodeTree.build_from_line(
