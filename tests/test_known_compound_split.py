@@ -42,7 +42,7 @@ class TestKnownCompoundSplit(unittest.TestCase):
         self.assertFalse(word.db_lookup_successful)
         self.assertEqual(word.code[0], "==x")
         self.assertIn("==-", word.code)
-        self.assertIn("xxx", word.code)
+        self.assertIn("x=x", word.code)
         self.assertEqual(word.compound_split_position, 2)
 
     def test_betaabi_spelling_splits_on_known_halves(self):
@@ -50,7 +50,7 @@ class TestKnownCompoundSplit(unittest.TestCase):
         self.assertFalse(word.db_lookup_successful)
         self.assertEqual(word.code[0], "==x")
         self.assertIn("==-", word.code)
-        self.assertIn("=x=", word.code)
+        self.assertIn("===", word.code)
         self.assertEqual(word.compound_split_position, 2)
 
     def test_five_letter_unknown_does_not_take_known_split(self):
@@ -65,7 +65,7 @@ class TestKnownCompoundSplit(unittest.TestCase):
         word = _assigned("خوبصورت")
         self.assertTrue(word.db_lookup_successful)
         self.assertEqual(word.assignment_method, "database")
-        self.assertEqual(word.code, ["=-=x"])
+        self.assertEqual(word.code, ["=-=="])
 
     def test_unknown_without_known_halves_stays_heuristic(self):
         word = _assigned("رسوائی")

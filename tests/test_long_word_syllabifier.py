@@ -55,7 +55,7 @@ class TestLongWordSyllabifier(unittest.TestCase):
     def test_dictionary_word_is_unchanged(self):
         word = _assigned("خوبصورت")
         self.assertTrue(word.db_lookup_successful)
-        self.assertEqual(word.code, ["=-=x"])
+        self.assertEqual(word.code, ["=-=="])
 
     def test_marked_dictionary_taqti_keeps_short_syllables(self):
         for text in ("فلکیات", "نمکیات", "عملیات", "متبنیت"):

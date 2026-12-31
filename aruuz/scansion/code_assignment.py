@@ -21,6 +21,7 @@ from .word_analysis import is_vowel_plus_h
 
 _HEH_LETTERS = frozenset("ہه")
 _LONG_ALIF = frozenset("اآ")
+_LONG_VOWELS = frozenset("اویے")
 _GLIDE_LETTERS = frozenset("ویےئؤ")
 _ZABAR = "\u064E"
 _ZER = "\u0650"
@@ -99,7 +100,7 @@ def compute_scansion(word: 'Words') -> str:
             word.scansion_generation_steps.append(f"USED_TAQTI_BASED_HEURISTIC_SEGMENTATION:count={len(sub_strings)}")
         
         # Process each substring
-        for sub_string in sub_strings:
+        for seg_index, sub_string in enumerate(sub_strings):
             if not sub_string:
                 continue
             
@@ -127,11 +128,17 @@ def compute_scansion(word: 'Words') -> str:
                 if stripped and stripped[0] == 'آ':
                     code += "=-"
                     trace_steps.append("L2S| DETECTED_ALIF_MADD_START: return_code=-=")
-                # Case 2: inherent long vowel
-                elif any(ch in stripped for ch in ['ے', 'و', 'ی']):
+                # Case 2: inherent long vowel. The vowel is the second letter:
+                # a و or ی that opens the syllable is a consonant (وَح in وحشی).
+                elif stripped[1:] in _LONG_VOWELS:
                     code += "="
                     trace_steps.append(f"L2S| DETECTED_INHERENT_LONG_VOWEL: return_code==")
-                # Case 3: closed short-vowel syllable
+                # Case 3: closed syllable (چَش in چشمہ) is long, as in
+                # length_two_scan()
+                elif _is_closed_syllable(sub_string_no_aspirate, sub_strings[seg_index + 1:], word):
+                    code += "="
+                    trace_steps.append("L2S| DETECTED_CLOSED_SYLLABLE: return_code==")
+                # Case 4: anything else may be long or short
                 else:
                     code += "x"
                     trace_steps.append("L2S| DETECTED_CLOSED_SHORT_VOWEL_SYLLABLE: return_code=x")
@@ -243,6 +250,29 @@ def compute_scansion(word: 'Words') -> str:
     # Copy trace to word before returning
     word.scan_trace_steps = trace_steps.copy()
     return code
+
+
+def _is_closed_syllable(segment: str, following: List[str], word: 'Words') -> bool:
+    """
+    True if a two-letter taqti segment is consonant + vowel + consonant.
+
+    Three kinds stay flexible, because verse also uses them open:
+    - a final ہ, which may be silent (ہ in نالہ);
+    - a consonant that is doubled across the syllables (اُم + مید, ٹَل + لے),
+      or that ہ follows (اُن + ہوں);
+    - ن or م in a word that is not Persian or Arabic, where it may only
+      colour the vowel (سَن + وَر, سَم + بھال). زِن + دَگی stays long.
+    """
+    bare = remove_araab(segment)
+    if len(bare) != 2 or bare[1] in _HEH_LETTERS or segment.rstrip()[-1] in _SHORT_VOWEL_MARKS:
+        return False
+    if not following:
+        return True
+    opens = remove_araab(following[0])[:1]
+    if opens == bare[1] or opens in _HEH_LETTERS:
+        return False
+    borrowed = any(lang in ("عربی", "فارسی") for lang in word.language or [])
+    return borrowed or bare[1] not in "نم"
 
 
 def _letter_marks(text: str) -> list[tuple[str, str]]:
