@@ -2,14 +2,13 @@
 
 import unittest
 
-from aruuz.models import Lines
+from aruuz.models import Lines, Words
 from aruuz.scansion import Scansion
 from aruuz.utils.text import clean_word
 
 
-def _codes(text: str) -> list:
-    word = Lines(text).words_list[0]
-    return Scansion().assign_scansion_to_word(word).code
+def _assigned(text: str) -> Words:
+    return Scansion().assign_scansion_to_word(Lines(text).words_list[0])
 
 
 class TestLetterFolding(unittest.TestCase):
@@ -23,7 +22,18 @@ class TestLetterFolding(unittest.TestCase):
         ):
             with self.subTest(typed=typed):
                 self.assertEqual(clean_word(typed), usual)
-                self.assertEqual(_codes(typed), _codes(usual))
+                found, expected = _assigned(typed), _assigned(usual)
+                self.assertTrue(found.db_lookup_successful)
+                self.assertTrue(expected.db_lookup_successful)
+                self.assertEqual(found.code, expected.code)
+
+    def test_exception_stored_with_the_old_letter_is_still_found(self):
+        # The dictionary has only ابتداۓ; before folding it gave exactly this.
+        for spelling in ("ابتدا\u06D3", "ابتدا\u0626\u06D2"):
+            with self.subTest(spelling=spelling):
+                word = _assigned(spelling)
+                self.assertTrue(word.db_lookup_successful)
+                self.assertEqual(word.code, ["=-=x"])
 
     def test_other_letters_are_untouched(self):
         for word in ("دوچشمی", "ھم", "آئے", "ئے", "جاؤ", "مرحلہ"):
