@@ -6,8 +6,10 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from aruuz.database import word_lookup
+from aruuz.database import config, word_lookup
+from aruuz.database.config import get_db_path
 from aruuz.database.word_lookup import WordLookup, is_known_word
 from aruuz.models import Words
 
@@ -66,6 +68,10 @@ class TestWordLookup(unittest.TestCase):
 
 class TestDatabasePaths(unittest.TestCase):
     def setUp(self):
+        # These tests change a dictionary and look again at once.
+        recheck = mock.patch.object(word_lookup, "_RECHECK_SECONDS", 0)
+        recheck.start()
+        self.addCleanup(recheck.stop)
         self.root = Path(tempfile.mkdtemp())
         self.opened = []
 
@@ -149,6 +155,45 @@ class TestDatabasePaths(unittest.TestCase):
         self._insert(path, "UPDATE exceptions SET Taqti = ?", ("- =",))
         os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns + 2_000_000_000))
         self.assertEqual(_find(lookup, "زززز").code, ["-="])
+
+    def test_file_is_checked_once_per_interval(self):
+        path = self._make_db("interval", "زززز", "= =")
+        lookup = WordLookup(path)
+        with mock.patch.object(word_lookup, "_RECHECK_SECONDS", 1.0), \
+                mock.patch.object(word_lookup.time, "monotonic") as clock, \
+                mock.patch.object(word_lookup, "_file_version", wraps=word_lookup._file_version) as check:
+            clock.return_value = 100.0
+            self.assertEqual(_find(lookup, "زززز").code, ["=="])
+            before = os.stat(path)
+            self._insert(path, "UPDATE exceptions SET Taqti = ?", ("- =",))
+            os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns + 2_000_000_000))
+            clock.return_value = 100.9
+            self.assertEqual(_find(lookup, "زززز").code, ["=="])
+            self.assertEqual(check.call_count, 1)
+            clock.return_value = 101.0
+            self.assertEqual(_find(lookup, "زززز").code, ["-="])
+            self.assertEqual(check.call_count, 2)
+
+    def test_deleted_default_dictionary_is_reported(self):
+        path = self._make_db("package", "زززز")
+        self.addCleanup(config._default_db_path.cache_clear)
+        config._default_db_path.cache_clear()
+        with mock.patch.dict(os.environ), \
+                mock.patch.object(config, "__file__", str(Path(path).parent / "config.py")), \
+                mock.patch.object(config, "DB_FILENAME", "dict.db"):
+            os.environ.pop("ARUUZ_DB_PATH", None)
+            self.assertTrue(os.path.samefile(get_db_path(), path))
+            os.remove(path)
+            with self.assertRaises(FileNotFoundError):
+                get_db_path()
+
+    def test_environment_path_is_followed_after_the_default_was_used(self):
+        default = get_db_path()
+        path = self._make_db("env", "زززز")
+        with mock.patch.dict(os.environ, {"ARUUZ_DB_PATH": path}):
+            self.assertEqual(get_db_path(), os.path.abspath(path))
+            self.assertTrue(is_known_word("زززز"))
+        self.assertEqual(get_db_path(), default)
 
     @unittest.skipIf(os.name == "nt", "Windows cannot replace an open database file")
     def test_replaced_dictionary_is_read_again(self):

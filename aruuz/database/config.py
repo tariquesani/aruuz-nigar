@@ -5,6 +5,7 @@ Provides database path resolution with environment variable override support.
 """
 
 import os
+from functools import lru_cache
 from pathlib import Path
 
 
@@ -37,6 +38,12 @@ def _resolve_data_path(filename: str, env_var: str) -> str:
     return data_path
 
 
+@lru_cache(maxsize=1)
+def _default_db_path() -> str:
+    """The dictionary beside this file; resolving the path is slow on Windows."""
+    return str(Path(__file__).resolve().parent / DB_FILENAME)
+
+
 def get_db_path() -> str:
     """
     Get the database path, checking environment variable first, then default.
@@ -61,10 +68,7 @@ def get_db_path() -> str:
         # Fall back to default path: database file in the same directory as config.py
         # This module is at: python/aruuz/database/config.py
         # Database is at: python/aruuz/database/aruuz_nigar.db
-        # Use __file__ to get the directory where this config.py file is located
-        current_file = Path(__file__).resolve()
-        config_dir = current_file.parent
-        db_path = str(config_dir / DB_FILENAME)
+        db_path = _default_db_path()
     
     # Validate file exists
     if not os.path.exists(db_path):
