@@ -16,13 +16,13 @@ def _assigned(text: str) -> Words:
 class TestFlexibleFinalHaaMukhtafi(unittest.TestCase):
     def test_arabic_dictionary_silent_he_is_flexible(self):
         self.assertEqual(_assigned("دفینہ").code[0], "-=x")
-        self.assertEqual(_assigned("کعبہ").code[0], "xx")
-        self.assertEqual(_assigned("جلوہ").code[0], "xx")
-        self.assertEqual(_assigned("فاطمہ").code[0], "x-x")
+        self.assertEqual(_assigned("کعبہ").code[0], "=x")
+        self.assertEqual(_assigned("جلوہ").code[0], "=x")
+        self.assertEqual(_assigned("فاطمہ").code[0], "=-x")
 
     def test_persian_dictionary_silent_he_stays_flexible(self):
-        self.assertEqual(_assigned("نالہ").code[0], "xx")
-        self.assertEqual(_assigned("پردہ").code[0], "xx")
+        self.assertEqual(_assigned("نالہ").code[0], "=x")
+        self.assertEqual(_assigned("پردہ").code[0], "=x")
 
     def test_pronounced_final_he_stays_long(self):
         self.assertEqual(_assigned("توجہ").code[0], "-==")
