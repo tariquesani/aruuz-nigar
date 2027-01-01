@@ -58,6 +58,8 @@ Allowed in `aruuz/`:
 
 - scansion, meters, rhyme, and dictionary lookup
 - `aruuz/database/*.db`
+- `aruuz/database/*.pkl`
+- `aruuz/database/*.json`
 
 Keep outside `aruuz/`:
 
@@ -66,7 +68,7 @@ Keep outside `aruuz/`:
 - presentation helpers such as taqti display and word notes
 - corpus JSON, runtime caches, and feedback logs
 
-`setup.py` uses `find_packages()`, so any module placed under `aruuz/` is installed with the library. Desktop builds also bundle the whole `aruuz/` folder. Do not write runtime files into the package directory.
+`setup.py` packages `aruuz` and its subpackages, so any module placed under `aruuz/` is installed with the library. Desktop builds also bundle the whole `aruuz/` folder. Do not write runtime files into the package directory.
 
 ## Tests
 

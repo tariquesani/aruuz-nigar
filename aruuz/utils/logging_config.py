@@ -102,10 +102,14 @@ def setup_logging(logs_dir: Optional[Path] = None) -> None:
     # Configure explain logger (separate from DEBUG logger)
     # Explain logs are user-facing semantic events at INFO level
     explain_logger = logging.getLogger('aruuz.explain')
+    explain_handlers = [
+        handler for handler in explain_logger.handlers
+        if not isinstance(handler, logging.NullHandler)
+    ]
     
     # Only configure if not already configured (check for handlers)
     # Only create file handler if file logging is not silenced
-    if not explain_logger.handlers and not _FILE_LOGGING_SILENCED:
+    if not explain_handlers and not _FILE_LOGGING_SILENCED:
         explain_file_handler = logging.FileHandler(logs_dir / 'explain.log', encoding='utf-8')
         explain_file_handler.setLevel(logging.INFO)
         explain_file_handler.setFormatter(logging.Formatter(log_format, date_format))

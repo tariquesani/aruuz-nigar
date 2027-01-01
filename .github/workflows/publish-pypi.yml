@@ -1,0 +1,126 @@
+# Builds the Aruuz wheel and publishes it to PyPI with trusted publishing.
+# No PyPI password or token is stored in GitHub.
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "aruuz-[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-pypi-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install build and test tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build pytest
+
+      - name: Check tag matches library version
+        if: github.event_name == 'push'
+        run: |
+          package_version=$(python -c "import aruuz; print(aruuz.__version__)")
+          tag_version="${GITHUB_REF_NAME#aruuz-}"
+          test "$tag_version" = "$package_version"
+
+      - name: Run engine tests
+        run: python -m pytest tests --ignore=tests/legacy
+
+      - name: Build wheel and sdist
+        run: python -m build
+
+      - name: Smoke test the wheel
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel-venv"
+          "$RUNNER_TEMP/wheel-venv/bin/python" -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-venv/bin/python" - <<'PY'
+          import importlib.util
+          from pathlib import Path
+
+          from aruuz.database import (
+              get_db_path,
+              get_kafiya_index_path,
+              get_word_metadata_path,
+              get_word_vazn_metadata_path,
+          )
+          from aruuz.models import Lines
+          from aruuz.rhyme.kafiya_dict import KafiyaDict
+          from aruuz.scansion import Scansion
+
+          if importlib.util.find_spec("tests") is not None:
+              raise SystemExit("wheel installed a top-level tests package")
+
+          for path in (
+              get_db_path(),
+              get_kafiya_index_path(),
+              get_word_metadata_path(),
+              get_word_vazn_metadata_path(),
+          ):
+              if not Path(path).is_file():
+                  raise SystemExit(f"missing packaged data file: {path}")
+
+          scanner = Scansion()
+          scanner.add_line(Lines("نقش فریادی ہے کس کی شوخیِ تحریر کا"))
+          results = scanner.scan_lines()
+          if not results:
+              raise SystemExit("scansion returned no results")
+
+          kafiya = KafiyaDict.load(
+              get_kafiya_index_path(),
+              metadata_path=get_word_metadata_path(),
+              vazn_metadata_path=get_word_vazn_metadata_path(),
+          )
+          lookup = kafiya.lookup("دل")
+          if not (lookup.exact or lookup.close or lookup.open):
+              raise SystemExit("kafiya lookup returned no matches")
+
+          if Path("logs").exists():
+              raise SystemExit("library scan created a logs directory")
+          PY
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/aruuz/
+    permissions:
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
