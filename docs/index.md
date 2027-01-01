@@ -82,6 +82,12 @@ All downloads, including older versions, are on the [**Releases**](https://githu
 
   **For developers, use as a Python library (Aruuz):**
 
+   The installable library is `aruuz`. After the first PyPI release:
+
+   ```bash
+   pip install aruuz
+   ```
+
    ```python
 
    from aruuz.scansion import Scansion
@@ -111,7 +117,7 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
 - `aruuz/` — Core Python library (scansion, meters, rhyme, trees)
   - `scansion/` — Scansion engine (`core.py`, word analysis/assignment, length scanners, meter matching, prosodic rules, scoring, `explanation_builder.py`)
   - `tree/` — Pattern matching (`code_tree.py`, `pattern_tree.py`, `state_machine.py`)
-  - `database/` — Word lookup and metadata (`word_lookup.py`, `word_metadata.json`, `word_vazn_metadata.json`; `aruuz_nigar.db` and `kafiya_index.pkl` are built or supplied at runtime)
+  - `database/` — Word lookup and packaged data (`word_lookup.py`, `aruuz_nigar.db`, `kafiya_index.pkl`, `word_metadata.json`, `word_vazn_metadata.json`)
   - `rhyme/` — Ghazal rhyme (`radeef.py`, `kafiya.py`, `kafiya_dict.py`, `text_utils.py`)
   - `utils/` — Text/diacritics, logging, alignment (`text.py`, `araab.py`, `aligner.py`, `meter_align.py`, `meter_summaries.py`, `logging_config.py`)
   - `meters.py`, `models.py` — Bahr definitions and data models
@@ -133,6 +139,7 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
 - `docker-compose.yml`, `Dockerfile.main`, `Dockerfile.release` — Container deployment
 - `aruuznigar.spec` — PyInstaller spec for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
 - `.github/workflows/release.yml` — GitHub Action that builds the Windows and macOS apps and the MCP bundle for each release
+- `.github/workflows/publish-pypi.yml` — GitHub Action that builds the Aruuz wheel and publishes it to PyPI
 - `setup.py`, `requirements.txt` — Package install and dependencies
 - `constraints-release.txt` — Pinned dependency versions for release builds
 - `.github/workflows/docs.yml` — GitHub Action that deploys the docs site when a stable release is published
