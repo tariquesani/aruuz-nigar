@@ -20,12 +20,14 @@ LINES = (
     "کسی شے کو نہیں ہے جہاں میں بقا وہ زیادہ ملول و حزیں نہ رہے",  # Zamzama
     "یہ مصرع کسی بحر میں ہرگز نہیں آتا جناب من",
     "دل",
+    "دل دل دل دل دل",
+    "دل دل دل دل دل و",  # the line ends in a joined و, whose code is empty
 )
 
 
 def _signature(paths) -> list:
     return [
-        (tuple(p.meters), tuple((c.word_ref, c.code_ref, c.code) for c in p.location if c.word_ref >= 0))
+        (tuple(p.meters), tuple((c.word, c.word_ref, c.code_ref, c.code, c.fuzzy) for c in p.location))
         for p in paths
     ]
 

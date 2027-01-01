@@ -127,9 +127,9 @@ def _readings(line: Lines) -> List[List[codeLocation]]:
     return out
 
 
-def _path(locations: List[codeLocation], meters: List[int], root: str) -> scanPath:
+def _path(locations: List[codeLocation], meters: List[int], root: codeLocation) -> scanPath:
     path = scanPath()
-    path.location = [codeLocation(code=root)] + locations
+    path.location = [root] + locations
     path.meters = meters
     return path
 
@@ -145,7 +145,7 @@ def _regular(words: List[List[codeLocation]]) -> List[scanPath]:
             left = [m for k, m in enumerate(_ALL_METERS) if meters >> k & 1]
             fits = _ROOT._check_code_length("".join(c.code for c in chosen), left)
             if fits:
-                found.append(_path(list(chosen), fits, "root"))
+                found.append(_path(list(chosen), fits, codeLocation(code="root")))
             return True
         state = (w, position, meters)
         if state in dead:
@@ -175,14 +175,14 @@ def _special(words: List[List[codeLocation]], step, beats: Dict[int, int]) -> Li
     """
     most = max(beats) + 1
     last_word = len(words) - 1
-    dead: Set[Tuple[int, int, int, bool]] = set()
+    dead: Set[Tuple[int, int, int, bool, bool]] = set()
     resolved: List[codeLocation] = []
     found: List[Tuple[Tuple[int, ...], scanPath]] = []
     refs: List[int] = []
 
-    def spell(code: str, final: bool, state: int, total: int, long_before: bool):
+    def spell(code: str, final: bool, state: int, total: int, last_long: bool, before_long: bool):
         """Every way to read the word's syllables: (text, state, beats, last long, second last long)."""
-        ends = [("", state, total, long_before, False)]
+        ends = [("", state, total, last_long, before_long)]  # an empty code keeps both
         for k, syllable in enumerate(code):
             options = syllable if syllable != "x" else ("=" if final and k == len(code) - 1 else "-=")
             step_ends = []
@@ -195,13 +195,13 @@ def _special(words: List[List[codeLocation]], step, beats: Dict[int, int]) -> Li
             ends = step_ends
         return ends
 
-    def walk(w: int, state: int, total: int, last_long: bool) -> bool:
-        key = (w, state, total, last_long)
+    def walk(w: int, state: int, total: int, last_long: bool, before_long: bool) -> bool:
+        key = (w, state, total, last_long, before_long)
         if key in dead:
             return False
         hit = False
         for i, loc in enumerate(words[w]):
-            for text, st, tot, last, before in spell(loc.code, w == last_word, state, total, last_long):
+            for text, st, tot, last, before in spell(loc.code, w == last_word, state, total, last_long, before_long):
                 resolved.append(codeLocation(code=text, code_ref=loc.code_ref, word_ref=loc.word_ref, word=loc.word))
                 refs.append(i)
                 if w == last_word:
@@ -211,9 +211,9 @@ def _special(words: List[List[codeLocation]], step, beats: Dict[int, int]) -> Li
                         # a word with an empty code (a joined و) is left out, as
                         # PatternTree leaves it out
                         spoken = [c for c in resolved if c.code]
-                        found.append((tuple(refs), _path(spoken, [_SPECIAL_BASE + meter], "")))
+                        found.append((tuple(refs), _path(spoken, [_SPECIAL_BASE + meter], codeLocation(word="root"))))
                 else:
-                    hit = walk(w + 1, st, tot, last) or hit
+                    hit = walk(w + 1, st, tot, last, before) or hit
                 resolved.pop()
                 refs.pop()
         if not hit:
@@ -221,7 +221,7 @@ def _special(words: List[List[codeLocation]], step, beats: Dict[int, int]) -> Li
         return hit
 
     if words:
-        walk(0, 0, 0, False)
+        walk(0, 0, 0, False, False)
     return found
 
 

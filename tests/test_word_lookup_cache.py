@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from aruuz.database import word_lookup
+from aruuz.database import config, word_lookup
 from aruuz.database.config import get_db_path
 from aruuz.database.word_lookup import WordLookup, is_known_word
 from aruuz.models import Words
@@ -173,6 +173,19 @@ class TestDatabasePaths(unittest.TestCase):
             clock.return_value = 101.0
             self.assertEqual(_find(lookup, "زززز").code, ["-="])
             self.assertEqual(check.call_count, 2)
+
+    def test_deleted_default_dictionary_is_reported(self):
+        path = self._make_db("package", "زززز")
+        self.addCleanup(config._default_db_path.cache_clear)
+        config._default_db_path.cache_clear()
+        with mock.patch.dict(os.environ), \
+                mock.patch.object(config, "__file__", str(Path(path).parent / "config.py")), \
+                mock.patch.object(config, "DB_FILENAME", "dict.db"):
+            os.environ.pop("ARUUZ_DB_PATH", None)
+            self.assertTrue(os.path.samefile(get_db_path(), path))
+            os.remove(path)
+            with self.assertRaises(FileNotFoundError):
+                get_db_path()
 
     def test_environment_path_is_followed_after_the_default_was_used(self):
         default = get_db_path()
