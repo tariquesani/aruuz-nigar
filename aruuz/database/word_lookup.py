@@ -37,6 +37,17 @@ def _word_column(search_word: str) -> str:
     return "word"
 
 
+def _stored_spellings(search_word: str) -> Tuple[str, ...]:
+    """
+    The word as searched, and as a row may still store it.
+
+    clean_word() writes ۓ as ئے, but the exceptions table has ابتداۓ.
+    """
+    if "\u0626\u06D2" in search_word:
+        return search_word, search_word.replace("\u0626\u06D2", "\u06D3")
+    return (search_word,)
+
+
 def _db_key(db_path: str) -> str:
     """Absolute, normalized path used to identify a database file."""
     path = os.fspath(db_path)
@@ -211,8 +222,9 @@ class WordLookup:
         # C#: "select * from exceptions where word like @search;"
         # Note: C# uses lowercase 'word' in WHERE clause
         column = _word_column(search_word)
-        query1 = f"SELECT * FROM exceptions WHERE {column} = ? ORDER BY rowid"
-        params1 = (search_word,)
+        params1 = _stored_spellings(search_word)
+        marks = ", ".join("?" * len(params1))
+        query1 = f"SELECT * FROM exceptions WHERE {column} IN ({marks}) ORDER BY rowid"
         logger.debug(f"[DEBUG] find_word() executing query 1 (exceptions): '{query1}' with params: {params1}")
         cursor.execute(query1, params1)
         rows = cursor.fetchall()
