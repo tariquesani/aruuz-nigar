@@ -25,11 +25,11 @@ def save(path: str) -> None:
     from aruuz.database.word_lookup import WordLookup
     from aruuz.models import Words
 
-    db = ROOT / "aruuz" / "database" / "aruuz_nigar.db"
-    conn = sqlite3.connect(f"{db.as_uri()}?mode=ro", uri=True)
+    # The same dictionary for the spellings and the codes, ARUUZ_DB_PATH included
+    lookup = WordLookup()
+    conn = sqlite3.connect(f"{Path(lookup.db_path).as_uri()}?mode=ro", uri=True)
     spellings = sorted({row[0].strip() for row in conn.execute("SELECT word FROM mastertable") if row[0]})
     conn.close()
-    lookup = WordLookup()
     with open(path, "w", encoding="utf-8", newline="\n") as out:
         for spelling in spellings:
             word = Words()
@@ -66,7 +66,8 @@ def diff(before: str, after: str, full: str = "", examples: int = 8) -> None:
         step = max(1, len(shown[kind]) // examples)
         print("\n".join("  " + s for s in shown[kind][::step][:examples]))
     if full:
-        Path(full).write_text("".join(rows), encoding="utf-8", newline="\n")
+        with open(full, "w", encoding="utf-8", newline="\n") as out:
+            out.write("".join(rows))
 
 
 def main() -> None:

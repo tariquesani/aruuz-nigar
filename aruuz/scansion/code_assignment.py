@@ -271,8 +271,12 @@ def _is_closed_syllable(segment: str, following: List[str], word: 'Words') -> bo
     opens = remove_araab(following[0])[:1]
     if opens == bare[1] or opens in _HEH_LETTERS:
         return False
-    borrowed = any(lang in ("عربی", "فارسی") for lang in word.language or [])
-    return borrowed or bare[1] not in "نم"
+    # The language of this entry: گندا has a Persian and a local one. Rows of
+    # the variations table give none and belong to the first entry.
+    languages = word.language or [""]
+    entry = len(word.taqti) - 1
+    language = languages[entry] if 0 <= entry < len(languages) else languages[0]
+    return language in ("عربی", "فارسی") or bare[1] not in "نم"
 
 
 def _letter_marks(text: str) -> list[tuple[str, str]]:

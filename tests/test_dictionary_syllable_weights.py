@@ -27,6 +27,13 @@ class TestDictionarySyllableWeights(unittest.TestCase):
     def test_nasal_is_a_full_consonant_in_a_persian_word(self):
         self._check({"زندگی": "=-x"})
 
+    def test_each_entry_uses_its_own_language(self):
+        word = Words()
+        word.word = "گندا"
+        word = Scansion().assign_scansion_to_word(word)
+        self.assertEqual(word.language, ["فارسی", "مقامی", "فارسی"])
+        self.assertEqual(word.code, ["==", "x=", "=="])
+
     def test_syllables_verse_also_uses_open_stay_flexible(self):
         self._check({"انہوں": "xx", "سنور": "x="})
 
