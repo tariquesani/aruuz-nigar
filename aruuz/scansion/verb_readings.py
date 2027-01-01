@@ -44,7 +44,8 @@ def verb_readings(bare: str, lookup: Optional[WordLookup]) -> Tuple[List[str], s
             return list(dict.fromkeys(codes)), stem + "نا" if codes else ""
     if bare.endswith("یو") and len(bare) >= 4:
         stem = bare[:-2]
-        # رکھیو is rakh-yo or ra-khi-yo; only for a stem of one closed syllable
-        if any(len(code) == 2 for code in _infinitive_codes(stem, lookup)) and stem[-1] not in "اویے":
+        # رکھیو is rakh-yo or ra-khi-yo; only for a stem of one closed
+        # syllable. A stem like دھ (دھنا is -x) is short and has neither.
+        if any(len(code) == 2 and code[0] != "-" for code in _infinitive_codes(stem, lookup)) and stem[-1] not in "اویے":
             return ["=x", "--x"], stem + "نا"
     return [], ""

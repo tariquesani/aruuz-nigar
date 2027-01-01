@@ -38,6 +38,12 @@ class TestVerbReadings(unittest.TestCase):
                 self.assertIn("=x", _codes(form))
                 self.assertIn("--x", _codes(form))
 
+    def test_old_imperative_needs_a_long_stem(self):
+        # دھنا, ڈھنا and گھنا are -x in the dictionary
+        for form in ("دھیو", "ڈھیو", "گھیو"):
+            with self.subTest(form=form):
+                self.assertNotIn("VERB_FORM_READING", _steps(form))
+
     def test_words_that_only_look_like_verbs(self):
         for word in (
             "جوگی", "خدیو", "پلیو", "پچھیو", "تجزیے", "مرثیے", "شکریے", "امور", "انگور",
