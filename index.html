@@ -167,6 +167,10 @@
             </li>
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#how-accurate-is-aruuz-nigar" class="nav-link">How accurate is Aruuz Nigar?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#project-structure" class="nav-link">Project Structure</a>
               <ul class="nav flex-column">
               </ul>
@@ -207,18 +211,18 @@
 <p>Aruuz Nigar was created for my understanding of Urdu arūz. While tools such as Rekhta's taqti and Aruuz.com are available, Rekhta is proprietary and the publicly available Aruuz.com codebase is more than a decade old, written in C#. Aruuz Nigar aims to provide a modern, open source, developer friendly alternative with a clear semantic core that can run on both desktops and servers.</p>
 <h2 id="how-to-use-aruuz-nigar">How to use Aruuz Nigar?</h2>
 <h3 id="download-for-windows-end-users">Download for Windows end-users</h3>
-<p>Download the executable from <a href="https://github.com/tariquesani/aruuz-nigar/releases" target="_blank"><strong>HERE</strong></a>. Save and double-click <code>aruuznigar.exe</code>. It starts the web UI and the MCP server together, then opens your browser. If it does not, open <code>http://127.0.0.1:5000</code> manually. <strong>No install, setup, or Python needed.</strong></p>
-<p><strong>Note</strong>: The executable runs locally: Flask on port <strong>5000</strong> (web UI and API) and the MCP server on port <strong>8765</strong> (SSE at <code>http://127.0.0.1:8765/sse</code>). All processing stays on your machine; no external network access is required for normal use. To connect a compatible AI assistant, point it at that MCP endpoint (some releases also include a <code>.mcpb</code> bundle for tools such as Claude Desktop).</p>
+<p>Download <a href="https://github.com/tariquesani/aruuz-nigar/releases/latest/download/aruuznigar.exe" target="_blank"><strong>aruuznigar.exe</strong></a>, save it, and double-click it. It starts the web UI and the MCP server together, then opens your browser. If it does not, open <code>http://127.0.0.1:5000</code> manually. <strong>No install, setup, or Python needed.</strong></p>
+<p><strong>Note</strong>: The executable runs locally: Flask on port <strong>5000</strong> (web UI and API) and the MCP server on port <strong>8765</strong> (SSE at <code>http://127.0.0.1:8765/sse</code>). All processing stays on your machine; no external network access is required for normal use. To connect a compatible AI assistant, point it at that MCP endpoint or install the <a href="https://github.com/tariquesani/aruuz-nigar/releases/latest/download/Aruuz-Nigar.mcpb" target="_blank"><strong>Aruuz-Nigar.mcpb</strong></a> bundle for tools such as Claude Desktop while Aruuz Nigar is running.</p>
 <h3 id="download-for-macos-end-users">Download for macOS end-users</h3>
 <p>This build is for Apple silicon Macs (M1 or newer). <strong>No install, setup, or Python needed.</strong></p>
 <ol>
-<li>Open the <a href="https://github.com/tariquesani/aruuz-nigar/actions/workflows/build-macos.yml" target="_blank"><strong>Build macOS</strong></a> workflow and select the latest successful run.</li>
-<li>Download the <strong>AruuzNigar-macos-arm64</strong> artifact at the bottom of that page and unzip it. You get <strong>Aruuz Nigar</strong>.</li>
+<li>Download <a href="https://github.com/tariquesani/aruuz-nigar/releases/latest/download/AruuzNigar-macos-arm64.zip" target="_blank"><strong>AruuzNigar-macos-arm64.zip</strong></a> and unzip it. You get <strong>Aruuz Nigar</strong>.</li>
 <li>Double-click <strong>Aruuz Nigar</strong>. macOS reports that the developer cannot be verified.</li>
 <li>Open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> next to Aruuz Nigar, then confirm <strong>Open</strong>. This approval is remembered.</li>
 <li>The app stays in the Dock, starts the local servers, and opens your browser. If the browser does not open, go to <code>http://127.0.0.1:5000</code>. Choose <strong>Quit</strong> from the Dock icon when you are finished.</li>
 </ol>
 <p>The app uses the same local ports as the Windows executable: Flask on <strong>5000</strong> and the MCP server on <strong>8765</strong> (<code>http://127.0.0.1:8765/sse</code>). If it cannot start, a dialog explains the failure. Details are saved in <code>Library/Logs/Aruuz Nigar/aruuznigar.log</code> inside your home folder.</p>
+<p>All downloads, including older versions, are on the <a href="https://github.com/tariquesani/aruuz-nigar/releases" target="_blank"><strong>Releases</strong></a> page.</p>
 <h3 id="for-everyone-else">For everyone else</h3>
 <p><strong>Installation:</strong>
    <strong>Clone the repository:</strong>
@@ -244,12 +248,15 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 <p><div class="highlight"><pre><span></span><code>python<span class="w"> </span>launcher.py
 </code></pre></div>
    This starts the Flask app at <code>http://127.0.0.1:5000</code> and the MCP server at <code>http://127.0.0.1:8765/sse</code> (same behavior as the Windows executable and the macOS app).</p>
-<p>For development you can run services separately: <code>python app.py</code> for the web UI only, and <code>python mcp/aruuznigar.py</code> for MCP after Flask is up. See <code>mcp/README.md</code> for the FastMCP dev inspector workflow.</p>
+<p>For development you can run services separately: <code>python app.py</code> for the web UI only, and <code>python mcp/aruuznigar.py</code> for MCP after Flask is up. See <code>nigar/mcp/README.md</code> for the FastMCP dev inspector workflow.</p>
 <p><strong>Docker (optional):</strong></p>
 <p><div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div>
    Web UI: <code>http://&lt;host&gt;:5000</code>, MCP: <code>http://&lt;host&gt;:8765/sse</code></p>
 <p><strong>For developers, use as a Python library (Aruuz):</strong></p>
+<p>The installable library is <code>aruuz</code>. After the first PyPI release:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>aruuz
+</code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">aruuz.scansion</span><span class="w"> </span><span class="kn">import</span> <span class="n">Scansion</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">aruuz.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Lines</span>
 
@@ -258,33 +265,72 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 <span class="n">scanner</span><span class="o">.</span><span class="n">add_line</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">scanner</span><span class="o">.</span><span class="n">scan_lines</span><span class="p">()</span>
 </code></pre></div>
+<h2 id="how-accurate-is-aruuz-nigar">How accurate is Aruuz Nigar?</h2>
+<p>The test corpus has 14 poets, 20,826 lines, 10,413 shers, 3,742 poems.</p>
+<table>
+<thead>
+<tr>
+<th>What you give it</th>
+<th>All poets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A ghazal of three or more shers</td>
+<td>98.8%</td>
+</tr>
+<tr>
+<td>One sher, the opening couplet</td>
+<td>94.7%</td>
+</tr>
+<tr>
+<td>One line, a single misra</td>
+<td>80.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Shorter input is less reliable. Give atleast four shers for relaible answers. The dataset used will soon be made public</p>
 <h2 id="project-structure">Project Structure</h2>
 <ul>
 <li><code>aruuz/</code> — Core Python library (scansion, meters, rhyme, trees)</li>
 <li><code>scansion/</code> — Scansion engine (<code>core.py</code>, word analysis/assignment, length scanners, meter matching, prosodic rules, scoring, <code>explanation_builder.py</code>)</li>
 <li><code>tree/</code> — Pattern matching (<code>code_tree.py</code>, <code>pattern_tree.py</code>, <code>state_machine.py</code>)</li>
-<li><code>database/</code> — Word lookup and metadata (<code>word_lookup.py</code>, <code>word_metadata.json</code>, <code>word_vazn_metadata.json</code>; <code>aruuz_nigar.db</code> and <code>kafiya_index.pkl</code> are built or supplied at runtime)</li>
+<li><code>database/</code> — Word lookup and packaged data (<code>word_lookup.py</code>, <code>aruuz_nigar.db</code>, <code>kafiya_index.pkl</code>, <code>word_metadata.json</code>, <code>word_vazn_metadata.json</code>)</li>
 <li><code>rhyme/</code> — Ghazal rhyme (<code>radeef.py</code>, <code>kafiya.py</code>, <code>kafiya_dict.py</code>, <code>text_utils.py</code>)</li>
-<li><code>utils/</code> — Text/diacritics, logging, alignment (<code>text.py</code>, <code>araab.py</code>, <code>aligner.py</code>, <code>meter_align.py</code>, <code>meter_summaries.py</code>, <code>logging_config.py</code>)</li>
+<li><code>utils/</code> — Text/diacritics and alignment (<code>text.py</code>, <code>araab.py</code>, <code>aligner.py</code>, <code>meter_align.py</code>, <code>meter_summaries.py</code>)</li>
 <li><code>meters.py</code>, <code>models.py</code> — Bahr definitions and data models</li>
+<li><code>nigar/</code> — Flask UI, API, launcher, and MCP server</li>
 <li><code>app.py</code> — Flask application (Nigar web UI and <code>/api</code> routes)</li>
-<li><code>launcher.py</code> — Starts Flask + MCP together (used by <code>aruuznigar.exe</code>, <strong>Aruuz Nigar.app</strong>, and recommended for local runs)</li>
-<li><code>serve_flask_mcp.py</code> — Alternate subprocess launcher for Flask + MCP</li>
-<li><code>mcp/</code> — MCP server (<code>aruuznigar.py</code>) for AI tool integration; see <code>mcp/README.md</code></li>
-<li><code>web/</code> — Frontend</li>
+<li><code>launcher.py</code> — Starts Flask + MCP together</li>
+<li><code>paths.py</code> — Resolves the repository root for source runs and desktop builds</li>
+<li><code>web/</code> — Frontend<ul>
+<li><code>logging_config.py</code> — Flask logging setup for <code>debug.log</code> and <code>explain.log</code></li>
 <li><code>templates/</code> — <code>index.html</code> (scansion), <code>islah.html</code>, <code>kafiya.html</code> (qafiya dictionary UI)</li>
 <li><code>api/</code> — JSON handlers (<code>scan.py</code>, <code>islah.py</code>, <code>meter_dominant.py</code>, <code>meter_distance.py</code>, <code>radeefkafiya.py</code>; discovery-based routing)</li>
 <li><code>static/</code> — CSS, JS, fonts, images</li>
+</ul>
+</li>
+<li><code>mcp/</code> — MCP server (<code>aruuznigar.py</code>) for AI tool integration; see <code>nigar/mcp/README.md</code></li>
+<li>Root wrappers, kept so existing commands, Docker, and desktop packaging still work</li>
+<li><code>app.py</code> — Starts the Flask app from <code>nigar.app</code></li>
+<li><code>launcher.py</code> — Starts Flask + MCP from <code>nigar.launcher</code> (used by <code>aruuznigar.exe</code>, <strong>Aruuz Nigar.app</strong>, and recommended for local runs)</li>
+<li><code>mcp/aruuznigar.py</code> — Starts the MCP server from <code>nigar.mcp</code></li>
+<li><code>serve_flask_mcp.py</code> — Alternate subprocess launcher for Flask + MCP</li>
+<li><code>docs/</code> — MkDocs content (<code>index.md</code>, <code>CHANGELOG.md</code>, <code>guides/</code>, <code>api/openapi.yml</code>)</li>
+<li><code>mkdocs/</code> — MkDocs config (<code>mkdocs.yml</code>), theme overrides, and <code>requirements-docs.txt</code></li>
 <li><code>scripts/</code> — CLI and maintenance tools</li>
 <li>Scansion: <code>scan_poetry.py</code>, <code>scan_word.py</code>, <code>show_tree.py</code></li>
 <li>Rhyme/qafiya: <code>check_kafiya.py</code>, <code>check_radeef.py</code>, <code>get_kafiya.py</code>, <code>build_words_index.py</code></li>
 <li>Metadata: <code>build_word_metadata_json.py</code>, <code>build_word_vazn_json.py</code></li>
+<li>Releases: <code>release.py</code></li>
 <li><code>tests/</code> — <code>test_canonical_sher_to_bahr_mapping.py</code>, <code>test_aligner.py</code>, <code>legacy/</code> (older suites)</li>
-<li><code>docs/</code> — MkDocs site (<code>index.md</code>, <code>CHANGELOG.md</code>, <code>guides/</code>, <code>api/openapi.yml</code>)</li>
-<li><code>docker-compose.yml</code>, <code>Dockerfile.main</code>, <code>Dockerfile.release</code> — Container deployment</li>
-<li><code>aruuznigar.spec</code> — PyInstaller spec for Windows <code>aruuznigar.exe</code> and the macOS <strong>Aruuz Nigar.app</strong></li>
-<li><code>.github/workflows/build-macos.yml</code> — Manual GitHub Action that builds the macOS app</li>
-<li><code>setup.py</code>, <code>requirements.txt</code> — Package install and dependencies</li>
+<li>Packaging and release</li>
+<li><code>setup.py</code>, <code>MANIFEST.in</code>, <code>requirements.txt</code> — Library install and app dependencies</li>
+<li><code>constraints-release.txt</code> — Pinned dependency versions for release builds</li>
+<li><code>aruuznigar.spec</code>, <code>aruuznigar.ico</code> — PyInstaller build for Windows <code>aruuznigar.exe</code> and the macOS <strong>Aruuz Nigar.app</strong></li>
+<li><code>docker-compose.yml</code>, <code>Dockerfile.main</code>, <code>docker-entrypoint-main.sh</code> — Container deployment</li>
+<li><code>.github/workflows/</code> — Release builds, PyPI publish, and docs deploy</li>
+<li><code>CONTRIBUTING.md</code> — setup, package boundary, tests, and pull-request notes</li>
 </ul>
 <h2 id="notes">Notes</h2>
 <p>Word-level scansion intentionally over-generates. Canonical selection happens at line/meter level.</p>
@@ -389,5 +435,5 @@ If you encounter issues, please report them using <a href="https://github.com/ta
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-12-15 05:26:57.983410+00:00
+Build Date UTC : 2027-01-02 06:21:08.646131+00:00
 -->

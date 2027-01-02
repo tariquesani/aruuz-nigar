@@ -284,12 +284,15 @@
 <ul>
 <li><strong>What</strong>: Combine both misra results and choose the dominant meter.</li>
 <li><strong>Functions</strong>:</li>
-<li><code>MeterResolver.resolve_dominant_meter()</code> — <code>python/aruuz/scansion/scoring.py</code> L151-L220</li>
-<li><code>MeterResolver.calculate_score()</code> — <code>python/aruuz/scansion/scoring.py</code> L24-L92</li>
+<li><code>MeterResolver.resolve_dominant_meter()</code> — <code>aruuz/scansion/scoring.py</code></li>
+<li><code>MeterResolver.calculate_score()</code> — <code>aruuz/scansion/scoring.py</code></li>
 <li><strong>Notes</strong>:</li>
-<li>Collect unique meter names from all line results.</li>
-<li>For each meter, sum ordered-foot matches produced by <code>calculate_score()</code> (which checks each variant from <code>aruuz.meters</code> via <code>meter_index()</code> and <code>afail()</code>).</li>
-<li>Highest total wins; only <code>LineScansionResult</code> objects for that meter are returned/flagged as dominant.</li>
+<li>Group meters into bahrs: accepted variants of one regular bahr (<code>REGULAR_BAHR_FAMILIES</code>) compete together, as do the variants of بحرِ ہندی (bahr-e-hindi) and of بحرِ زمزمہ (bahr-e-zamzama).</li>
+<li>Count the distinct misras each group fits. If the caller supplied no line identity, scan paths are counted instead.</li>
+<li>A regular bahr that fits at least 75% of the scanned misras is the poem's bahr, even if Hindi or Zamzama fits more of them. Scanned misras are the misras that matched at least one meter. Otherwise the group fitting the most misras wins, and a special meter wins only when it fits strictly more misras than every regular group. Ties between regular groups go to <code>METER_PREFERENCE</code>, then to the first group seen.</li>
+<li>If no group fits more than one misra, a regular bahr is preferred to a Hindi or Zamzama meter, and a usual bahr in <code>METER_PREFERENCE</code> is preferred to a rarer one. The sum of ordered-foot matches from <code>calculate_score()</code> then chooses among the remaining names (which checks each variant from <code>aruuz.meters</code> via <code>meter_index()</code> and <code>afail()</code>). A score tie goes to the higher <code>METER_PREFERENCE</code> weight, then to the name found first.</li>
+<li>Every <code>LineScansionResult</code> in the winning group is returned, and <code>scan_lines()</code> flags each one as dominant. The first result is the representative variant: the one fitting the most misras, or the best-scoring meter when the score fallback was used.</li>
+<li><code>get_scansion()</code> marks that variant, or a sibling variant from the same group, as each line's default.</li>
 </ul>
 <h2 id="3-data-code-representations">3. Data &amp; Code Representations</h2>
 <ul>
@@ -347,7 +350,7 @@
 <tr>
 <td>Dominant meter</td>
 <td><code>MeterResolver.resolve_dominant_meter()</code>; <code>calculate_score()</code></td>
-<td><code>python/aruuz/scansion/scoring.py</code></td>
+<td><code>aruuz/scansion/scoring.py</code></td>
 </tr>
 </tbody>
 </table>

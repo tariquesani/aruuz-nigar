@@ -3,7 +3,7 @@ info:
   title: Aruuz Nigar API
   version: 1.0.0
   description: |
-    OpenAPI specification for the current Flask API implementation in `web/api`.
+    OpenAPI specification for the current Flask API implementation in `nigar/web/api`.
     Endpoints document request formats accepted by handlers and response structures
     guaranteed by code.
 
