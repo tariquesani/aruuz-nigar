@@ -116,40 +116,40 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
 ## Project Structure
 
 - `aruuz/` — Core Python library (scansion, meters, rhyme, trees)
-  - `scansion/` — Scansion engine (`core.py`, word analysis/assignment, length scanners, meter matching, prosodic rules, scoring, `explanation_builder.py`)
-  - `tree/` — Pattern matching (`code_tree.py`, `pattern_tree.py`, `state_machine.py`)
-  - `database/` — Word lookup and packaged data (`word_lookup.py`, `aruuz_nigar.db`, `kafiya_index.pkl`, `word_metadata.json`, `word_vazn_metadata.json`)
-  - `rhyme/` — Ghazal rhyme (`radeef.py`, `kafiya.py`, `kafiya_dict.py`, `text_utils.py`)
-  - `utils/` — Text/diacritics and alignment (`text.py`, `araab.py`, `aligner.py`, `meter_align.py`, `meter_summaries.py`)
-  - `meters.py`, `models.py` — Bahr definitions and data models
+    - `scansion/` — Scansion engine (`core.py`, word analysis/assignment, length scanners, meter matching, prosodic rules, scoring, `explanation_builder.py`)
+    - `tree/` — Pattern matching (`code_tree.py`, `pattern_tree.py`, `state_machine.py`)
+    - `database/` — Word lookup and packaged data (`word_lookup.py`, `aruuz_nigar.db`, `kafiya_index.pkl`, `word_metadata.json`, `word_vazn_metadata.json`)
+    - `rhyme/` — Ghazal rhyme (`radeef.py`, `kafiya.py`, `kafiya_dict.py`, `text_utils.py`)
+    - `utils/` — Text/diacritics and alignment (`text.py`, `araab.py`, `aligner.py`, `meter_align.py`, `meter_summaries.py`)
+    - `meters.py`, `models.py` — Bahr definitions and data models
 - `nigar/` — Flask UI, API, launcher, and MCP server
-  - `app.py` — Flask application (Nigar web UI and `/api` routes)
-  - `launcher.py` — Starts Flask + MCP together
-  - `paths.py` — Resolves the repository root for source runs and desktop builds
-  - `web/` — Frontend
-    - `logging_config.py` — Flask logging setup for `debug.log` and `explain.log`
-    - `templates/` — `index.html` (scansion), `islah.html`, `kafiya.html` (qafiya dictionary UI)
-    - `api/` — JSON handlers (`scan.py`, `islah.py`, `meter_dominant.py`, `meter_distance.py`, `radeefkafiya.py`; discovery-based routing)
-    - `static/` — CSS, JS, fonts, images
-  - `mcp/` — MCP server (`aruuznigar.py`) for AI tool integration; see `nigar/mcp/README.md`
+    - `app.py` — Flask application (Nigar web UI and `/api` routes)
+    - `launcher.py` — Starts Flask + MCP together
+    - `paths.py` — Resolves the repository root for source runs and desktop builds
+    - `web/` — Frontend
+        - `logging_config.py` — Flask logging setup for `debug.log` and `explain.log`
+        - `templates/` — `index.html` (scansion), `islah.html`, `kafiya.html` (qafiya dictionary UI)
+        - `api/` — JSON handlers (`scan.py`, `islah.py`, `meter_dominant.py`, `meter_distance.py`, `radeefkafiya.py`; discovery-based routing)
+        - `static/` — CSS, JS, fonts, images
+    - `mcp/` — MCP server (`aruuznigar.py`) for AI tool integration; see `nigar/mcp/README.md`
 - Root wrappers, kept so existing commands, Docker, and desktop packaging still work
-  - `app.py` — Starts the Flask app from `nigar.app`
-  - `launcher.py` — Starts Flask + MCP from `nigar.launcher` (used by `aruuznigar.exe`, **Aruuz Nigar.app**, and recommended for local runs)
-  - `mcp/aruuznigar.py` — Starts the MCP server from `nigar.mcp`
-  - `serve_flask_mcp.py` — Alternate subprocess launcher for Flask + MCP
+    - `app.py` — Starts the Flask app from `nigar.app`
+    - `launcher.py` — Starts Flask + MCP from `nigar.launcher` (used by `aruuznigar.exe`, **Aruuz Nigar.app**, and recommended for local runs)
+    - `mcp/aruuznigar.py` — Starts the MCP server from `nigar.mcp`
+    - `serve_flask_mcp.py` — Alternate subprocess launcher for Flask + MCP
 - `docs/` — MkDocs content (`index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
 - `mkdocs/` — MkDocs config (`mkdocs.yml`), theme overrides, and `requirements-docs.txt`
 - `scripts/` — CLI and maintenance tools
-  - Scansion: `scan_poetry.py`, `scan_word.py`, `show_tree.py`
-  - Rhyme/qafiya: `check_kafiya.py`, `check_radeef.py`, `get_kafiya.py`, `build_words_index.py`
-  - Metadata: `build_word_metadata_json.py`, `build_word_vazn_json.py`
-  - Releases: `release.py`
+    - Scansion: `scan_poetry.py`, `scan_word.py`, `show_tree.py`
+    - Rhyme/qafiya: `check_kafiya.py`, `check_radeef.py`, `get_kafiya.py`, `build_words_index.py`
+    - Metadata: `build_word_metadata_json.py`, `build_word_vazn_json.py`
+    - Releases: `release.py`
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
 - Packaging and release
-  - `setup.py`, `MANIFEST.in`, `requirements.txt` — Library install and app dependencies
-  - `constraints-release.txt` — Pinned dependency versions for release builds
-  - `aruuznigar.spec`, `aruuznigar.ico` — PyInstaller build for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
-  - `docker-compose.yml`, `Dockerfile.main`, `docker-entrypoint-main.sh` — Container deployment
+    - `setup.py`, `MANIFEST.in`, `requirements.txt` — Library install and app dependencies
+    - `constraints-release.txt` — Pinned dependency versions for release builds
+    - `aruuznigar.spec`, `aruuznigar.ico` — PyInstaller build for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
+    - `docker-compose.yml`, `Dockerfile.main`, `docker-entrypoint-main.sh` — Container deployment
 - `.github/workflows/` — Release builds, PyPI publish, and docs deploy
 - `CONTRIBUTING.md` — setup, package boundary, tests, and pull-request notes
 
