@@ -6,16 +6,16 @@ for individual Urdu words, which is the foundation of the entire system.
 """
 
 import unittest
-from aruuz.scansion import (
-    length_one_scan,
-    length_two_scan,
-    length_three_scan,
-    length_four_scan,
+from aruuz.scansion.code_assignment import compute_scansion
+from aruuz.scansion.length_scanners import (
     length_five_scan,
-    compute_scansion,
+    length_four_scan,
+    length_one_scan,
+    length_three_scan,
+    length_two_scan,
     noon_ghunna,
-    contains_noon
 )
+from aruuz.scansion.word_analysis import contains_noon
 from aruuz.models import Words
 from aruuz.utils.araab import remove_araab
 

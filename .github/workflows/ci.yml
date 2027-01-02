@@ -53,7 +53,7 @@ jobs:
           import importlib.util
           from pathlib import Path
 
-          from aruuz.database import (
+          from aruuz.database.config import (
               get_db_path,
               get_kafiya_index_path,
               get_word_metadata_path,
@@ -81,11 +81,7 @@ jobs:
           if not results:
               raise SystemExit("scansion returned no results")
 
-          kafiya = KafiyaDict.load(
-              get_kafiya_index_path(),
-              metadata_path=get_word_metadata_path(),
-              vazn_metadata_path=get_word_vazn_metadata_path(),
-          )
+          kafiya = KafiyaDict.load()
           lookup = kafiya.lookup("دل")
           if not (lookup.exact or lookup.close or lookup.open):
               raise SystemExit("kafiya lookup returned no matches")

@@ -261,7 +261,7 @@ class KafiyaDict:
     @classmethod
     def load(
         cls,
-        pickle_path: str | Path,
+        pickle_path: str | Path | None = None,
         *,
         metadata_path: str | Path | None = None,
         vazn_metadata_path: str | Path | None = None,
@@ -269,24 +269,44 @@ class KafiyaDict:
     ) -> "KafiyaDict":
         """
         Load a KafiyaDict from a serialized suffix index file and optional metadata.
-        
-        Loads the index pickle at `pickle_path`, optionally loads word metadata and word-vazn metadata (resolving a default vazn metadata path when `vazn_metadata_path` is None), and returns a configured KafiyaDict instance.
-        
+
+        When `pickle_path` is omitted, the packaged index and metadata files are
+        used. `KAFIYA_INDEX_PATH`, `WORD_METADATA_PATH`, and
+        `WORD_VAZN_METADATA_PATH` override those packaged defaults.
+
+        When `pickle_path` is given, word metadata is loaded only if
+        `metadata_path` is provided. Vazn metadata still resolves automatically
+        when `vazn_metadata_path` is omitted.
+
         Parameters:
-            pickle_path (str | Path): Path to the pickle file containing the pre-built suffix index.
-            metadata_path (str | Path | None): Optional path to a JSON file with word metadata; if None, no word metadata is loaded.
-            vazn_metadata_path (str | Path | None): Optional path to a JSON file with word vazn metadata; if None, a candidate path is resolved automatically.
+            pickle_path (str | Path | None): Path to the pickle file containing the pre-built suffix index. If None, the packaged index is used.
+            metadata_path (str | Path | None): Optional path to a JSON file with word metadata. If None and `pickle_path` is also None, the packaged metadata file is used. If None and `pickle_path` is given, no word metadata is loaded.
+            vazn_metadata_path (str | Path | None): Optional path to a JSON file with word vazn metadata. If None, a default path is resolved automatically.
             max_per_bucket (Optional[int]): Default maximum number of matches to return per bucket when performing lookups.
-        
+
         Returns:
             KafiyaDict: An instance initialized with the loaded index and any loaded metadata.
         """
+        from aruuz.database.config import (
+            get_kafiya_index_path,
+            get_word_metadata_path,
+            get_word_vazn_metadata_path,
+        )
+
+        use_packaged_defaults = pickle_path is None
+        if pickle_path is None:
+            pickle_path = get_kafiya_index_path()
         pickle_path = Path(pickle_path)
         with open(pickle_path, "rb") as fh:
             index = pickle.load(fh)
+        if metadata_path is None and use_packaged_defaults:
+            metadata_path = get_word_metadata_path()
         word_metadata = cls._load_word_metadata(metadata_path)
         if vazn_metadata_path is None:
-            vazn_metadata_path = cls._resolve_word_vazn_metadata_path(pickle_path)
+            if use_packaged_defaults:
+                vazn_metadata_path = get_word_vazn_metadata_path()
+            else:
+                vazn_metadata_path = cls._resolve_word_vazn_metadata_path(pickle_path)
         word_vazn_metadata = cls._load_word_vazn_metadata(vazn_metadata_path)
         return cls(
             index,

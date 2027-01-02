@@ -24,7 +24,8 @@ if parent_dir not in sys.path:
 
 from typing import List, Optional
 from aruuz.models import Lines, scanPath, codeLocation, LineScansionResult, Words
-from aruuz.scansion import Scansion, is_vowel_plus_h, is_consonant_plus_consonant
+from aruuz.scansion import Scansion
+from aruuz.scansion.word_analysis import is_vowel_plus_h, is_consonant_plus_consonant
 from aruuz.tree.code_tree import CodeTree
 from aruuz.meters import (
     METERS,

@@ -218,7 +218,7 @@ class WordLookup:
         """
         logger.debug(f"[DEBUG] find_word() called with word: '{word.word}'")
         # Import here to avoid circular dependency with aruuz.scansion
-        from aruuz.scansion import compute_scansion
+        from aruuz.scansion.code_assignment import compute_scansion
         
         # Remove araab from search word (matching C#: Araab.removeAraab(wrd.word))
         search_word = remove_araab(word.word)

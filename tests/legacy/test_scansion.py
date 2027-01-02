@@ -7,23 +7,24 @@ Tests word code assignment methods with known words.
 import logging
 import unittest
 from unittest.mock import patch, MagicMock
-from aruuz.scansion import (
-    length_one_scan,
-    length_two_scan,
-    length_three_scan,
-    length_four_scan,
+from aruuz.scansion import Scansion
+from aruuz.scansion.code_assignment import compute_scansion
+from aruuz.scansion.deprecated import check_code_length, is_match
+from aruuz.scansion.length_scanners import (
     length_five_scan,
-    compute_scansion,
-    is_vowel_plus_h,
-    is_muarrab,
-    is_izafat,
-    is_consonant_plus_consonant,
-    locate_araab,
+    length_four_scan,
+    length_one_scan,
+    length_three_scan,
+    length_two_scan,
+)
+from aruuz.scansion.word_analysis import (
     contains_noon,
-    is_match,
-    check_code_length,
+    is_consonant_plus_consonant,
+    is_izafat,
+    is_muarrab,
+    is_vowel_plus_h,
+    locate_araab,
     remove_tashdid,
-    Scansion
 )
 from aruuz.models import Words, Lines, LineScansionResult
 

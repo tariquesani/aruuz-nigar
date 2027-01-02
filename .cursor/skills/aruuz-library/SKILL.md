@@ -50,15 +50,14 @@ aruuz-nigar/
 
 ## 3. Public API and encapsulation
 
-Supported consumer imports today include:
+Supported consumer imports:
 
 - `from aruuz.scansion import Scansion`
-- `from aruuz.models import Lines`
-- `from aruuz.rhyme.kafiya_dict import KafiyaDict`
+- `from aruuz.models import Lines, Words, LineScansionResult, LineScansionResultFuzzy`
 - `from aruuz.rhyme import check_radeef, check_kafiya`
-- `from aruuz.database import get_db_path, get_kafiya_index_path, get_word_metadata_path, get_word_vazn_metadata_path`
+- `from aruuz.rhyme.kafiya_dict import KafiyaDict, KafiyaResult, KafiyaMatch`
 
-Treat those modules and names as the public surface unless a task is explicitly redefining the API. Other modules (`tree`, syllabifier, scoring internals, length scanners, deprecated helpers) are internal even if some currently re-export symbols.
+Treat those modules and names as the public surface unless a task is explicitly redefining the API. `aruuz.database` has no public import surface. Path helpers stay internal; callers use `Scansion()` and `KafiyaDict.load()`. Other modules (`tree`, syllabifier, scoring internals, length scanners, deprecated helpers) are internal.
 
 - Define `__all__` on public modules.
 - Keep `__init__.py` limited to version, logging setup, and re-exports.

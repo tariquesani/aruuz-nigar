@@ -348,3 +348,11 @@ class Lines:
                 # This matches: if (wrd.length > 0) wordsList.Add(wrd);
                 if word.length > 0:
                     self.words_list.append(word)
+
+
+__all__ = [
+    "Lines",
+    "Words",
+    "LineScansionResult",
+    "LineScansionResultFuzzy",
+]
