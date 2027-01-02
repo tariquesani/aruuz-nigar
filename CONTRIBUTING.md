@@ -14,27 +14,13 @@ git clone https://github.com/tariquesani/aruuz-nigar.git
 cd aruuz-nigar/
 ```
 
-**Windows**
+Install [uv](https://docs.astral.sh/uv/), then:
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
-pip install --upgrade pip
-pip install -e .
-pip install -r requirements.txt
+uv sync
 ```
 
-**Linux / macOS**
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install --upgrade pip
-pip install -e .
-pip install -r requirements.txt
-```
-
-Run the app with `python launcher.py`. Library use starts from `aruuz.scansion.Scansion`. See [`README.md`](README.md) for ports and desktop builds.
+Run the app with `uv run python launcher.py`. Library use starts from `aruuz.scansion.Scansion`. See [`README.md`](README.md) for ports and desktop builds.
 
 ## Where changes go
 
@@ -69,14 +55,14 @@ Keep outside `aruuz/`:
 - presentation helpers such as taqti display and word notes
 - corpus JSON, runtime caches, and feedback logs
 
-`setup.py` packages `aruuz` and its subpackages, so any module placed under `aruuz/` is installed with the library. Desktop builds also bundle the whole `aruuz/` folder. Do not write runtime files into the package directory.
+`pyproject.toml` packages `aruuz` and its subpackages, so any module placed under `aruuz/` is installed with the library. Desktop builds also bundle the whole `aruuz/` folder. Do not write runtime files into the package directory.
 
 ## Tests
 
 After a scansion, meter, lookup, or rhyme change, run:
 
 ```bash
-pytest tests/test_canonical_sher_to_bahr_mapping.py tests/test_aligner.py tests/test_dual_five_letter_readings.py tests/test_prosodic_rules_once.py
+uv run pytest tests/test_canonical_sher_to_bahr_mapping.py tests/test_aligner.py tests/test_dual_five_letter_readings.py tests/test_prosodic_rules_once.py
 ```
 
 A passing canonical dominant bahr does not cover a dictionary-code change. If lookup codes moved, compare before/after codes as well.

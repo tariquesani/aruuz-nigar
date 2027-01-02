@@ -43,31 +43,17 @@ All downloads, including older versions, are on the [**Releases**](https://githu
    cd aruuz-nigar/
    ```
 
-  **Setup Virtual Environment**
+  **Install dependencies with uv**
 
-   **Windows:**
+   Install [uv](https://docs.astral.sh/uv/), then:
    ```bash
-   python -m venv venv
-   venv\Scripts\activate
-   pip install --upgrade pip
-   pip install -e .
-   pip install -r requirements.txt
-   ```
-
-   **Linux/Mac:**
-
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install --upgrade pip
-   pip install -e .
-   pip install -r requirements.txt
+   uv sync
    ```
 
   **Run Aruuz Nigar (web + MCP):**
 
    ```bash
-   python launcher.py
+   uv run python launcher.py
    ```
    This starts the Flask app at `http://127.0.0.1:5000` and the MCP server at `http://127.0.0.1:8765/sse` (same behavior as the Windows executable and the macOS app).
 
@@ -145,7 +131,7 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
     - Releases: `release.py`
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
 - Packaging and release
-    - `setup.py`, `MANIFEST.in`, `requirements.txt` — Library install and app dependencies
+    - `pyproject.toml`, `uv.lock`, `requirements.txt` — Library packaging, uv lockfile, and pip fallback for app dependencies
     - `constraints-release.txt` — Pinned dependency versions for release builds
     - `aruuznigar.spec`, `aruuznigar.ico` — PyInstaller build for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
     - `docker-compose.yml`, `Dockerfile.main`, `docker-entrypoint-main.sh` — Container deployment

@@ -1,4 +1,5 @@
-# Aruuz Python Dependencies
+# Pip fallback for Docker, release builds, and CI that still install with pip.
+# Local development uses uv: `uv sync` reads pyproject.toml and uv.lock.
 
 # Development/Testing dependencies
 pytest>=7.0.0

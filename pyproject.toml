@@ -1,0 +1,98 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aruuz"
+dynamic = ["version"]
+description = "Urdu poetry scansion, meter matching, and kafiya lookup"
+readme = { text = """
+# Aruuz
+
+Aruuz is a Python library for Urdu poetry scansion, meter matching, and kafiya lookup.
+
+```python
+from aruuz.scansion import Scansion
+from aruuz.models import Lines
+
+scanner = Scansion()
+scanner.add_line(Lines("نقش فریادی ہے کس کی شوخیِ تحریر کا"))
+results = scanner.scan_lines()
+```
+
+The package includes the lexicon database and kafiya dictionary data used by the engine.
+
+Project site: https://tariquesani.github.io/aruuz-nigar/
+""", content-type = "text/markdown" }
+authors = [{ name = "Dr. Tarique Sani" }]
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://tariquesani.github.io/aruuz-nigar/"
+Source = "https://github.com/tariquesani/aruuz-nigar"
+Issues = "https://github.com/tariquesani/aruuz-nigar/issues"
+
+[dependency-groups]
+nigar = [
+    "Flask>=2.3.0",
+    "gunicorn>=21.0.0",
+    "fastmcp",
+    "httpx",
+]
+dev = [
+    "pytest>=7.0.0",
+    "ruff",
+    "pyright",
+]
+
+[tool.uv]
+default-groups = ["dev", "nigar"]
+
+[tool.hatch.version]
+path = "aruuz/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aruuz"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"aruuz/py.typed" = "aruuz/py.typed"
+"aruuz/database/aruuz_nigar.db" = "aruuz/database/aruuz_nigar.db"
+"aruuz/database/kafiya_index.pkl" = "aruuz/database/kafiya_index.pkl"
+"aruuz/database/word_metadata.json" = "aruuz/database/word_metadata.json"
+"aruuz/database/word_vazn_metadata.json" = "aruuz/database/word_vazn_metadata.json"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = ["-v", "--strict-markers", "--tb=short"]
+markers = [
+    "taqti: Tests for taqti (syllabification/scansion) functionality",
+    "meters: Tests for meter patterns and matching",
+    "utils: Tests for utility functions",
+    "integration: Integration tests",
+    "unit: Unit tests",
+]
+
+[tool.ruff]
+target-version = "py312"
+src = ["aruuz", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+include = ["aruuz", "tests"]
+typeCheckingMode = "standard"

@@ -34,6 +34,6 @@ Keep outside `aruuz/`:
 - presentation helpers such as taqti display and word notes
 - corpus JSON, runtime caches, and feedback logs
 
-`setup.py` packages `aruuz` and its subpackages, so any module placed under `aruuz/` is installed with the library. Desktop builds also bundle the whole `aruuz/` folder.
+`pyproject.toml` packages `aruuz` and its subpackages, so any module placed under `aruuz/` is installed with the library. Desktop builds also bundle the whole `aruuz/` folder.
 
 Do not write runtime files into the package directory.
