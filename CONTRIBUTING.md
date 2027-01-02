@@ -3,7 +3,7 @@
 Thanks for helping with Aruuz Nigar. This project has two parts:
 
 - **Aruuz** — the installable Python library in `aruuz/`
-- **Nigar** — the Flask UI, API, launcher, and MCP server
+- **Nigar** — the Flask UI, API, launcher, and MCP server in `nigar/`
 
 Please keep those parts separate. Agent-specific rules also live in [`AGENTS.md`](AGENTS.md).
 
@@ -41,9 +41,10 @@ Run the app with `python launcher.py`. Library use starts from `aruuz.scansion.S
 | Change | Location |
 |---|---|
 | Scansion, meters, rhyme, dictionary lookup | `aruuz/` |
-| Flask routes and JSON API | `app.py`, `web/api/` |
-| HTML, CSS, JS, fonts, images | `web/` |
-| MCP server | `mcp/` |
+| Flask routes and JSON API | `nigar/app.py`, `nigar/web/api/` |
+| HTML, CSS, JS, fonts, images | `nigar/web/` |
+| MCP server | `nigar/mcp/` |
+| Compatibility wrappers | `app.py`, `launcher.py`, `mcp/aruuznigar.py` |
 | Engine tests | `tests/` |
 | User and developer docs | `docs/` |
 | Review notes | `reviews/` |

@@ -75,8 +75,12 @@ Please report any bugs using the [GitHub Issues](https://github.com/{repo}/issue
 
 
 def stage_mcpb(version: str, dest: Path) -> None:
-    """Copy mcp/ to dest and stamp the release version into its manifest."""
-    shutil.copytree(ROOT / "mcp", dest, ignore=shutil.ignore_patterns("__pycache__"))
+    """Copy nigar/mcp/ to dest and stamp the release version into its manifest."""
+    shutil.copytree(
+        ROOT / "nigar" / "mcp",
+        dest,
+        ignore=shutil.ignore_patterns("__pycache__", "__init__.py"),
+    )
     manifest_path = dest / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["version"] = version
@@ -173,7 +177,7 @@ def main() -> None:
     notes_cmd.add_argument("--repo", required=True)
     notes_cmd.add_argument("--output", type=Path, required=True)
 
-    mcpb_cmd = commands.add_parser("stage-mcpb", help="Stage a versioned copy of mcp/")
+    mcpb_cmd = commands.add_parser("stage-mcpb", help="Stage a versioned copy of nigar/mcp/")
     mcpb_cmd.add_argument("version")
     mcpb_cmd.add_argument("dest", type=Path)
 

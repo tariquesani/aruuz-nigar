@@ -29,7 +29,7 @@ Allowed in `aruuz/`:
 
 Keep outside `aruuz/`:
 
-- Flask/UI, Studio, brand assets, and HTML/JS/CSS
+- Flask/UI, Studio, brand assets, and HTML/JS/CSS in `nigar/`
 - corpus browsers, poet indexes, atlas views, and feedback forms
 - presentation helpers such as taqti display and word notes
 - corpus JSON, runtime caches, and feedback logs

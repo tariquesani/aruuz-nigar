@@ -36,7 +36,7 @@ The `Aruuz-Nigar.mcpb` bundle connects Claude Desktop to the running SSE server.
 To rebuild the bundle after changing `manifest.json`:
 
 ```powershell
-npx @anthropic-ai/mcpb pack mcp Aruuz-Nigar.mcpb
+npx @anthropic-ai/mcpb pack nigar/mcp Aruuz-Nigar.mcpb
 ```
 
 ## Bundled third-party binary

@@ -27,7 +27,7 @@ def _is_valid_keyword(keyword: str) -> bool:
 
 def get_api_handlers() -> dict[str, Callable]:
     """
-    Discover API modules in web/api/*.py (excluding __init__.py), load each,
+    Discover API modules in nigar/web/api/*.py (excluding __init__.py), load each,
     and return a map handler_key -> handle.
 
     Handler key = file stem (e.g. scan.py -> "scan", meter_dominant.py -> "meter_dominant").
@@ -43,7 +43,7 @@ def get_api_handlers() -> dict[str, Callable]:
         return _handlers_cache
 
     handlers: dict[str, Callable] = {}
-    current_package = __package__ or "web.api"
+    current_package = __package__ or "nigar.web.api"
     
     try:
         # Use pkgutil which works in both normal execution and PyInstaller

@@ -115,7 +115,7 @@ jobs:
       - name: Build app icon
         run: |
           set -euo pipefail
-          SRC="web/static/img/android-chrome-512x512.png"
+          SRC="nigar/web/static/img/android-chrome-512x512.png"
           ICONSET="aruuznigar.iconset"
           rm -rf "$ICONSET"
           mkdir -p "$ICONSET"
