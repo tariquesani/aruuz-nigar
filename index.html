@@ -292,14 +292,16 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 <p>Shorter input is less reliable. Give atleast four shers for relaible answers. The dataset used will soon be made public</p>
 <h2 id="project-structure">Project Structure</h2>
 <ul>
-<li><code>aruuz/</code> — Core Python library (scansion, meters, rhyme, trees)</li>
+<li><code>aruuz/</code> — Core Python library (scansion, meters, rhyme, trees)<ul>
 <li><code>scansion/</code> — Scansion engine (<code>core.py</code>, word analysis/assignment, length scanners, meter matching, prosodic rules, scoring, <code>explanation_builder.py</code>)</li>
 <li><code>tree/</code> — Pattern matching (<code>code_tree.py</code>, <code>pattern_tree.py</code>, <code>state_machine.py</code>)</li>
 <li><code>database/</code> — Word lookup and packaged data (<code>word_lookup.py</code>, <code>aruuz_nigar.db</code>, <code>kafiya_index.pkl</code>, <code>word_metadata.json</code>, <code>word_vazn_metadata.json</code>)</li>
 <li><code>rhyme/</code> — Ghazal rhyme (<code>radeef.py</code>, <code>kafiya.py</code>, <code>kafiya_dict.py</code>, <code>text_utils.py</code>)</li>
 <li><code>utils/</code> — Text/diacritics and alignment (<code>text.py</code>, <code>araab.py</code>, <code>aligner.py</code>, <code>meter_align.py</code>, <code>meter_summaries.py</code>)</li>
 <li><code>meters.py</code>, <code>models.py</code> — Bahr definitions and data models</li>
-<li><code>nigar/</code> — Flask UI, API, launcher, and MCP server</li>
+</ul>
+</li>
+<li><code>nigar/</code> — Flask UI, API, launcher, and MCP server<ul>
 <li><code>app.py</code> — Flask application (Nigar web UI and <code>/api</code> routes)</li>
 <li><code>launcher.py</code> — Starts Flask + MCP together</li>
 <li><code>paths.py</code> — Resolves the repository root for source runs and desktop builds</li>
@@ -311,24 +313,32 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 </ul>
 </li>
 <li><code>mcp/</code> — MCP server (<code>aruuznigar.py</code>) for AI tool integration; see <code>nigar/mcp/README.md</code></li>
-<li>Root wrappers, kept so existing commands, Docker, and desktop packaging still work</li>
+</ul>
+</li>
+<li>Root wrappers, kept so existing commands, Docker, and desktop packaging still work<ul>
 <li><code>app.py</code> — Starts the Flask app from <code>nigar.app</code></li>
 <li><code>launcher.py</code> — Starts Flask + MCP from <code>nigar.launcher</code> (used by <code>aruuznigar.exe</code>, <strong>Aruuz Nigar.app</strong>, and recommended for local runs)</li>
 <li><code>mcp/aruuznigar.py</code> — Starts the MCP server from <code>nigar.mcp</code></li>
 <li><code>serve_flask_mcp.py</code> — Alternate subprocess launcher for Flask + MCP</li>
+</ul>
+</li>
 <li><code>docs/</code> — MkDocs content (<code>index.md</code>, <code>CHANGELOG.md</code>, <code>guides/</code>, <code>api/openapi.yml</code>)</li>
 <li><code>mkdocs/</code> — MkDocs config (<code>mkdocs.yml</code>), theme overrides, and <code>requirements-docs.txt</code></li>
-<li><code>scripts/</code> — CLI and maintenance tools</li>
+<li><code>scripts/</code> — CLI and maintenance tools<ul>
 <li>Scansion: <code>scan_poetry.py</code>, <code>scan_word.py</code>, <code>show_tree.py</code></li>
 <li>Rhyme/qafiya: <code>check_kafiya.py</code>, <code>check_radeef.py</code>, <code>get_kafiya.py</code>, <code>build_words_index.py</code></li>
 <li>Metadata: <code>build_word_metadata_json.py</code>, <code>build_word_vazn_json.py</code></li>
 <li>Releases: <code>release.py</code></li>
+</ul>
+</li>
 <li><code>tests/</code> — <code>test_canonical_sher_to_bahr_mapping.py</code>, <code>test_aligner.py</code>, <code>legacy/</code> (older suites)</li>
-<li>Packaging and release</li>
+<li>Packaging and release<ul>
 <li><code>setup.py</code>, <code>MANIFEST.in</code>, <code>requirements.txt</code> — Library install and app dependencies</li>
 <li><code>constraints-release.txt</code> — Pinned dependency versions for release builds</li>
 <li><code>aruuznigar.spec</code>, <code>aruuznigar.ico</code> — PyInstaller build for Windows <code>aruuznigar.exe</code> and the macOS <strong>Aruuz Nigar.app</strong></li>
 <li><code>docker-compose.yml</code>, <code>Dockerfile.main</code>, <code>docker-entrypoint-main.sh</code> — Container deployment</li>
+</ul>
+</li>
 <li><code>.github/workflows/</code> — Release builds, PyPI publish, and docs deploy</li>
 <li><code>CONTRIBUTING.md</code> — setup, package boundary, tests, and pull-request notes</li>
 </ul>
@@ -435,5 +445,5 @@ If you encounter issues, please report them using <a href="https://github.com/ta
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2027-01-02 06:21:08.646131+00:00
+Build Date UTC : 2027-01-02 06:27:59.194551+00:00
 -->
