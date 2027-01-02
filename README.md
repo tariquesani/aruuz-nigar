@@ -139,7 +139,8 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
   - Metadata: `build_word_metadata_json.py`, `build_word_vazn_json.py`
   - Releases: `release.py`
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
-- `docs/` — MkDocs site (`overrides/`, `index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
+- `docs/` — MkDocs content (`index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
+- `mkdocs/` — MkDocs config, theme overrides, and docs build requirements
 - `CONTRIBUTING.md` — setup, package boundary, tests, and pull-request notes
 - `docker-compose.yml`, `Dockerfile.main`, `Dockerfile.release` — Container deployment
 - `aruuznigar.spec` — PyInstaller spec for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
@@ -148,7 +149,7 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
 - `setup.py`, `requirements.txt` — Package install and dependencies
 - `constraints-release.txt` — Pinned dependency versions for release builds
 - `.github/workflows/docs.yml` — GitHub Action that deploys the docs site when a stable release is published
-- `docs/requirements-docs.txt` — Pinned dependencies for the docs site
+- `mkdocs/requirements-docs.txt` — Pinned dependencies for the docs site
 
 
 ## Notes
