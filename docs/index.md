@@ -71,7 +71,7 @@ All downloads, including older versions, are on the [**Releases**](https://githu
    ```
    This starts the Flask app at `http://127.0.0.1:5000` and the MCP server at `http://127.0.0.1:8765/sse` (same behavior as the Windows executable and the macOS app).
 
-   For development you can run services separately: `python app.py` for the web UI only, and `python mcp/aruuznigar.py` for MCP after Flask is up. See `mcp/README.md` for the FastMCP dev inspector workflow.
+   For development you can run services separately: `python app.py` for the web UI only, and `python mcp/aruuznigar.py` for MCP after Flask is up. See `nigar/mcp/README.md` for the FastMCP dev inspector workflow.
 
   **Docker (optional):**
 
@@ -121,22 +121,25 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
   - `rhyme/` — Ghazal rhyme (`radeef.py`, `kafiya.py`, `kafiya_dict.py`, `text_utils.py`)
   - `utils/` — Text/diacritics and alignment (`text.py`, `araab.py`, `aligner.py`, `meter_align.py`, `meter_summaries.py`)
   - `meters.py`, `models.py` — Bahr definitions and data models
-- `app.py` — Flask application (Nigar web UI and `/api` routes)
-- `launcher.py` — Starts Flask + MCP together (used by `aruuznigar.exe`, **Aruuz Nigar.app**, and recommended for local runs)
+- `nigar/` — Flask UI, API, launcher, and MCP server
+  - `app.py` — Flask application (Nigar web UI and `/api` routes)
+  - `launcher.py` — Starts Flask + MCP together
+  - `web/` — Frontend
+    - `logging_config.py` — Flask logging setup for `debug.log` and `explain.log`
+    - `templates/` — `index.html` (scansion), `islah.html`, `kafiya.html` (qafiya dictionary UI)
+    - `api/` — JSON handlers (`scan.py`, `islah.py`, `meter_dominant.py`, `meter_distance.py`, `radeefkafiya.py`; discovery-based routing)
+    - `static/` — CSS, JS, fonts, images
+  - `mcp/` — MCP server (`aruuznigar.py`) for AI tool integration; see `nigar/mcp/README.md`
+- `app.py`, `launcher.py`, `mcp/aruuznigar.py` — Thin root wrappers for existing commands, Docker, and desktop packaging
 - `serve_flask_mcp.py` — Alternate subprocess launcher for Flask + MCP
-- `mcp/` — MCP server (`aruuznigar.py`) for AI tool integration; see `mcp/README.md`
-- `web/` — Frontend
-  - `logging_config.py` — Flask logging setup for `debug.log` and `explain.log`
-  - `templates/` — `index.html` (scansion), `islah.html`, `kafiya.html` (qafiya dictionary UI)
-  - `api/` — JSON handlers (`scan.py`, `islah.py`, `meter_dominant.py`, `meter_distance.py`, `radeefkafiya.py`; discovery-based routing)
-  - `static/` — CSS, JS, fonts, images
 - `scripts/` — CLI and maintenance tools
   - Scansion: `scan_poetry.py`, `scan_word.py`, `show_tree.py`
   - Rhyme/qafiya: `check_kafiya.py`, `check_radeef.py`, `get_kafiya.py`, `build_words_index.py`
   - Metadata: `build_word_metadata_json.py`, `build_word_vazn_json.py`
   - Releases: `release.py`
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
-- `docs/` — MkDocs site (`index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
+- `docs/` — MkDocs content (`index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
+- `mkdocs/` — MkDocs config, theme overrides, and docs build requirements
 - `docker-compose.yml`, `Dockerfile.main`, `Dockerfile.release` — Container deployment
 - `aruuznigar.spec` — PyInstaller spec for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
 - `.github/workflows/release.yml` — GitHub Action that builds the Windows and macOS apps and the MCP bundle for each release
@@ -144,7 +147,7 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
 - `setup.py`, `requirements.txt` — Package install and dependencies
 - `constraints-release.txt` — Pinned dependency versions for release builds
 - `.github/workflows/docs.yml` — GitHub Action that deploys the docs site when a stable release is published
-- `requirements-docs.txt` — Pinned dependencies for the docs site
+- `mkdocs/requirements-docs.txt` — Pinned dependencies for the docs site
 
 
 ## Notes

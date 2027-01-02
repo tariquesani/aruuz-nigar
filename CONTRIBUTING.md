@@ -3,7 +3,7 @@
 Thanks for helping with Aruuz Nigar. This project has two parts:
 
 - **Aruuz** — the installable Python library in `aruuz/`
-- **Nigar** — the Flask UI, API, launcher, and MCP server
+- **Nigar** — the Flask UI, API, launcher, and MCP server in `nigar/`
 
 Please keep those parts separate. Agent-specific rules also live in [`AGENTS.md`](AGENTS.md).
 
@@ -41,14 +41,15 @@ Run the app with `python launcher.py`. Library use starts from `aruuz.scansion.S
 | Change | Location |
 |---|---|
 | Scansion, meters, rhyme, dictionary lookup | `aruuz/` |
-| Flask routes and JSON API | `app.py`, `web/api/` |
-| HTML, CSS, JS, fonts, images | `web/` |
-| MCP server | `mcp/` |
+| Flask routes and JSON API | `nigar/app.py`, `nigar/web/api/` |
+| HTML, CSS, JS, fonts, images | `nigar/web/` |
+| MCP server | `nigar/mcp/` |
+| Compatibility wrappers | `app.py`, `launcher.py`, `mcp/aruuznigar.py` |
 | Engine tests | `tests/` |
-| User and developer docs | `docs/` |
+| User and developer docs | `docs/` for content; `mkdocs/` for config, overrides, and docs requirements |
 | Review notes | `reviews/` |
 
-`docs/` is the MkDocs site. `reviews/` is for review notes and is not published unless that is the intent.
+`docs/` is the MkDocs content. Config, theme overrides, and docs requirements live in `mkdocs/`. `reviews/` is for review notes and is not published unless that is the intent.
 
 ## Package boundary
 

@@ -58,8 +58,8 @@ jobs:
       - name: Check docs build
         run: |
           python -m venv "$RUNNER_TEMP/docs-venv"
-          "$RUNNER_TEMP/docs-venv/bin/python" -m pip install -r requirements-docs.txt
-          "$RUNNER_TEMP/docs-venv/bin/python" -m mkdocs build -f mkdocs.yml -d "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/docs-venv/bin/python" -m pip install -r mkdocs/requirements-docs.txt
+          "$RUNNER_TEMP/docs-venv/bin/python" -m mkdocs build -f mkdocs/mkdocs.yml -d "$RUNNER_TEMP/site"
 
   windows:
     needs: validate
@@ -115,7 +115,7 @@ jobs:
       - name: Build app icon
         run: |
           set -euo pipefail
-          SRC="web/static/img/android-chrome-512x512.png"
+          SRC="nigar/web/static/img/android-chrome-512x512.png"
           ICONSET="aruuznigar.iconset"
           rm -rf "$ICONSET"
           mkdir -p "$ICONSET"

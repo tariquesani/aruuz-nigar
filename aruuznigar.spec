@@ -7,7 +7,7 @@
 # Windows: onefile console executable (aruuznigar.exe)
 # macOS: windowed onefile wrapped as "Aruuz Nigar.app"
 #        Requires aruuznigar.icns beside this file. The macOS workflow
-#        builds that icon from web/static/img/android-chrome-512x512.png.
+#        builds that icon from nigar/web/static/img/android-chrome-512x512.png.
 
 import os
 import sys
@@ -30,10 +30,10 @@ _mcp_hiddenimports = (
 # fastmcp reads __version__ via importlib.metadata at import time
 _mcp_datas = copy_metadata("fastmcp", recursive=True) + copy_metadata("mcp")
 
-# web.api discovers its routes at runtime, so every module must be bundled.
+# nigar.web.api discovers its routes at runtime, so every module must be bundled.
 _api_hiddenimports = [
-    f"web.api.{name[:-3]}"
-    for name in sorted(os.listdir(os.path.join(SPECPATH, "web", "api")))
+    f"nigar.web.api.{name[:-3]}"
+    for name in sorted(os.listdir(os.path.join(SPECPATH, "nigar", "web", "api")))
     if name.endswith(".py") and name != "__init__.py"
 ]
 
@@ -45,7 +45,7 @@ def _bundled(relative):
     Source and destination for PyInstaller datas.
 
     Dest is a directory inside the bundle. For a file, that is its parent
-    folder (e.g. mcp/aruuznigar.py -> mcp). For a folder, dest matches source.
+    folder (e.g. nigar/mcp/aruuznigar.py -> nigar/mcp). For a folder, dest matches source.
     """
     path = os.path.join(*relative.split("/"))
     if os.path.isfile(path):
@@ -59,10 +59,10 @@ a = Analysis(
     pathex=[],
     binaries=[],
     datas=[
-        _bundled("web/templates"),
-        _bundled("web/static"),
+        _bundled("nigar/web/templates"),
+        _bundled("nigar/web/static"),
         _bundled("aruuz"),
-        _bundled("mcp/aruuznigar.py"),
+        _bundled("nigar/mcp/aruuznigar.py"),
     ]
     + _mcp_datas,
     hiddenimports=[
@@ -79,7 +79,9 @@ a = Analysis(
         "sse_starlette",
         "pydantic",
         "pydantic_core",
-        "web.logging_config",
+        "nigar.web.logging_config",
+        "nigar.app",
+        "nigar.launcher",
     ]
     + _api_hiddenimports
     + _mcp_hiddenimports,
@@ -97,7 +99,7 @@ if sys.platform == "darwin":
     if not os.path.isfile(_icns):
         raise SystemExit(
             "Missing aruuznigar.icns next to aruuznigar.spec. "
-            "Generate it from web/static/img/android-chrome-512x512.png "
+            "Generate it from nigar/web/static/img/android-chrome-512x512.png "
             "before building on macOS."
         )
 

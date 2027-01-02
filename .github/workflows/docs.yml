@@ -32,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements-docs.txt
+          python -m pip install -r mkdocs/requirements-docs.txt
 
       - name: Configure Git
         run: |
@@ -40,4 +40,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Deploy to GitHub Pages
-        run: mkdocs gh-deploy -f mkdocs.yml -m "Deploy docs from $GITHUB_REF_NAME ({sha})"
+        run: mkdocs gh-deploy -f mkdocs/mkdocs.yml -m "Deploy docs from $GITHUB_REF_NAME ({sha})"

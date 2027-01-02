@@ -41,3 +41,12 @@ def test_stage_mcpb_stamps_version(tmp_path):
     manifest = json.loads((dest / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["version"] == "1.3.0"
     assert (dest / manifest["server"]["entry_point"]).is_file()
+
+
+def test_smoke_api_modules_are_present():
+    modules = [
+        module
+        for module in sorted((release.ROOT / "nigar" / "web" / "api").glob("*.py"))
+        if module.name != "__init__.py"
+    ]
+    assert modules
