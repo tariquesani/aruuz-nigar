@@ -2,6 +2,9 @@ site_name: Aruuz Nigar
 site_description: Conceptual and technical documentation for the Aruuz Nigar Urdu poetry scansion engine
 site_url: https://tariquesani.github.io/aruuz-nigar/
 
+docs_dir: .
+site_dir: ../site
+
 theme:
   name: mkdocs
   logo: img/aruuznigar.svg # SVG logo

@@ -43,7 +43,7 @@ Use today's date. Write for users of the app, group related commits, and leave o
 
 - `python scripts/release.py version <version>`
 - `python -m pytest tests --ignore=tests/legacy`
-- `python -m mkdocs build -f mkdocs.yml -d <temp dir>` using the dependencies in `requirements-docs.txt`.
+- `python -m mkdocs build -f docs/mkdocs.yml -d <temp dir>` using the dependencies in `docs/requirements-docs.txt`.
 
 If validation fails, report it and stop.
 

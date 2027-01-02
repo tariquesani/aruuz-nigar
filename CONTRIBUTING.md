@@ -46,10 +46,10 @@ Run the app with `python launcher.py`. Library use starts from `aruuz.scansion.S
 | MCP server | `nigar/mcp/` |
 | Compatibility wrappers | `app.py`, `launcher.py`, `mcp/aruuznigar.py` |
 | Engine tests | `tests/` |
-| User and developer docs | `docs/` |
+| User and developer docs | `docs/` (`mkdocs.yml`, `overrides/`, Markdown) |
 | Review notes | `reviews/` |
 
-`docs/` is the MkDocs site. `reviews/` is for review notes and is not published unless that is the intent.
+`docs/` is the MkDocs site, including `mkdocs.yml` and `overrides/`. `reviews/` is for review notes and is not published unless that is the intent.
 
 ## Package boundary
 
