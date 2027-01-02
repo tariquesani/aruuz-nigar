@@ -41,3 +41,9 @@ class TestPublicApi(unittest.TestCase):
         self.assertEqual(list(database.__all__), [])
         self.assertFalse(hasattr(database, "get_db_path"))
         self.assertFalse(hasattr(database, "WordLookup"))
+
+    def test_tree_has_no_public_exports(self):
+        tree = importlib.import_module("aruuz.tree")
+        self.assertEqual(list(tree.__all__), [])
+        self.assertFalse(hasattr(tree, "CodeTree"))
+        self.assertFalse(hasattr(tree, "PatternTree"))
