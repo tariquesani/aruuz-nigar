@@ -1,0 +1,101 @@
+# Pull-request and branch checks for the uv project.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - refactor/aruuz-library
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: latest-known
+          require-checksums: true
+          enable-cache: true
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install the project
+        run: uv sync --locked
+
+      - name: Run engine tests
+        run: uv run pytest tests --ignore=tests/legacy
+
+      - name: Build wheel and sdist
+        run: uv build --no-sources
+
+      - name: Smoke test the wheel
+        run: |
+          uv venv "$RUNNER_TEMP/wheel-venv"
+          uv pip install --python "$RUNNER_TEMP/wheel-venv/bin/python" dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-venv/bin/python" - <<'PY'
+          import importlib.util
+          from pathlib import Path
+
+          from aruuz.database import (
+              get_db_path,
+              get_kafiya_index_path,
+              get_word_metadata_path,
+              get_word_vazn_metadata_path,
+          )
+          from aruuz.models import Lines
+          from aruuz.rhyme.kafiya_dict import KafiyaDict
+          from aruuz.scansion import Scansion
+
+          if importlib.util.find_spec("tests") is not None:
+              raise SystemExit("wheel installed a top-level tests package")
+
+          for path in (
+              get_db_path(),
+              get_kafiya_index_path(),
+              get_word_metadata_path(),
+              get_word_vazn_metadata_path(),
+          ):
+              if not Path(path).is_file():
+                  raise SystemExit(f"missing packaged data file: {path}")
+
+          scanner = Scansion()
+          scanner.add_line(Lines("نقش فریادی ہے کس کی شوخیِ تحریر کا"))
+          results = scanner.scan_lines()
+          if not results:
+              raise SystemExit("scansion returned no results")
+
+          kafiya = KafiyaDict.load(
+              get_kafiya_index_path(),
+              metadata_path=get_word_metadata_path(),
+              vazn_metadata_path=get_word_vazn_metadata_path(),
+          )
+          lookup = kafiya.lookup("دل")
+          if not (lookup.exact or lookup.close or lookup.open):
+              raise SystemExit("kafiya lookup returned no matches")
+
+          if Path("logs").exists():
+              raise SystemExit("library scan created a logs directory")
+          PY
+
+      - name: Check docs build
+        run: |
+          uv venv "$RUNNER_TEMP/docs-venv"
+          uv pip install --python "$RUNNER_TEMP/docs-venv/bin/python" -r mkdocs/requirements-docs.txt
+          "$RUNNER_TEMP/docs-venv/bin/mkdocs" build -f mkdocs/mkdocs.yml -d "$RUNNER_TEMP/site"
