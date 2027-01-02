@@ -84,6 +84,23 @@ class MeterMatcher:
         # Call tree.find_meter() to get scanPath results
         return tree.find_meter(meters)
     
+    def prepare_line(self, line: 'Lines') -> None:
+        """
+        Assign codes to every word and apply the prosodic rules.
+
+        Each rule runs at most once per line, so a line that is scanned again
+        (e.g. by get_scansion(), which matches lines and then rescans the poem
+        for the dominant bahr) keeps its single-pass codes.
+        """
+        for word in line.words_list:
+            self.code_assigner.assign_code_to_word(word)
+        # Al -> Izafat -> Ataf -> Word Grafting -> Final Vowel Weakening
+        ProsodicRules.process_al_prefix(line)
+        ProsodicRules.process_izafat(line)
+        ProsodicRules.process_ataf(line)
+        ProsodicRules.process_word_grafting(line)
+        ProsodicRules.process_final_vowel_weakening(line)
+
     def match_line_to_meters(self, line: 'Lines', line_index: int) -> List['LineScansionResult']:
         """
         Process a single line and return possible scan outputs using tree-based matching.
@@ -105,19 +122,8 @@ class MeterMatcher:
         
         results: List[LineScansionResult] = []
         
-        # Step 1: Assign codes to all words (needed for tree building)
-        for word in line.words_list:
-            self.code_assigner.assign_code_to_word(word)
-        
-        # Step 1.5-1.8: Apply prosodic rules (Al → Izafat → Ataf → Word Grafting -> Final Vowel Weakening)
-        # Each rule runs at most once per line, so a line that is scanned again
-        # (e.g. by get_scansion(), which matches lines and then rescans the poem
-        # for the dominant bahr) keeps its single-pass codes.
-        ProsodicRules.process_al_prefix(line)
-        ProsodicRules.process_izafat(line)
-        ProsodicRules.process_ataf(line)
-        ProsodicRules.process_word_grafting(line)
-        ProsodicRules.process_final_vowel_weakening(line)
+        # Step 1: Assign codes to all words and apply prosodic rules
+        self.prepare_line(line)
         
         # Step 2: Use tree-based match_meters() to get matching scanPaths
         # match_meters() handles tree building, pattern matching, and meter filtering
