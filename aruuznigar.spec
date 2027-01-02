@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 # pyinstaller spec file for Aruuz Nigar
-# Run with: pyinstaller --clean --noconfirm aruuznigar.spec
+# Run with: uv sync --group desktop, then uv run pyinstaller --clean --noconfirm aruuznigar.spec
 # Releases are built by .github/workflows/release.yml.
 # Set ARUUZ_NIGAR_VERSION to stamp the macOS bundle version.
 #

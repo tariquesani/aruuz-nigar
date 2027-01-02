@@ -84,7 +84,7 @@ Treat those modules and names as the public surface unless a task is explicitly 
 - Put tests in `tests/`.
 - Keep engine accuracy tests passing. A canonical bahr match does not cover a dictionary-code change.
 - Add public-surface tests that import the supported consumer paths above.
-- Current CI runs `pytest tests --ignore=tests/legacy`.
+- CI runs `uv run pytest tests --ignore=tests/legacy`.
 - Write Google-style docstrings on public modules, classes, and functions: parameters, returns, and raised errors.
 - Do not change meter matching, dictionary codes, or rhyme results as a side effect of packaging, typing, or layout work.
 

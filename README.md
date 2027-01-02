@@ -125,7 +125,7 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
     - `mcp/aruuznigar.py` — Starts the MCP server from `nigar.mcp`
     - `serve_flask_mcp.py` — Alternate subprocess launcher for Flask + MCP
 - `docs/` — MkDocs content (`index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
-- `mkdocs/` — MkDocs config (`mkdocs.yml`), theme overrides, and `requirements-docs.txt`
+- `mkdocs/` — MkDocs config (`mkdocs.yml`), theme overrides, and a pip fallback `requirements-docs.txt`
 - `scripts/` — CLI and maintenance tools
     - Scansion: `scan_poetry.py`, `scan_word.py`, `show_tree.py`
     - Rhyme/qafiya: `check_kafiya.py`, `check_radeef.py`, `get_kafiya.py`, `build_words_index.py`
@@ -134,10 +134,10 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
 - Packaging and release
     - `pyproject.toml`, `uv.lock`, `requirements.txt` — Library packaging, uv lockfile, and pip fallback for app dependencies
-    - `constraints-release.txt` — Pinned dependency versions for release builds
+    - `constraints-release.txt` — Previous pip pins for release builds; CI now uses `uv.lock`
     - `aruuznigar.spec`, `aruuznigar.ico` — PyInstaller build for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
     - `docker-compose.yml`, `Dockerfile.main`, `docker-entrypoint-main.sh` — Container deployment
-- `.github/workflows/` — Release builds, PyPI publish, and docs deploy
+- `.github/workflows/` — CI, release builds, PyPI publish, and docs deploy
 - `CONTRIBUTING.md` — setup, package boundary, tests, and pull-request notes
 
 

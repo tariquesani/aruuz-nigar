@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This skill ends at a draft GitHub release. Never publish the release; the user does that.
 
-Use the repo's `.venv` Python if it exists, otherwise `python`.
+Use `uv run` for Python commands. Run `uv sync` first if `.venv` is missing.
 
 ## 1. Check the repository
 
@@ -41,9 +41,9 @@ Use today's date. Write for users of the app, group related commits, and leave o
 
 ## 4. Validate
 
-- `python scripts/release.py version <version>`
-- `python -m pytest tests --ignore=tests/legacy`
-- `python -m mkdocs build -f mkdocs/mkdocs.yml -d <temp dir>` using the dependencies in `mkdocs/requirements-docs.txt`.
+- `uv run python scripts/release.py version <version>`
+- `uv run pytest tests --ignore=tests/legacy`
+- `uv sync --group docs`, then `uv run python -m mkdocs build -f mkdocs/mkdocs.yml -d <temp dir>`
 
 If validation fails, report it and stop.
 

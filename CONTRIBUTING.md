@@ -22,6 +22,13 @@ uv sync
 
 Run the app with `uv run python launcher.py`. Library use starts from `aruuz.scansion.Scansion`. See [`README.md`](README.md) for ports and desktop builds.
 
+Build the docs with the `docs` group:
+
+```bash
+uv sync --group docs
+uv run python -m mkdocs build -f mkdocs/mkdocs.yml
+```
+
 ## Where changes go
 
 | Change | Location |
@@ -32,10 +39,10 @@ Run the app with `uv run python launcher.py`. Library use starts from `aruuz.sca
 | MCP server | `nigar/mcp/` |
 | Compatibility wrappers | `app.py`, `launcher.py`, `mcp/aruuznigar.py` |
 | Engine tests | `tests/` |
-| User and developer docs | `docs/` for content; `mkdocs/` for config, overrides, and docs requirements |
+| User and developer docs | `docs/` for content; `mkdocs/` for config and theme overrides |
 | Review notes | `reviews/` |
 
-`docs/` is the MkDocs content. Config, theme overrides, and docs requirements live in `mkdocs/`. `reviews/` is for review notes and is not published unless that is the intent.
+`docs/` is the MkDocs content. Config and theme overrides live in `mkdocs/`. Docs dependencies are the uv `docs` group in `pyproject.toml`. `reviews/` is for review notes and is not published unless that is the intent.
 
 ## Package boundary
 
