@@ -17,7 +17,7 @@ from web.api import get_api_handlers, is_valid_keyword
 from aruuz.models import Lines
 from aruuz.rhyme.kafiya_dict import KafiyaDict
 from aruuz.scansion import Scansion
-from aruuz.utils.logging_config import setup_logging, silence_console_logging
+from web.logging_config import setup_logging, silence_console_logging
 
 # Configure logging. Keep the Flask console quiet, matching earlier library
 # import behavior, while still writing application log files.

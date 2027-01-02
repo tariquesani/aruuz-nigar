@@ -79,6 +79,7 @@ a = Analysis(
         "sse_starlette",
         "pydantic",
         "pydantic_core",
+        "web.logging_config",
     ]
     + _api_hiddenimports
     + _mcp_hiddenimports,

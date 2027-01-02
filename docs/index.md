@@ -119,13 +119,14 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
   - `tree/` — Pattern matching (`code_tree.py`, `pattern_tree.py`, `state_machine.py`)
   - `database/` — Word lookup and packaged data (`word_lookup.py`, `aruuz_nigar.db`, `kafiya_index.pkl`, `word_metadata.json`, `word_vazn_metadata.json`)
   - `rhyme/` — Ghazal rhyme (`radeef.py`, `kafiya.py`, `kafiya_dict.py`, `text_utils.py`)
-  - `utils/` — Text/diacritics, logging, alignment (`text.py`, `araab.py`, `aligner.py`, `meter_align.py`, `meter_summaries.py`, `logging_config.py`)
+  - `utils/` — Text/diacritics and alignment (`text.py`, `araab.py`, `aligner.py`, `meter_align.py`, `meter_summaries.py`)
   - `meters.py`, `models.py` — Bahr definitions and data models
 - `app.py` — Flask application (Nigar web UI and `/api` routes)
 - `launcher.py` — Starts Flask + MCP together (used by `aruuznigar.exe`, **Aruuz Nigar.app**, and recommended for local runs)
 - `serve_flask_mcp.py` — Alternate subprocess launcher for Flask + MCP
 - `mcp/` — MCP server (`aruuznigar.py`) for AI tool integration; see `mcp/README.md`
 - `web/` — Frontend
+  - `logging_config.py` — Flask logging setup for `debug.log` and `explain.log`
   - `templates/` — `index.html` (scansion), `islah.html`, `kafiya.html` (qafiya dictionary UI)
   - `api/` — JSON handlers (`scan.py`, `islah.py`, `meter_dominant.py`, `meter_distance.py`, `radeefkafiya.py`; discovery-based routing)
   - `static/` — CSS, JS, fonts, images

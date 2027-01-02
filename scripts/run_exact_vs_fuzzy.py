@@ -25,11 +25,6 @@ parent_dir = os.path.dirname(script_dir)
 if parent_dir not in sys.path:
     sys.path.insert(0, parent_dir)
 
-from aruuz.utils.logging_config import silence_console_logging, silence_file_logging
-
-silence_console_logging()
-silence_file_logging()
-
 from typing import Any, Dict, List, Optional, Tuple
 
 from aruuz.models import Lines, LineScansionResult, LineScansionResultFuzzy

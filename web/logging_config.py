@@ -1,8 +1,8 @@
 """
 Logging Configuration Helper
 
-Provides centralized logging configuration for the application.
-Can be imported and called from anywhere to set up logging.
+Provides centralized logging configuration for the Nigar Flask application.
+Can be imported and called from the application entry point to set up logging.
 """
 
 import logging
