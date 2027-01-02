@@ -59,7 +59,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/docs-venv"
           "$RUNNER_TEMP/docs-venv/bin/python" -m pip install -r docs/requirements-docs.txt
-          "$RUNNER_TEMP/docs-venv/bin/python" -m mkdocs build -f docs/mkdocs.yml -d "$RUNNER_TEMP/site"
+          "$RUNNER_TEMP/docs-venv/bin/python" -m mkdocs build -f mkdocs.yml -d "$RUNNER_TEMP/site"
 
   windows:
     needs: validate

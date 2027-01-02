@@ -40,4 +40,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Deploy to GitHub Pages
-        run: mkdocs gh-deploy -f docs/mkdocs.yml -m "Deploy docs from $GITHUB_REF_NAME ({sha})"
+        run: mkdocs gh-deploy -f mkdocs.yml -m "Deploy docs from $GITHUB_REF_NAME ({sha})"

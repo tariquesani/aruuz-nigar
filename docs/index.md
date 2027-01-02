@@ -138,7 +138,7 @@ Shorter input is less reliable. Give atleast four shers for relaible answers. Th
   - Metadata: `build_word_metadata_json.py`, `build_word_vazn_json.py`
   - Releases: `release.py`
 - `tests/` — `test_canonical_sher_to_bahr_mapping.py`, `test_aligner.py`, `legacy/` (older suites)
-- `docs/` — MkDocs site (`mkdocs.yml`, `overrides/`, `index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
+- `docs/` — MkDocs site (`overrides/`, `index.md`, `CHANGELOG.md`, `guides/`, `api/openapi.yml`)
 - `docker-compose.yml`, `Dockerfile.main`, `Dockerfile.release` — Container deployment
 - `aruuznigar.spec` — PyInstaller spec for Windows `aruuznigar.exe` and the macOS **Aruuz Nigar.app**
 - `.github/workflows/release.yml` — GitHub Action that builds the Windows and macOS apps and the MCP bundle for each release

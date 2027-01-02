@@ -148,9 +148,14 @@ def smoke_test(executable: Path) -> None:
             if status != 200:
                 raise RuntimeError(f"/ returned {status}")
 
-            for module in sorted((ROOT / "web" / "api").glob("*.py")):
-                if module.name == "__init__.py":
-                    continue
+            modules = [
+                module
+                for module in sorted((ROOT / "nigar" / "web" / "api").glob("*.py"))
+                if module.name != "__init__.py"
+            ]
+            if not modules:
+                raise RuntimeError("No API route modules found to smoke test")
+            for module in modules:
                 route = "/api/" + module.stem.replace("_", "/")
                 status = _status(FLASK_URL + route)
                 if status is None or status == 404 or status >= 500:
