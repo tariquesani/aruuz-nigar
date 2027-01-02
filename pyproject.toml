@@ -54,6 +54,15 @@ dev = [
     "ruff",
     "pyright",
 ]
+docs = [
+    "mkdocs==1.6.1",
+    "mkdocs-swagger-ui-tag==0.8.1",
+    "pymdown-extensions==14.0",
+]
+desktop = [
+    "pyinstaller==6.22.3",
+    "pyinstaller-hooks-contrib==2026.11",
+]
 
 [tool.uv]
 default-groups = ["dev", "nigar"]

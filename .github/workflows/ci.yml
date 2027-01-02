@@ -96,6 +96,5 @@ jobs:
 
       - name: Check docs build
         run: |
-          uv venv "$RUNNER_TEMP/docs-venv"
-          uv pip install --python "$RUNNER_TEMP/docs-venv/bin/python" -r mkdocs/requirements-docs.txt
-          "$RUNNER_TEMP/docs-venv/bin/mkdocs" build -f mkdocs/mkdocs.yml -d "$RUNNER_TEMP/site"
+          uv sync --locked --group docs
+          uv run python -m mkdocs build -f mkdocs/mkdocs.yml -d "$RUNNER_TEMP/site"
